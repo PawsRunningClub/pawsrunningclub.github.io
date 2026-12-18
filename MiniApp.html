@@ -63,12 +63,28 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .splits{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.splits div{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .splits b{font-family:var(--fn);font-stretch:75%;font-weight:800;font-size:18px}
 
-/* Hero-блок с фото в стиле сайта */
-.hero{position:relative;border-radius:18px;overflow:hidden;margin-bottom:14px;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px 18px;border:1px solid var(--line);background:#111;user-select:none}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) contrast(1.04);transform:scale(1.01);pointer-events:none}
+/* Загрузка: пиксельный котик */
+.load{min-height:70vh;display:grid;place-items:center;color:var(--tx2);text-align:center;padding:20px}
+.loader{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pixel-cat svg{width:96px;height:72px;display:block;image-rendering:pixelated}
+.pixel-cat .tail{transform-origin:42px 28px;animation:tailWag .7s steps(2,end) infinite alternate}
+.pixel-cat .cat-body{animation:catBob .7s steps(2,end) infinite alternate}
+.pixel-cat .eye{animation:catBlink 2.4s steps(1) infinite}
+@keyframes tailWag{from{transform:rotate(-9deg)}to{transform:rotate(11deg)}}
+@keyframes catBob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@keyframes catBlink{0%,92%,100%{opacity:1}94%,98%{opacity:0}}
+.load-text{font-size:14px;font-weight:600;color:var(--tx2);letter-spacing:.01em}
+.load-text .dots i{font-style:normal;animation:dotPulse 1.2s infinite}
+.load-text .dots i:nth-child(2){animation-delay:.2s}
+.load-text .dots i:nth-child(3){animation-delay:.4s}
+@keyframes dotPulse{0%,80%,100%{opacity:.2}40%{opacity:1}}
+
+/* Hero-блок: не обрезаем фото */
+.hero{position:relative;border-radius:18px;overflow:hidden;margin-bottom:14px;min-height:310px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px 18px;border:1px solid var(--line);background:#0a0a0b;user-select:none}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0a0a0b;filter:brightness(.72) contrast(1.03);pointer-events:none}
 .hero-collage{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:2px;filter:brightness(.55) contrast(1.04);pointer-events:none}
 .hero-collage img{width:100%;height:100%;object-fit:cover;display:block}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.22) 0%,rgba(10,10,11,.42) 55%,rgba(10,10,11,.72) 100%);pointer-events:none;z-index:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(10,10,11,.38) 55%,rgba(10,10,11,.68) 100%);pointer-events:none;z-index:1}
 .hero-meta{position:relative;z-index:2;display:flex;align-items:center;gap:6px;font-size:9px;letter-spacing:.02em;color:rgba(255,255,255,.78);margin-bottom:6px}
 .hero-meta i{width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 8px var(--green)}
 .hero-title{position:relative;z-index:2;font-family:var(--fd);font-weight:900;text-transform:uppercase;line-height:.8;letter-spacing:-.045em;font-size:clamp(2.1rem,12vw,3.2rem)}
@@ -84,7 +100,6 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .gallery-item{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--card2);border:1px solid var(--line);padding:0;transition:transform .16s ease,border-color .18s ease}
 .gallery-item:active{transform:scale(.97);border-color:var(--acc)}
 .gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
-.gallery-more{display:flex;align-items:center;justify-content:center;color:var(--tx2);font-size:13px;font-weight:700;background:rgba(10,10,11,.65)}
 .gallery-empty{padding:18px 8px;text-align:center;color:var(--tx3);font-size:13px}
 
 /* Нижнее меню с мягкой подсветкой */
@@ -98,7 +113,6 @@ nav button.on{
 }
 nav .plus{flex:none;width:52px;height:52px;margin-top:-22px;border-radius:50%;background:var(--acc);color:#0a0a0b;font-size:30px;font-weight:400;line-height:1;padding:0;box-shadow:0 10px 24px -8px var(--acc);position:relative;overflow:hidden}
 nav .plus::after{display:none}
-.load{min-height:70vh;display:grid;place-items:center;color:var(--tx2);text-align:center;padding:20px}
 
 /* Редкий мягкий блик — 1 раз в 15 секунд */
 @keyframes glintSweep{
@@ -140,7 +154,32 @@ nav .plus::after{display:none}
 </style>
 </head>
 <body>
-<main id="v"><div class="load">Загружаем…</div></main>
+<main id="v">
+  <div class="load">
+    <div class="loader">
+      <div class="pixel-cat" aria-hidden="true">
+        <svg viewBox="0 0 64 48" shape-rendering="crispEdges">
+          <g class="cat-body">
+            <rect x="18" y="22" width="24" height="18" fill="#ff6a00"/>
+            <rect x="14" y="10" width="28" height="18" fill="#ff6a00"/>
+            <rect x="14" y="6" width="8" height="8" fill="#ff6a00"/>
+            <rect x="34" y="6" width="8" height="8" fill="#ff6a00"/>
+            <rect class="eye" x="20" y="16" width="4" height="4" fill="#0a0a0b"/>
+            <rect class="eye" x="32" y="16" width="4" height="4" fill="#0a0a0b"/>
+            <rect x="26" y="22" width="4" height="4" fill="#0a0a0b"/>
+            <rect x="22" y="34" width="4" height="6" fill="#ff6a00"/>
+            <rect x="34" y="34" width="4" height="6" fill="#ff6a00"/>
+          </g>
+          <g class="tail">
+            <rect x="42" y="26" width="10" height="4" fill="#ff6a00"/>
+            <rect x="48" y="20" width="4" height="8" fill="#ff6a00"/>
+          </g>
+        </svg>
+      </div>
+      <div class="load-text">Обновляю результаты<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>
+    </div>
+  </div>
+</main>
 <nav id="nav" hidden>
   <button data-t="stats">О клубе</button>
   <button data-t="rec">Рекорды</button>
@@ -151,7 +190,6 @@ nav .plus::after{display:none}
 <script>
 /* ⬇️ URL веб-приложения Apps Script (заканчивается на /exec) */
 const API = 'https://script.google.com/macros/s/AKfycbyOtNeZakt17Q68ZIBd9j-1is5xiZEYWhJHNPzUYNnoeUql1y6hW28MPlj2b_g15gIGdQ/exec';
-const SITE_BASE = 'https://pawsrunningclub.github.io/';
 
 const tg = window.Telegram && Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#0a0a0b'); tg.setBackgroundColor('#0a0a0b'); } catch (e) {} }
@@ -183,15 +221,14 @@ async function api(a, p){
 }
 
 let D, ALL = [], DISTS = [], ME = {}, NEEDPWD = false, TAB = 'stats', ATH_FILTER = 'all', HERO_PHOTO = '';
-let GALLERY = [], GALLERY_LOADING = false;
+let GALLERY = [];
 const S = {rec:'club', scope:'club', gender:'М', dist:null, mode:'pace'};
 const inScope = (r, sc) => sc === 'all' || r.cat === 'Ученик клуба';
 
 function prepare(d){
   D = d.payload; ME = d.me || {}; NEEDPWD = !!d.needPassword; ALL = D.results || [];
-  HERO_PHOTO = normImg(d.welcomePhotoUrl || (d.holiday && d.holiday.photoUrl) || '');
-  collectGalleryFromPayload(D);
-  if (HERO_PHOTO && !GALLERY.includes(HERO_PHOTO)) GALLERY.unshift(HERO_PHOTO);
+  HERO_PHOTO = normImg(d.welcomePhotoUrl || '');
+  GALLERY = (d.galleryPhotos || []).map(normImg).filter(Boolean);
   const m = {}; D.distances.forEach(x => m[x.name] = x.m);
   DISTS = Array.from(new Set(ALL.map(r => r.dist))).map(n => ({name:n, m:m[n] || 1e9})).sort((a,b) => a.m-b.m);
   D.distances.forEach(x => { if (!DISTS.find(y => y.name === x.name)) DISTS.push({name:x.name, m:x.m}); });
@@ -199,92 +236,40 @@ function prepare(d){
   if (!S.dist || !DISTS.find(x => x.name === S.dist)) S.dist = (DISTS.find(x => ALL.some(r => r.dist === x.name)) || DISTS[0] || {}).name;
 }
 
-function isGoodPhotoUrl(u) {
-  if (!u) return false;
-  const s = String(u).trim();
-  if (!/^https?:\/\//i.test(s) && !/^[\w\-\/]+\.(jpg|jpeg|png|webp|avif)/i.test(s)) return false;
-  if (/(favicon|logo|icon|sprite|avatar_default|telegram\.org|gstatic|googleapis)/i.test(s)) return false;
-  return /(\.jpg|\.jpeg|\.png|\.webp|\.avif|drive\.google\.com|googleusercontent\.com|yandex|sun9-|imgur|githubusercontent|cloudfront|storage)/i.test(s);
-}
-
-function addPhotoCandidate(out, seen, raw) {
-  let u = String(raw || '').trim().replace(/&amp;/g, '&');
-  if (!u) return;
-  if (u.startsWith('//')) u = 'https:' + u;
-  else if (u.startsWith('/')) u = SITE_BASE + u.slice(1);
-  else if (!/^https?:\/\//i.test(u) && /\.(jpg|jpeg|png|webp|avif)(\?|$)/i.test(u)) u = SITE_BASE + u;
-  u = normImg(u);
-  if (!isGoodPhotoUrl(u)) return;
-  if (seen.has(u)) return;
-  seen.add(u); out.push(u);
-}
-
-function collectGalleryFromObj(obj, out, seen, depth) {
-  if (!obj || depth > 4) return;
-  if (typeof obj === 'string') { addPhotoCandidate(out, seen, obj); return; }
-  if (Array.isArray(obj)) { obj.forEach(x => collectGalleryFromObj(x, out, seen, depth + 1)); return; }
-  if (typeof obj === 'object') {
-    Object.keys(obj).forEach(k => {
-      if (/track|strava|garmin|link|url_map|map/i.test(k) && !/photo|image|img|gallery|media|pic|cover|hero/i.test(k)) return;
-      collectGalleryFromObj(obj[k], out, seen, depth + 1);
-    });
-  }
-}
-
-function collectGalleryFromPayload(payload) {
-  const out = [], seen = new Set(GALLERY);
-  if (payload) {
-    ['gallery','photos','images','media','galleryPhotos','clubPhotos','slides'].forEach(k => {
-      if (payload[k]) collectGalleryFromObj(payload[k], out, seen, 0);
-    });
-    collectGalleryFromObj(payload, out, seen, 0);
-  }
-  if (out.length) GALLERY = Array.from(new Set(GALLERY.concat(out)));
-}
-
-function extractPhotosFromCode(text, out, seen) {
-  const s = String(text || '');
-  const re = /(https?:\/\/[^\s"'`<>\\]+|(?:\.?\/?[\w\-\.\/]+\.(?:jpg|jpeg|png|webp|avif))(?:\?[^\s"'`<>\\]*)?)/gi;
-  let m;
-  while ((m = re.exec(s))) {
-    const candidate = m[1];
-    if (/(script|style|\.js|\.css|\.svg)/i.test(candidate)) continue;
-    addPhotoCandidate(out, seen, candidate);
-  }
-}
-
-async function loadSiteGallery() {
-  if (GALLERY_LOADING) return;
-  GALLERY_LOADING = true;
-  const out = [], seen = new Set(GALLERY);
-  try {
-    const urls = [SITE_BASE + 'index.html', SITE_BASE + 'app.js', SITE_BASE];
-    const resps = await Promise.all(urls.map(u => fetch(u, {cache:'no-store'}).catch(() => null)));
-    for (const r of resps) {
-      if (!r || !r.ok) continue;
-      const txt = await r.text().catch(() => '');
-      extractPhotosFromCode(txt, out, seen);
-    }
-  } catch (e) {}
-  if (out.length) {
-    GALLERY = Array.from(new Set(GALLERY.concat(out)));
-    if (TAB === 'stats') redraw();
-  }
-  GALLERY_LOADING = false;
-}
-
 function best(list){const b={};list.forEach(r=>{const k=nameOf(r);if(!b[k]||r.sec<b[k].sec)b[k]=r});return Object.values(b).sort((a,b)=>a.sec-b.sec)}
 const seg = (id, items, cur, cls) => `<div class="seg ${cls||''}" id="${id}">${items.map(i => `<button data-v="${esc(i[0])}" class="${i[0]===cur?'on':''}">${esc(i[1])}</button>`).join('')}</div>`;
+
+/* ───────── ПРЕДЗАГРУЗКА ФОТО ───────── */
+function preloadImage(url, timeoutMs) {
+  return new Promise(resolve => {
+    if (!url) return resolve(false);
+    const img = new Image();
+    let done = false;
+    const finish = ok => { if (done) return; done = true; clearTimeout(timer); resolve(ok); };
+    const timer = setTimeout(() => finish(false), timeoutMs || 6000);
+    img.onload = () => finish(true);
+    img.onerror = () => finish(false);
+    img.referrerPolicy = 'no-referrer';
+    img.src = url;
+  });
+}
+
+async function preloadInitialImages() {
+  const urls = [];
+  if (HERO_PHOTO) urls.push(HERO_PHOTO);
+  GALLERY.slice(0, 6).forEach(u => urls.push(u));
+  if (!urls.length) return;
+  await Promise.all(urls.map(u => preloadImage(u, 6000)));
+}
 
 /* ───────── О КЛУБЕ (ГЛАВНАЯ) ───────── */
 function renderHero() {
   const photos = GALLERY.filter(Boolean);
-  const collage = photos.length >= 2 ? `<div class="hero-collage">${photos.slice(0, 6).map((u, i) => `<img src="${esc(u)}" referrerpolicy="no-referrer" alt="" onerror="this.remove()">`).join('')}</div>` : '';
+  const collage = photos.length >= 2 ? `<div class="hero-collage">${photos.slice(0, 6).map(u => `<img src="${esc(u)}" referrerpolicy="no-referrer" alt="" onerror="this.remove()">`).join('')}</div>` : '';
   const single = HERO_PHOTO ? `<img class="hero-bg" src="${esc(HERO_PHOTO)}" referrerpolicy="no-referrer" alt="" onerror="this.remove()">` : '';
   const fallback = (!HERO_PHOTO && photos.length) ? collage : '';
   return `<div class="hero">
     ${single}${fallback}
-    ${HERO_PHOTO && photos.length >= 2 ? `<div class="hero-collage" style="z-index:0">${photos.slice(0, 6).map(u => `<img src="${esc(u)}" referrerpolicy="no-referrer" alt="" onerror="this.remove()">`).join('')}</div>` : ''}
     <div class="hero-meta"><i></i> Сезон 2026 · Paws Running Club</div>
     <div class="hero-title"><span class="w">PAWS</span><span class="outline">RUNNING</span><span class="acc">CLUB</span></div>
     <div class="hero-dot"></div>
@@ -292,12 +277,12 @@ function renderHero() {
 }
 
 function renderGalleryBlock() {
-  const photos = GALLERY.slice(0, 9);
+  const photos = GALLERY.slice(0, 6);
   if (!photos.length) {
-    return `<div class="card gallery-card glint"><h2>Клуб в кадре</h2><div class="gallery-empty">Фотографии загружаются…</div></div>`;
+    return `<div class="card gallery-card"><h2>Клуб в кадре</h2><div class="gallery-empty">Фото пока не добавлены (TG_media!B3:B8)</div></div>`;
   }
   const items = photos.map((u, i) => `<button class="gallery-item" data-photo="${i}" aria-label="Фото ${i+1}"><img src="${esc(u)}" referrerpolicy="no-referrer" loading="lazy" alt="" onerror="this.parentElement.remove()"></button>`).join('');
-  return `<div class="card gallery-card glint">
+  return `<div class="card gallery-card">
     <div class="rc-h" style="margin-bottom:0"><h2>Клуб в кадре</h2><span>${GALLERY.length} фото</span></div>
     <div class="gallery-grid">${items}</div>
   </div>`;
@@ -372,17 +357,16 @@ function vStats(){
   </div>`;
 }
 
-/* ───────── РЕКОРДЫ ───────── */
+/* ───────── РЕКОРДЫ (без «Абсолют») ───────── */
 function vRec(){
   const rows = DISTS.slice().reverse().map(d => {
-    const l = ALL.filter(r => r.dist === d.name && inScope(r, S.rec));
+    const l = ALL.filter(r => r.dist === d.name && r.cat === 'Ученик клуба');
     const pick = g => l.filter(r => r.g === g).sort((a,b) => a.sec-b.sec)[0];
     return {d:d.name, m:pick('М'), f:pick('Ж')};
   }).filter(x => x.m || x.f);
   const line = (x, g) => x ? `<div class="rr"><div class="who"><span class="g-${g==='М'?'m':'f'}">${g==='М'?'Мужчины':'Женщины'}</span>${esc(nameOf(x))}${x.pb?'<span class="pb">PB</span>':''}<small>${x.season||''}</small></div><div class="t"><span class="num">${fmtTime(x.sec)}</span><small>${fmtPace(x.pace)}</small></div></div>` : '';
   return `<h1>Рекорды <em>клуба</em></h1>
-  <p class="sub">Лучшие результаты за всё время. Нажмите на дистанцию — откроется ТОП-10.</p>
-  ${seg('recS', [['club','Ученики клуба'],['all','Абсолют']], S.rec)}
+  <p class="sub">Лучшие результаты учеников клуба за всё время. Нажмите на дистанцию — откроется ТОП-10.</p>
   ${rows.map(x => `<button class="card rc glint" data-d="${esc(x.d)}"><div class="rc-h"><h2>${esc(x.d)}</h2><span>ТОП-10</span></div>${line(x.m,'М')}${line(x.f,'Ж')}</button>`).join('') || '<div class="empty">Пока нет результатов</div>'}`;
 }
 
@@ -642,7 +626,6 @@ document.addEventListener('click', e => {
   const sg = e.target.closest('.seg button');
   if (sg) {
     const id = sg.parentElement.id, v = sg.dataset.v;
-    if (id === 'recS') { S.rec = v; return redraw(); }
     if (id === 'topG') { S.gender = v; return redraw(); }
     if (id === 'topS') { S.scope = v; return redraw(); }
     if (id === 'cm') { S.mode = v; return redraw(); }
@@ -657,7 +640,7 @@ document.addEventListener('click', e => {
   if (rc && !rc.dataset.athlete) {
     tapHap();
     S.dist = rc.dataset.d;
-    S.scope = S.rec;
+    S.scope = 'club';
     return show('top');
   }
 
@@ -674,9 +657,9 @@ document.addEventListener('change', e => {
   try {
     if (API.indexOf('ВСТАВЬТЕ') === 0) throw new Error('Не указан URL веб-приложения (константа API)');
     prepare(await api('init'));
+    await preloadInitialImages();   // ждём hero-фото и первые фото галереи
     $('#nav').hidden = false;
     show('stats');
-    loadSiteGallery();
   } catch (e) {
     $('#v').innerHTML = `<div class="load">Не удалось загрузить данные.<br><small>${esc(e.message)}</small></div>`;
   }
