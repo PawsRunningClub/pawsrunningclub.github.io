@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Paws Running Club</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400..800&family=Unbounded:wght@600..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--card:#151517;--card2:#1d1d20;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--tx:#f6f4ef;--tx2:#a6a39b;--tx3:#6f6c66;--acc:#ff6a00;--soft:rgba(255,106,0,.14);--gold:#ffc94a;--m:#6aa5ff;--f:#ff77a5;--ok:#3ddc84;
+--fd:'Unbounded','Archivo',sans-serif;--fn:'Archivo','Inter',sans-serif;--fb:'Inter',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);font:15px/1.45 var(--fb);padding-bottom:calc(84px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit;background:none;border:0}button{cursor:pointer}
+.num{font-family:var(--fn);font-stretch:68%;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:.95}
+main{padding:calc(env(safe-area-inset-top) + 20px) 16px 0;max-width:560px;margin:0 auto}
+h1{font-family:var(--fd);font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:.92;font-size:clamp(2rem,11vw,3rem)}
+h1 em{font-style:normal;color:var(--acc)}
+h2{font-family:var(--fd);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:-.01em}
+.sub{color:var(--tx2);font-size:13px;margin:10px 0 18px}
+.seg{display:flex;padding:3px;border-radius:99px;background:var(--card);border:1px solid var(--line);gap:2px;margin-bottom:12px}
+.seg button{flex:1;padding:9px 6px;border-radius:99px;font-size:13px;font-weight:600;color:var(--tx2);white-space:nowrap}
+.seg button.on{background:var(--tx);color:var(--bg)}
+.seg.g button.on[data-v="М"]{background:var(--m);color:#fff}.seg.g button.on[data-v="Ж"]{background:var(--f);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 15px;border-radius:99px;border:1px solid var(--line2);font-weight:600;font-size:13px;color:var(--tx2);white-space:nowrap}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#0a0a0b}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.rc{width:100%;text-align:left;display:block}
+.rc:active{border-color:var(--acc)}
+.rc-h{display:flex;justify-content:space-between;margin-bottom:4px}.rc-h span{font-size:12px;color:var(--tx3)}
+.rr{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.rr:first-of-type{border-top:0}
+.who{font-weight:600;font-size:14px;min-width:0}.who small{display:block;color:var(--tx3);font-weight:500;font-size:12px;margin-top:2px}
+.g-m{color:var(--m)}.g-f{color:var(--f)}.g-m,.g-f{font-size:11px;font-weight:700;display:block;margin-bottom:2px}
+.t{text-align:right}.t .num{font-size:40px;display:block}.t small{color:var(--tx2);font-size:12px}
+.pb{display:inline-block;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;background:var(--gold);color:#1a1200;margin-left:6px;vertical-align:2px}
+.row{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}.rk{font-size:28px;color:var(--tx3)}.row.top .rk{color:var(--acc)}
+.row .tm{font-size:28px;text-align:right}.row small{color:var(--tx3);font-size:12px;display:block}
+.bar{height:4px;border-radius:9px;background:var(--line);margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.row:not(.top) .bar i{background:var(--tx3)}
+.empty{padding:40px 10px;text-align:center;color:var(--tx2)}
+label{display:block;font-size:12px;font-weight:600;color:var(--tx2);margin:14px 0 6px}
+input,select{width:100%;padding:13px 15px;border-radius:14px;background:var(--card);border:1px solid var(--line);outline:0;font-size:16px}
+input:focus,select:focus{border-color:var(--acc)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:block;width:100%;padding:16px;border-radius:99px;background:var(--acc);color:#0a0a0b;font-weight:700;font-size:16px;margin-top:20px}
+.btn:disabled{opacity:.5}.btn.ghost{background:var(--card);color:var(--tx);border:1px solid var(--line2)}
+.err{color:#ff6b6b;font-size:13px;margin-top:12px;min-height:18px}
+.big{text-align:center;padding:26px 16px}.big .num{font-size:76px;display:block;margin:6px 0}
+.big p{color:var(--tx2)}.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.tag{padding:6px 12px;border-radius:99px;background:var(--soft);color:var(--acc);font-weight:700;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.stats .num{font-size:30px;display:block}.stats small{color:var(--tx2);font-size:11px}
+.ln{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ln span{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--card2);color:var(--tx2)}
+.ln span.b{background:var(--soft);color:var(--acc);font-weight:700}.ln a{color:inherit}
+.splits{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.splits div{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.splits b{font-family:var(--fn);font-stretch:75%;font-weight:800;font-size:18px}
+nav{position:fixed;inset:auto 0 0 0;z-index:9;display:flex;justify-content:space-around;align-items:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(10,10,11,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+nav button{flex:1;padding:10px 0;font-size:12px;font-weight:600;color:var(--tx3);position:relative}
+nav button.on{color:var(--tx)}nav button.on::after{content:"";position:absolute;left:50%;bottom:-2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc)}
+nav .plus{flex:none;width:52px;height:52px;margin-top:-22px;border-radius:50%;background:var(--acc);color:#0a0a0b;font-size:30px;font-weight:400;line-height:1;padding:0;box-shadow:0 10px 24px -8px var(--acc)}
+nav .plus::after{display:none}
+.load{min-height:70vh;display:grid;place-items:center;color:var(--tx2);text-align:center;padding:20px}
+@media (prefers-reduced-motion:no-preference){.view{animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<main id="v"><div class="load">Загружаем…</div></main>
+<nav id="nav" hidden>
+  <button data-t="rec">Рекорды</button><button data-t="top">ТОП-10</button>
+  <button data-t="add" class="plus" aria-label="Добавить результат">+</button>
+  <button data-t="me">Мои</button><button data-t="calc">Темп</button>
+</nav>
+<script>
+/* ⬇️ URL веб-приложения Apps Script (заканчивается на /exec) */
+const API = 'ВСТАВЬТЕ_URL_EXEC';
+
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#0a0a0b'); tg.setBackgroundColor('#0a0a0b'); } catch (e) {} }
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const hap = k => { try { tg && tg.HapticFeedback.notificationOccurred(k); } catch (e) {} };
+const nameOf = r => r.ln + ' ' + r.fn;
+function fmtTime(sec){const t=Math.round(sec*10)/10,h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t-h*3600-m*60,w=Math.floor(s+1e-9),d=Math.round((s-w)*10);let o=h>0?h+':'+pad(m)+':'+pad(w):m+':'+pad(w);return d>0?o+','+d:o}
+const fmtPace = p => p ? Math.floor(p/60) + ':' + pad(Math.round(p%60)) + '/км' : '';
+function parseT(s){const p=String(s).trim().replace(',','.').split(':').map(Number);if(p.some(isNaN)||p.length<2||p.length>3)return null;const v=p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1];return v>0?v:null}
+function parseP(s){const m=String(s).trim().match(/^(\d{1,2}):(\d{2})/);return m&&+m[2]<60?+m[1]*60+ +m[2]:null}
+
+async function api(a, p){
+  const r = await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(Object.assign({api:a, initData:tg?tg.initData:''}, p||{}))});
+  const j = await r.json(); if (j.error && !j.code) throw new Error(j.error); return j;
+}
+
+let D, ALL = [], DISTS = [], ME = {}, NEEDPWD = false, TAB = 'rec';
+const S = {rec:'club', scope:'club', gender:'М', dist:null, mode:'pace'};
+const inScope = (r, sc) => sc === 'all' || r.cat === 'Ученик клуба';
+function prepare(d){
+  D = d.payload; ME = d.me || {}; NEEDPWD = !!d.needPassword; ALL = D.results;
+  const m = {}; D.distances.forEach(x => m[x.name] = x.m);
+  DISTS = Array.from(new Set(ALL.map(r => r.dist))).map(n => ({name:n, m:m[n] || 1e9})).sort((a,b) => a.m-b.m);
+  D.distances.forEach(x => { if (!DISTS.find(y => y.name === x.name)) DISTS.push({name:x.name, m:x.m}); });
+  DISTS.sort((a,b) => a.m-b.m);
+  if (!S.dist || !DISTS.find(x => x.name === S.dist)) S.dist = (DISTS.find(x => ALL.some(r => r.dist === x.name)) || DISTS[0] || {}).name;
+}
+function best(list){const b={};list.forEach(r=>{const k=nameOf(r);if(!b[k]||r.sec<b[k].sec)b[k]=r});return Object.values(b).sort((a,b)=>a.sec-b.sec)}
+const seg = (id, items, cur, cls) => `<div class="seg ${cls||''}" id="${id}">${items.map(i => `<button data-v="${esc(i[0])}" class="${i[0]===cur?'on':''}">${esc(i[1])}</button>`).join('')}</div>`;
+
+/* ───────── РЕКОРДЫ ───────── */
+function vRec(){
+  const rows = DISTS.map(d => {
+    const l = ALL.filter(r => r.dist === d.name && inScope(r, S.rec));
+    const pick = g => l.filter(r => r.g === g).sort((a,b) => a.sec-b.sec)[0];
+    return {d:d.name, m:pick('М'), f:pick('Ж')};
+  }).filter(x => x.m || x.f);
+  const line = (x, g) => x ? `<div class="rr"><div class="who"><span class="g-${g==='М'?'m':'f'}">${g==='М'?'Мужчины':'Женщины'}</span>${esc(nameOf(x))}${x.pb?'<span class="pb">PB</span>':''}<small>${x.season||''}</small></div><div class="t"><span class="num">${fmtTime(x.sec)}</span><small>${fmtPace(x.pace)}</small></div></div>` : '';
+  return `<h1>Рекорды <em>клуба</em></h1><p class="sub">Лучшие результаты за всё время. Нажмите на дистанцию — откроется ТОП-10.</p>
+  ${seg('recS', [['club','Ученики клуба'],['all','Абсолют']], S.rec)}
+  ${rows.map(x => `<button class="card rc" data-d="${esc(x.d)}"><div class="rc-h"><h2>${esc(x.d)}</h2><span>ТОП-10</span></div>${line(x.m,'М')}${line(x.f,'Ж')}</button>`).join('') || '<div class="empty">Пока нет результатов</div>'}`;
+}
+
+/* ───────── ТОП-10 ───────── */
+function vTop(){
+  const l = ALL.filter(r => r.dist === S.dist && r.g === S.gender && inScope(r, S.scope));
+  const top = best(l).slice(0, 10), b = top[0];
+  return `<h1>ТОП-<em>10</em></h1><p class="sub">Лучший результат каждого спортсмена на дистанции.</p>
+  <div class="chips" id="chips">${DISTS.filter(d => ALL.some(r => r.dist === d.name)).map(d => `<button class="chip ${d.name===S.dist?'on':''}" data-d="${esc(d.name)}">${esc(d.name)}</button>`).join('')}</div>
+  ${seg('topG', [['М','Мужчины'],['Ж','Женщины']], S.gender, 'g')}
+  ${seg('topS', [['club','Ученики клуба'],['all','Абсолют']], S.scope)}
+  <div class="card">${top.map((r,i) => `<div class="row ${i<3?'top':''}"><span class="rk num">${i+1}</span>
+    <div class="who">${esc(nameOf(r))}${r.pb?'<span class="pb">PB</span>':''}<small>${r.season||''} · ${fmtPace(r.pace)}</small><div class="bar"><i style="width:${(b.sec/r.sec*100).toFixed(1)}%"></i></div></div>
+    <span class="tm num">${fmtTime(r.sec)}</span></div>`).join('') || '<div class="empty">Здесь пока никого.<br>Попробуйте другую дистанцию или пол.</div>'}</div>`;
+}
+
+/* ───────── МОИ РЕЗУЛЬТАТЫ ───────── */
+function vMe(){
+  if (!ME.ln || !ME.fn) return `<h1>Мои <em>результаты</em></h1><div class="empty">Результатов пока нет.<br>Добавьте первый — и здесь появится ваша история.</div><button class="btn" data-t="add">Добавить результат</button>`;
+  const mine = ALL.filter(r => r.ln === ME.ln && r.fn === ME.fn);
+  const by = {}; mine.forEach(r => (by[r.dist] = by[r.dist] || []).push(r));
+  const ds = DISTS.filter(d => by[d.name]);
+  return `<h1>${esc(ME.fn)} <em>${esc(ME.ln)}</em></h1><p class="sub">${esc(ME.cat || '')}</p>
+  <div class="stats"><div><span class="num">${mine.length}</span><small>результатов</small></div><div><span class="num">${mine.filter(r=>r.pb).length}</span><small>личных рекордов</small></div><div><span class="num">${ds.length}</span><small>дистанций</small></div></div>
+  ${ds.map(d => { const l = by[d.name].sort((a,b) => a.sec-b.sec); return `<div class="card"><div class="rc-h"><h2>${esc(d.name)}</h2><span class="num" style="font-size:30px;color:var(--tx)">${fmtTime(l[0].sec)}</span></div>
+    <div class="ln">${l.map((r,i) => `<span class="${i===0?'b':''}">${fmtTime(r.sec)}${r.season?' · '+r.season:''}${r.track?` · <a href="${esc(r.track)}" target="_blank" rel="noopener">трек</a>`:''}</span>`).join('')}</div></div>`; }).join('') || '<div class="empty">Результатов не нашлось</div>'}`;
+}
+
+/* ───────── ДОБАВИТЬ ───────── */
+function vAdd(){
+  const yr = new Date().getFullYear(), g = ME.g || '', c = ME.cat || 'Ученик клуба';
+  return `<h1>Новый <em>результат</em></h1><p class="sub">Запишем в таблицу клуба и пересчитаем рейтинги.</p>
+  <div id="f">
+  ${NEEDPWD ? `<label>Пароль для добавления результатов</label><input id="pw" type="password" autocomplete="off">` : ''}
+  <div class="two"><div><label>Фамилия</label><input id="ln" value="${esc(ME.ln||'')}" autocomplete="family-name"></div><div><label>Имя</label><input id="fn" value="${esc(ME.fn||'')}" autocomplete="given-name"></div></div>
+  <label>Пол</label>${seg('fg', [['М','Мужской'],['Ж','Женский']], g, 'g')}
+  <label>Категория</label>${seg('fc', [['Ученик клуба','Ученик клуба'],['Тренер','Тренер']], c)}
+  <div class="two"><div><label>Сезон</label><input id="se" inputmode="numeric" maxlength="4" value="${yr}"></div>
+  <div><label>Дистанция</label><select id="di">${DISTS.map(d => `<option ${d.name===S.dist?'selected':''}>${esc(d.name)}</option>`).join('')}<option value="__c">Другая (км)…</option></select></div></div>
+  <input id="dc" inputmode="decimal" placeholder="Сколько км, например 50" hidden style="margin-top:10px">
+  <label>Результат (Ч:ММ:СС)</label><input id="ti" inputmode="numeric" placeholder="0:35:43" autocomplete="off">
+  <label>Личный рекорд?</label>${seg('fp', [['Нет','Нет'],['Да','Да']], 'Нет')}
+  <label>Ссылка на трек (Strava / Garmin) — по желанию</label><input id="tr" type="url" placeholder="https://">
+  <div class="err" id="er"></div><button class="btn" id="go">Записать результат</button></div>`;
+}
+const val = id => ($('#' + id) || {}).value || '';
+const segVal = id => { const b = $('#' + id + ' .on'); return b ? b.dataset.v : ''; };
+async function submitAdd(){
+  const er = $('#er'), btn = $('#go'); er.textContent = '';
+  const dist = val('di') === '__c' ? val('dc').trim() : val('di');
+  const p = {lastName:val('ln'), firstName:val('fn'), gender:segVal('fg'), category:segVal('fc'), season:val('se'), distance:dist, time:val('ti').trim(), pb:segVal('fp'), track:val('tr'), password:val('pw')};
+  if (!p.lastName.trim() || !p.firstName.trim()) return er.textContent = 'Укажите фамилию и имя';
+  if (!p.gender) return er.textContent = 'Выберите пол';
+  if (!dist) return er.textContent = 'Выберите дистанцию';
+  if (!/^\d{1,2}:\d{2}:\d{2}([.,]\d+)?$/.test(p.time)) return er.textContent = 'Время в формате Ч:ММ:СС, например 0:35:43';
+  btn.disabled = true; btn.textContent = 'Записываем…';
+  try {
+    const r = await api('add', p);
+    if (r.code === 'pwd') { er.textContent = r.error; btn.disabled = false; btn.textContent = 'Записать результат'; hap('error'); return; }
+    hap('success'); ME = r.me; NEEDPWD = false;
+    $('#v').innerHTML = `<div class="view card big"><h2>Результат записан</h2><span class="num">${esc(p.time)}</span><p>${esc(r.me.fn)}, ${esc(r.me.ln)} · ${esc(dist)}${r.pace ? ' · ' + esc(r.pace) : ''}</p>
+      <div class="tags">${r.club ? '<span class="tag">🐾 Рекорд клуба</span>' : ''}${r.pb ? '<span class="tag">Личный рекорд</span>' : ''}${r.rank === 1 ? '<span class="tag">Лучший в сезоне</span>' : ''}${r.rank > 1 ? `<span class="tag">${r.rank} место в сезоне из ${r.total}</span>` : ''}</div></div>
+      <button class="btn" data-t="top">Смотреть ТОП-10</button><button class="btn ghost" data-t="me">Мои результаты</button>`;
+    S.dist = dist; S.gender = r.me.g; S.scope = r.me.cat === 'Тренер' ? 'all' : 'club';
+    api('init').then(prepare).catch(() => {});
+  } catch (e) { er.textContent = e.message; btn.disabled = false; btn.textContent = 'Записать результат'; hap('error'); }
+}
+
+/* ───────── КАЛЬКУЛЯТОР ТЕМПА ───────── */
+function distKm(){ if (val('cd') === '__c') { const k = parseFloat(val('ck').replace(',', '.')); return k > 0 ? k : null; } const d = DISTS.find(x => x.name === val('cd')); return d && d.m < 1e9 ? d.m / 1000 : null; }
+function vCalc(){
+  const m = S.mode;
+  const dist = `<label>Дистанция</label><select id="cd">${DISTS.map(d => `<option ${d.name===S.dist?'selected':''}>${esc(d.name)}</option>`).join('')}<option value="__c">Другая (км)…</option></select><input id="ck" inputmode="decimal" placeholder="Сколько км, например 12,5" hidden style="margin-top:10px">`;
+  return `<h1>Калькулятор <em>темпа</em></h1><p class="sub">Считает прямо в приложении, ничего не сохраняется.</p>
+  ${seg('cm', [['pace','Темп'],['result','Результат'],['lap','Круг']], m)}
+  ${m !== 'lap' ? dist : ''}
+  ${m === 'pace' ? `<label>Время (Ч:ММ:СС)</label><input id="cv" inputmode="numeric" placeholder="0:50:00">` : `<label>Темп (мм:сс на км)</label><input id="cv" inputmode="numeric" placeholder="${m==='lap'?'4:00':'5:00'}">`}
+  <div class="err" id="ce"></div><button class="btn" id="cc">Посчитать</button><div id="co" style="margin-top:16px"></div>`;
+}
+function calc(){
+  const m = S.mode, ce = $('#ce'), co = $('#co'); ce.textContent = ''; co.innerHTML = '';
+  if (m === 'lap') {
+    const p = parseP(val('cv')); if (!p) return ce.textContent = 'Введите темп как мм:сс, например 4:00';
+    let h = ''; for (let x = 200; x <= 5000; x += 200) { const t = Math.round(p * x / 1000); h += `<div><span>${x} м</span><b>${Math.floor(t/60)}:${pad(t%60)}</b></div>`; }
+    co.innerHTML = `<div class="card"><h2>Отсечки · ${fmtPace(p)}</h2><div class="splits" style="margin-top:10px">${h}</div></div>`; return;
+  }
+  const km = distKm(); if (!km) return ce.textContent = 'Выберите дистанцию или введите километры';
+  if (m === 'pace') {
+    const t = parseT(val('cv')); if (!t) return ce.textContent = 'Введите время как Ч:ММ:СС, например 0:50:00';
+    const p = Math.round(t / km);
+    co.innerHTML = `<div class="card big"><h2>Ваш темп</h2><span class="num">${Math.floor(p/60)}:${pad(p%60)}</span><p>на километр · ${km} км за ${esc(val('cv'))}</p></div>`;
+  } else {
+    const p = parseP(val('cv')); if (!p) return ce.textContent = 'Введите темп как мм:сс, например 5:00';
+    const t = Math.round(p * km), h = Math.floor(t / 3600);
+    co.innerHTML = `<div class="card big"><h2>Ваш результат</h2><span class="num">${h}:${pad(Math.floor(t%3600/60))}:${pad(t%60)}</span><p>${km} км в темпе ${fmtPace(p)}</p></div>`;
+  }
+  hap('success');
+}
+
+/* ───────── РОУТИНГ / СОБЫТИЯ ───────── */
+const VIEWS = {rec:vRec, top:vTop, me:vMe, add:vAdd, calc:vCalc};
+function show(t){
+  TAB = t; $('#v').innerHTML = `<div class="view">${VIEWS[t]()}</div>`;
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t && !b.classList.contains('plus')));
+  window.scrollTo(0, 0); try { tg && tg.HapticFeedback.selectionChanged(); } catch (e) {}
+}
+const redraw = () => { const y = scrollY; $('#v').innerHTML = `<div class="view" style="animation:none">${VIEWS[TAB]()}</div>`; scrollTo(0, y); };
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-t]'); if (t) return show(t.dataset.t);
+  const sg = e.target.closest('.seg button');
+  if (sg) { const id = sg.parentElement.id, v = sg.dataset.v;
+    if (id === 'recS') { S.rec = v; return redraw(); }
+    if (id === 'topG') { S.gender = v; return redraw(); }
+    if (id === 'topS') { S.scope = v; return redraw(); }
+    if (id === 'cm') { S.mode = v; return redraw(); }
+    sg.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === sg)); return; }
+  const ch = e.target.closest('.chip'); if (ch) { S.dist = ch.dataset.d; const sx = $('#chips').scrollLeft; redraw(); $('#chips').scrollLeft = sx; return; }
+  const rc = e.target.closest('.rc'); if (rc) { S.dist = rc.dataset.d; S.scope = S.rec; return show('top'); }
+  if (e.target.id === 'go') return submitAdd();
+  if (e.target.id === 'cc') return calc();
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'di') $('#dc').hidden = e.target.value !== '__c';
+  if (e.target.id === 'cd') $('#ck').hidden = e.target.value !== '__c';
+});
+
+(async () => {
+  try {
+    if (API.indexOf('ВСТАВЬТЕ') === 0) throw new Error('Не указан URL веб-приложения (константа API)');
+    prepare(await api('init'));
+    $('#nav').hidden = false; show('rec');
+  } catch (e) { $('#v').innerHTML = `<div class="load">Не удалось загрузить данные.<br><small>${esc(e.message)}</small></div>`; }
+})();
+</script>
+</body>
+</html>
