@@ -90,13 +90,20 @@ function parseT(s){const p=String(s).trim().replace(',','.').split(':').map(Numb
 function parseP(s){const m=String(s).trim().match(/^(\d{1,2}):(\d{2})/);return m&&+m[2]<60?+m[1]*60+ +m[2]:null}
 
 async function api(a, p){
-  const r = await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(Object.assign({api:a, initData:tg?tg.initData:''}, p||{}))});
-  const j = await r.json(); if (j.error && !j.code) throw new Error(j.error); return j;
+  const r = await fetch(API, {
+    method: 'POST',
+    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+    body: JSON.stringify(Object.assign({api: a, initData: tg ? tg.initData : ''}, p || {}))
+  });
+  const j = await r.json();
+  if (j.error && !j.code) throw new Error(j.error);
+  return j;
 }
 
 let D, ALL = [], DISTS = [], ME = {}, NEEDPWD = false, TAB = 'rec';
 const S = {rec:'club', scope:'club', gender:'М', dist:null, mode:'pace'};
 const inScope = (r, sc) => sc === 'all' || r.cat === 'Ученик клуба';
+
 function prepare(d){
   D = d.payload; ME = d.me || {}; NEEDPWD = !!d.needPassword; ALL = D.results;
   const m = {}; D.distances.forEach(x => m[x.name] = x.m);
@@ -105,8 +112,20 @@ function prepare(d){
   DISTS.sort((a,b) => a.m-b.m);
   if (!S.dist || !DISTS.find(x => x.name === S.dist)) S.dist = (DISTS.find(x => ALL.some(r => r.dist === x.name)) || DISTS[0] || {}).name;
 }
-function best(list){const b={};list.forEach(r=>{const k=nameOf(r);if(!b[k]||r.sec<b[k].sec)b[k]=r});return Object.values(b).sort((a,b)=>a.sec-b.sec)}
-const seg = (id, items, cur, cls) => `<div class="seg ${cls||''}" id="${id}">${items.map(i => `<button data-v="${esc(i[0])}" class="${i[0]===cur?'on':''}">${esc(i[1])}</button>`).join('')}</div>`;
+
+function best(list){
+  const b = {};
+  list.forEach(r => {
+    const k = nameOf(r);
+    if (!b[k] || r.sec < b[k].sec) b[k] = r;
+  });
+  return Object.values(b).sort((a,b) => a.sec - b.sec);
+}
+
+const seg = (id, items, cur, cls) =>
+  `<div class="seg ${cls||''}" id="${id}">${items.map(i =>
+    `<button data-v="${esc(i[0])}" class="${i[0]===cur?'on':''}">${esc(i[1])}</button>`
+  ).join('')}</div>`;
 
 /* ───────── РЕКОРДЫ ───────── */
 function vRec(){
@@ -163,31 +182,65 @@ function vAdd(){
   <label>Ссылка на трек (Strava / Garmin) — по желанию</label><input id="tr" type="url" placeholder="https://">
   <div class="err" id="er"></div><button class="btn" id="go">Записать результат</button></div>`;
 }
+
 const val = id => ($('#' + id) || {}).value || '';
 const segVal = id => { const b = $('#' + id + ' .on'); return b ? b.dataset.v : ''; };
+
 async function submitAdd(){
   const er = $('#er'), btn = $('#go'); er.textContent = '';
   const dist = val('di') === '__c' ? val('dc').trim() : val('di');
-  const p = {lastName:val('ln'), firstName:val('fn'), gender:segVal('fg'), category:segVal('fc'), season:val('se'), distance:dist, time:val('ti').trim(), pb:segVal('fp'), track:val('tr'), password:val('pw')};
+  const p = {
+    lastName: val('ln'),
+    firstName: val('fn'),
+    gender: segVal('fg'),
+    category: segVal('fc'),
+    season: val('se'),
+    distance: dist,
+    time: val('ti').trim(),
+    pb: segVal('fp'),
+    track: val('tr'),
+    password: val('pw')
+  };
+
   if (!p.lastName.trim() || !p.firstName.trim()) return er.textContent = 'Укажите фамилию и имя';
   if (!p.gender) return er.textContent = 'Выберите пол';
   if (!dist) return er.textContent = 'Выберите дистанцию';
   if (!/^\d{1,2}:\d{2}:\d{2}([.,]\d+)?$/.test(p.time)) return er.textContent = 'Время в формате Ч:ММ:СС, например 0:35:43';
+
   btn.disabled = true; btn.textContent = 'Записываем…';
   try {
     const r = await api('add', p);
-    if (r.code === 'pwd') { er.textContent = r.error; btn.disabled = false; btn.textContent = 'Записать результат'; hap('error'); return; }
+    if (r.code === 'pwd') {
+      er.textContent = r.error;
+      btn.disabled = false;
+      btn.textContent = 'Записать результат';
+      hap('error');
+      return;
+    }
     hap('success'); ME = r.me; NEEDPWD = false;
     $('#v').innerHTML = `<div class="view card big"><h2>Результат записан</h2><span class="num">${esc(p.time)}</span><p>${esc(r.me.fn)}, ${esc(r.me.ln)} · ${esc(dist)}${r.pace ? ' · ' + esc(r.pace) : ''}</p>
       <div class="tags">${r.club ? '<span class="tag">🐾 Рекорд клуба</span>' : ''}${r.pb ? '<span class="tag">Личный рекорд</span>' : ''}${r.rank === 1 ? '<span class="tag">Лучший в сезоне</span>' : ''}${r.rank > 1 ? `<span class="tag">${r.rank} место в сезоне из ${r.total}</span>` : ''}</div></div>
       <button class="btn" data-t="top">Смотреть ТОП-10</button><button class="btn ghost" data-t="me">Мои результаты</button>`;
     S.dist = dist; S.gender = r.me.g; S.scope = r.me.cat === 'Тренер' ? 'all' : 'club';
     api('init').then(prepare).catch(() => {});
-  } catch (e) { er.textContent = e.message; btn.disabled = false; btn.textContent = 'Записать результат'; hap('error'); }
+  } catch (e) {
+    er.textContent = e.message;
+    btn.disabled = false;
+    btn.textContent = 'Записать результат';
+    hap('error');
+  }
 }
 
 /* ───────── КАЛЬКУЛЯТОР ТЕМПА ───────── */
-function distKm(){ if (val('cd') === '__c') { const k = parseFloat(val('ck').replace(',', '.')); return k > 0 ? k : null; } const d = DISTS.find(x => x.name === val('cd')); return d && d.m < 1e9 ? d.m / 1000 : null; }
+function distKm(){
+  if (val('cd') === '__c') {
+    const k = parseFloat(val('ck').replace(',', '.'));
+    return k > 0 ? k : null;
+  }
+  const d = DISTS.find(x => x.name === val('cd'));
+  return d && d.m < 1e9 ? d.m / 1000 : null;
+}
+
 function vCalc(){
   const m = S.mode;
   const dist = `<label>Дистанция</label><select id="cd">${DISTS.map(d => `<option ${d.name===S.dist?'selected':''}>${esc(d.name)}</option>`).join('')}<option value="__c">Другая (км)…</option></select><input id="ck" inputmode="decimal" placeholder="Сколько км, например 12,5" hidden style="margin-top:10px">`;
@@ -197,6 +250,7 @@ function vCalc(){
   ${m === 'pace' ? `<label>Время (Ч:ММ:СС)</label><input id="cv" inputmode="numeric" placeholder="0:50:00">` : `<label>Темп (мм:сс на км)</label><input id="cv" inputmode="numeric" placeholder="${m==='lap'?'4:00':'5:00'}">`}
   <div class="err" id="ce"></div><button class="btn" id="cc">Посчитать</button><div id="co" style="margin-top:16px"></div>`;
 }
+
 function calc(){
   const m = S.mode, ce = $('#ce'), co = $('#co'); ce.textContent = ''; co.innerHTML = '';
   if (m === 'lap') {
@@ -219,26 +273,49 @@ function calc(){
 
 /* ───────── РОУТИНГ / СОБЫТИЯ ───────── */
 const VIEWS = {rec:vRec, top:vTop, me:vMe, add:vAdd, calc:vCalc};
+
 function show(t){
-  TAB = t; $('#v').innerHTML = `<div class="view">${VIEWS[t]()}</div>`;
-  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t && !b.classList.contains('plus')));
-  window.scrollTo(0, 0); try { tg && tg.HapticFeedback.selectionChanged(); } catch (e) {}
+  TAB = t;
+  $('#v').innerHTML = `<div class="view">${VIEWS[t]()}</div>`;
+  document.querySelectorAll('#nav button').forEach(b =>
+    b.classList.toggle('on', b.dataset.t === t && !b.classList.contains('plus'))
+  );
+  window.scrollTo(0, 0);
+  try { tg && tg.HapticFeedback.selectionChanged(); } catch (e) {}
 }
-const redraw = () => { const y = scrollY; $('#v').innerHTML = `<div class="view" style="animation:none">${VIEWS[TAB]()}</div>`; scrollTo(0, y); };
+
+const redraw = () => {
+  const y = scrollY;
+  $('#v').innerHTML = `<div class="view" style="animation:none">${VIEWS[TAB]()}</div>`;
+  scrollTo(0, y);
+};
+
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-t]'); if (t) return show(t.dataset.t);
   const sg = e.target.closest('.seg button');
-  if (sg) { const id = sg.parentElement.id, v = sg.dataset.v;
+  if (sg) {
+    const id = sg.parentElement.id, v = sg.dataset.v;
     if (id === 'recS') { S.rec = v; return redraw(); }
     if (id === 'topG') { S.gender = v; return redraw(); }
     if (id === 'topS') { S.scope = v; return redraw(); }
     if (id === 'cm') { S.mode = v; return redraw(); }
-    sg.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === sg)); return; }
-  const ch = e.target.closest('.chip'); if (ch) { S.dist = ch.dataset.d; const sx = $('#chips').scrollLeft; redraw(); $('#chips').scrollLeft = sx; return; }
-  const rc = e.target.closest('.rc'); if (rc) { S.dist = rc.dataset.d; S.scope = S.rec; return show('top'); }
+    sg.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === sg));
+    return;
+  }
+  const ch = e.target.closest('.chip');
+  if (ch) {
+    S.dist = ch.dataset.d;
+    const sx = $('#chips').scrollLeft;
+    redraw();
+    $('#chips').scrollLeft = sx;
+    return;
+  }
+  const rc = e.target.closest('.rc');
+  if (rc) { S.dist = rc.dataset.d; S.scope = S.rec; return show('top'); }
   if (e.target.id === 'go') return submitAdd();
   if (e.target.id === 'cc') return calc();
 });
+
 document.addEventListener('change', e => {
   if (e.target.id === 'di') $('#dc').hidden = e.target.value !== '__c';
   if (e.target.id === 'cd') $('#ck').hidden = e.target.value !== '__c';
@@ -248,8 +325,11 @@ document.addEventListener('change', e => {
   try {
     if (API.indexOf('ВСТАВЬТЕ') === 0) throw new Error('Не указан URL веб-приложения (константа API)');
     prepare(await api('init'));
-    $('#nav').hidden = false; show('rec');
-  } catch (e) { $('#v').innerHTML = `<div class="load">Не удалось загрузить данные.<br><small>${esc(e.message)}</small></div>`; }
+    $('#nav').hidden = false;
+    show('rec');
+  } catch (e) {
+    $('#v').innerHTML = `<div class="load">Не удалось загрузить данные.<br><small>${esc(e.message)}</small></div>`;
+  }
 })();
 </script>
 </body>
