@@ -63,12 +63,12 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .splits{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.splits div{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .splits b{font-family:var(--fn);font-stretch:75%;font-weight:800;font-size:18px}
 
-/* Загрузка: минималистичный пиксельный котик бежит по короткой траве */
+/* Загрузка: минималистичный пиксельный котик бежит вправо по короткой траве */
 .load{min-height:70vh;display:grid;place-items:center;color:var(--tx2);text-align:center;padding:20px}
 .loader{display:flex;flex-direction:column;align-items:center;gap:12px}
 .pixel-cat svg{width:128px;height:84px;display:block;image-rendering:pixelated;overflow:hidden}
 .pixel-cat .lawn{animation:lawnScroll .9s linear infinite}
-@keyframes lawnScroll{from{transform:translateX(-30px)}to{transform:translateX(0)}}
+@keyframes lawnScroll{from{transform:translateX(0)}to{transform:translateX(-30px)}}
 .pixel-cat .cat-run{animation:catBob .2s steps(1,end) infinite alternate}
 @keyframes catBob{from{transform:translateY(0)}to{transform:translateY(-1px)}}
 .pixel-cat .tail{animation:tailWag .2s steps(1,end) infinite alternate}
@@ -85,7 +85,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .load-text .dots i:nth-child(3){animation-delay:.4s}
 @keyframes dotPulse{0%,80%,100%{opacity:.2}40%{opacity:1}}
 
-/* Hero-блок: фото не обрезается */
+/* Hero-блок */
 .hero{position:relative;border-radius:18px;overflow:hidden;margin-bottom:14px;min-height:310px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px 18px;border:1px solid var(--line);background:#0a0a0b;user-select:none}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#0a0a0b;filter:brightness(.72) contrast(1.03);pointer-events:none}
 .hero-collage{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:2px;filter:brightness(.55) contrast(1.04);pointer-events:none}
@@ -108,7 +108,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery-empty{padding:18px 8px;text-align:center;color:var(--tx3);font-size:13px}
 
-/* Нижнее меню с мягкой подсветкой */
+/* Нижнее меню */
 nav{position:fixed;inset:auto 0 0 0;z-index:9;display:flex;justify-content:space-around;align-items:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(10,10,11,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
 nav button{flex:1;padding:9px 4px;margin:0 2px;border-radius:14px;font-size:12px;font-weight:600;color:var(--tx3);position:relative;transition:color .25s ease,background .25s ease,box-shadow .25s ease,text-shadow .25s ease}
 nav button.on{
@@ -120,7 +120,7 @@ nav button.on{
 nav .plus{flex:none;width:52px;height:52px;margin-top:-22px;border-radius:50%;background:var(--acc);color:#0a0a0b;font-size:30px;font-weight:400;line-height:1;padding:0;box-shadow:0 10px 24px -8px var(--acc);position:relative;overflow:hidden}
 nav .plus::after{display:none}
 
-/* Редкий мягкий блик — 1 раз в 15 секунд */
+/* Редкий мягкий блик */
 @keyframes glintSweep{
   0%,88%{transform:translateX(-140%) skewX(-22deg);opacity:0}
   92%{opacity:.42}
@@ -176,58 +176,67 @@ nav .plus::after{display:none}
     <div class="loader">
       <div class="pixel-cat" aria-hidden="true">
         <svg viewBox="0 0 64 42" shape-rendering="crispEdges">
-          <!-- Трава: очень короткая, 1 px, с лёгкими кочками -->
+          <!-- Трава: очень короткая, 1 px, запас слева для бесшовной прокрутки -->
           <g class="lawn" fill="#3ddc84">
-            <rect x="0" y="38" width="4" height="1"/>
-            <rect x="6" y="38" width="4" height="1"/>
-            <rect x="12" y="38" width="4" height="1"/>
-            <rect x="18" y="38" width="4" height="1"/>
-            <rect x="24" y="38" width="4" height="1"/>
-            <rect x="30" y="38" width="4" height="1"/>
-            <rect x="36" y="38" width="4" height="1"/>
-            <rect x="42" y="38" width="4" height="1"/>
-            <rect x="48" y="38" width="4" height="1"/>
-            <rect x="54" y="38" width="4" height="1"/>
-            <rect x="60" y="38" width="4" height="1"/>
-            <rect x="66" y="38" width="4" height="1"/>
-            <rect x="72" y="38" width="4" height="1"/>
-            <rect x="78" y="38" width="4" height="1"/>
-            <rect x="84" y="38" width="4" height="1"/>
-            <rect x="90" y="38" width="4" height="1"/>
-            <rect x="96" y="38" width="4" height="1"/>
+            <rect x="-32" y="38" width="4" height="1"/>
+            <rect x="-26" y="38" width="4" height="1"/>
+            <rect x="-20" y="38" width="4" height="1"/>
+            <rect x="-14" y="38" width="4" height="1"/>
+            <rect x="-8" y="38" width="4" height="1"/>
+            <rect x="-2" y="38" width="4" height="1"/>
+            <rect x="4" y="38" width="4" height="1"/>
+            <rect x="10" y="38" width="4" height="1"/>
+            <rect x="16" y="38" width="4" height="1"/>
+            <rect x="22" y="38" width="4" height="1"/>
+            <rect x="28" y="38" width="4" height="1"/>
+            <rect x="34" y="38" width="4" height="1"/>
+            <rect x="40" y="38" width="4" height="1"/>
+            <rect x="46" y="38" width="4" height="1"/>
+            <rect x="52" y="38" width="4" height="1"/>
+            <rect x="58" y="38" width="4" height="1"/>
+            <rect x="64" y="38" width="4" height="1"/>
+            <rect x="70" y="38" width="4" height="1"/>
+            <rect x="76" y="38" width="4" height="1"/>
+            <rect x="82" y="38" width="4" height="1"/>
+            <rect x="88" y="38" width="4" height="1"/>
+            <rect x="94" y="38" width="4" height="1"/>
+            <rect x="100" y="38" width="4" height="1"/>
           </g>
 
           <g class="cat-run">
-            <!-- Хвост -->
-            <g class="tail">
-              <rect x="42" y="22" width="6" height="2" fill="#ff6a00"/>
-              <rect x="46" y="16" width="2" height="8" fill="#ff6a00"/>
+            <!-- Разворачиваем котика мордой вправо (он бежит вправо, трава едет влево) -->
+            <g transform="translate(64,0) scale(-1,1)">
+              <!-- Хвост (слева) -->
+              <g class="tail">
+                <rect x="42" y="22" width="6" height="2" fill="#ff6a00"/>
+                <rect x="46" y="16" width="2" height="8" fill="#ff6a00"/>
+              </g>
+
+              <!-- Задние лапки -->
+              <g class="leg-b"><rect x="32" y="30" width="3" height="8" fill="#ff6a00"/></g>
+              <g class="leg-a"><rect x="38" y="30" width="3" height="8" fill="#ff6a00"/></g>
+
+              <!-- Тело -->
+              <rect x="18" y="20" width="24" height="10" fill="#ff6a00"/>
+
+              <!-- Передние лапки -->
+              <g class="leg-a"><rect x="19" y="30" width="3" height="8" fill="#ff6a00"/></g>
+              <g class="leg-b"><rect x="25" y="30" width="3" height="8" fill="#ff6a00"/></g>
+
+              <!-- Голова (справа после отражения) -->
+              <rect x="12" y="10" width="22" height="16" fill="#ff6a00"/>
+
+              <!-- Уши -->
+              <rect x="12" y="4" width="6" height="6" fill="#ff6a00"/>
+              <rect x="26" y="4" width="6" height="6" fill="#ff6a00"/>
+
+              <!-- Глаза -->
+              <rect class="eye" x="16" y="14" width="3" height="3" fill="#0a0a0b"/>
+              <rect class="eye" x="24" y="14" width="3" height="3" fill="#0a0a0b"/>
+
+              <!-- Нос -->
+              <rect x="20" y="20" width="2" height="2" fill="#0a0a0b"/>
             </g>
-
-            <!-- Задние лапки -->
-            <g class="leg-b"><rect x="32" y="30" width="3" height="8" fill="#ff6a00"/></g>
-            <g class="leg-a"><rect x="38" y="30" width="3" height="8" fill="#ff6a00"/></g>
-
-            <!-- Тело -->
-            <rect x="18" y="20" width="24" height="10" fill="#ff6a00"/>
-
-            <!-- Передние лапки -->
-            <g class="leg-a"><rect x="19" y="30" width="3" height="8" fill="#ff6a00"/></g>
-            <g class="leg-b"><rect x="25" y="30" width="3" height="8" fill="#ff6a00"/></g>
-
-            <!-- Голова -->
-            <rect x="12" y="10" width="22" height="16" fill="#ff6a00"/>
-
-            <!-- Уши -->
-            <rect x="12" y="4" width="6" height="6" fill="#ff6a00"/>
-            <rect x="26" y="4" width="6" height="6" fill="#ff6a00"/>
-
-            <!-- Глаза -->
-            <rect class="eye" x="16" y="14" width="3" height="3" fill="#0a0a0b"/>
-            <rect class="eye" x="24" y="14" width="3" height="3" fill="#0a0a0b"/>
-
-            <!-- Нос -->
-            <rect x="20" y="20" width="2" height="2" fill="#0a0a0b"/>
           </g>
         </svg>
       </div>
@@ -268,7 +277,7 @@ function normImg(u) {
   const m3 = s.match(/drive\.google\.com\/uc\?[^#]*id=([^&]+)/);
   const id = (m1 && m1[1]) || (m2 && m2[1]) || (m3 && m3[1]);
   if (id) return 'https://lh3.googleusercontent.com/d/' + id + '=w1600';
-  return s;
+  return /^https?:\/\//i.test(s) ? s : '';
 }
 
 async function api(a, p){
@@ -311,14 +320,14 @@ function prepare(d){
 function best(list){const b={};list.forEach(r=>{const k=nameOf(r);if(!b[k]||r.sec<b[k].sec)b[k]=r});return Object.values(b).sort((a,b)=>a.sec-b.sec)}
 const seg = (id, items, cur, cls) => `<div class="seg ${cls||''}" id="${id}">${items.map(i => `<button data-v="${esc(i[0])}" class="${i[0]===cur?'on':''}">${esc(i[1])}</button>`).join('')}</div>`;
 
-/* ───────── ПРЕДЗАГРУЗКА ФОТО ───────── */
+/* ───────── ПРОВЕРКА И ПРЕДЗАГРУЗКА ФОТО ───────── */
 function preloadImage(url, timeoutMs) {
   return new Promise(resolve => {
     if (!url) return resolve(false);
     const img = new Image();
     let done = false;
     const finish = ok => { if (done) return; done = true; clearTimeout(timer); resolve(ok); };
-    const timer = setTimeout(() => finish(false), timeoutMs || 6000);
+    const timer = setTimeout(() => finish(false), timeoutMs || 7000);
     img.onload = () => finish(true);
     img.onerror = () => finish(false);
     img.referrerPolicy = 'no-referrer';
@@ -327,18 +336,23 @@ function preloadImage(url, timeoutMs) {
 }
 
 async function preloadInitialImages() {
-  const urls = [];
-  if (HERO_PHOTO) urls.push(HERO_PHOTO);
-  GALLERY.slice(0, 6).forEach(u => urls.push(u));
-  if (!urls.length) return;
-  await Promise.all(urls.map(u => preloadImage(u, 6000)));
+  // Проверяем hero-фото
+  if (HERO_PHOTO) {
+    const ok = await preloadImage(HERO_PHOTO, 7000);
+    if (!ok) HERO_PHOTO = '';
+  }
+  // Проверяем все фото галереи и убираем битые
+  if (GALLERY.length) {
+    const checks = await Promise.all(GALLERY.map(u => preloadImage(u, 7000)));
+    GALLERY = GALLERY.filter((_, i) => checks[i]);
+  }
 }
 
 /* ───────── О КЛУБЕ (ГЛАВНАЯ) ───────── */
 function renderHero() {
   const photos = GALLERY.filter(Boolean);
-  const collage = photos.length >= 2 ? `<div class="hero-collage">${photos.slice(0, 6).map(u => `<img src="${esc(u)}" referrerpolicy="no-referrer" alt="" onerror="this.remove()">`).join('')}</div>` : '';
-  const single = HERO_PHOTO ? `<img class="hero-bg" src="${esc(HERO_PHOTO)}" referrerpolicy="no-referrer" alt="" onerror="this.remove()">` : '';
+  const collage = photos.length >= 2 ? `<div class="hero-collage">${photos.slice(0, 6).map(u => `<img src="${esc(u)}" referrerpolicy="no-referrer" alt="">`).join('')}</div>` : '';
+  const single = HERO_PHOTO ? `<img class="hero-bg" src="${esc(HERO_PHOTO)}" referrerpolicy="no-referrer" alt="">` : '';
   const fallback = (!HERO_PHOTO && photos.length) ? collage : '';
   return `<div class="hero">
     ${single}${fallback}
@@ -353,7 +367,7 @@ function renderGalleryBlock() {
   if (!photos.length) {
     return `<div class="card gallery-card"><h2>Клуб в кадре</h2><div class="gallery-empty">Фото пока не добавлены (TG_media!B3:B8)</div></div>`;
   }
-  const items = photos.map((u, i) => `<button class="gallery-item" data-photo="${i}" aria-label="Фото ${i+1}"><img src="${esc(u)}" referrerpolicy="no-referrer" loading="lazy" alt="" onerror="this.parentElement.remove()"></button>`).join('');
+  const items = photos.map((u, i) => `<button class="gallery-item" data-photo="${i}" aria-label="Фото ${i+1}"><img src="${esc(u)}" referrerpolicy="no-referrer" loading="lazy" alt=""></button>`).join('');
   return `<div class="card gallery-card">
     <div class="rc-h" style="margin-bottom:0"><h2>Клуб в кадре</h2><span>${GALLERY.length} фото</span></div>
     <div class="gallery-grid">${items}</div>
@@ -579,7 +593,7 @@ function vAthleteProfile(ln, fn){
     <div class="ln">${l.map((r,i) => `<span class="${i===0?'b':''}">${fmtTime(r.sec)}${r.season?' · '+r.season:''}</span>`).join('')}</div></div>`; }).join('') || '<div class="empty">Нет результатов</div>'}`;
 }
 
-/* ───────── ЛАЙТБОКС ФОТО (стрелки + клавиатура + зацикливание) ───────── */
+/* ───────── ЛАЙТБОКС ФОТО ───────── */
 function openLightbox(index){
   const photos = GALLERY.filter(Boolean);
   if (!photos.length) return;
