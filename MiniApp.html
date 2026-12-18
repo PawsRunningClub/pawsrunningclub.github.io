@@ -63,15 +63,21 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .splits{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.splits div{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .splits b{font-family:var(--fn);font-stretch:75%;font-weight:800;font-size:18px}
 
-/* Загрузка: пиксельный котик */
+/* Загрузка: пиксельный котик бежит по лужайке */
 .load{min-height:70vh;display:grid;place-items:center;color:var(--tx2);text-align:center;padding:20px}
-.loader{display:flex;flex-direction:column;align-items:center;gap:10px}
-.pixel-cat svg{width:96px;height:72px;display:block;image-rendering:pixelated}
-.pixel-cat .tail{transform-origin:42px 28px;animation:tailWag .7s steps(2,end) infinite alternate}
-.pixel-cat .cat-body{animation:catBob .7s steps(2,end) infinite alternate}
-.pixel-cat .eye{animation:catBlink 2.4s steps(1) infinite}
-@keyframes tailWag{from{transform:rotate(-9deg)}to{transform:rotate(11deg)}}
+.loader{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pixel-cat svg{width:140px;height:76px;display:block;image-rendering:pixelated;overflow:visible}
+.pixel-cat .lawn{animation:lawnScroll .55s linear infinite}
+@keyframes lawnScroll{from{transform:translateX(0)}to{transform:translateX(-24px)}}
+.pixel-cat .cat-run{animation:catBob .28s steps(2,end) infinite alternate}
 @keyframes catBob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+.pixel-cat .tail{transform-origin:20px 30px;animation:tailWag .28s steps(2,end) infinite alternate}
+@keyframes tailWag{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}
+.pixel-cat .leg-a{animation:legRunA .28s steps(2,end) infinite alternate}
+.pixel-cat .leg-b{animation:legRunB .28s steps(2,end) infinite alternate}
+@keyframes legRunA{from{transform:translateX(-4px) translateY(0)}to{transform:translateX(4px) translateY(-2px)}}
+@keyframes legRunB{from{transform:translateX(4px) translateY(-2px)}to{transform:translateX(-4px) translateY(0)}}
+.pixel-cat .eye{animation:catBlink 2.4s steps(1) infinite}
 @keyframes catBlink{0%,92%,100%{opacity:1}94%,98%{opacity:0}}
 .load-text{font-size:14px;font-weight:600;color:var(--tx2);letter-spacing:.01em}
 .load-text .dots i{font-style:normal;animation:dotPulse 1.2s infinite}
@@ -79,9 +85,9 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .load-text .dots i:nth-child(3){animation-delay:.4s}
 @keyframes dotPulse{0%,80%,100%{opacity:.2}40%{opacity:1}}
 
-/* Hero-блок: не обрезаем фото */
+/* Hero-блок: фото не обрезается */
 .hero{position:relative;border-radius:18px;overflow:hidden;margin-bottom:14px;min-height:310px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px 18px;border:1px solid var(--line);background:#0a0a0b;user-select:none}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0a0a0b;filter:brightness(.72) contrast(1.03);pointer-events:none}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#0a0a0b;filter:brightness(.72) contrast(1.03);pointer-events:none}
 .hero-collage{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:2px;filter:brightness(.55) contrast(1.04);pointer-events:none}
 .hero-collage img{width:100%;height:100%;object-fit:cover;display:block}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(10,10,11,.38) 55%,rgba(10,10,11,.68) 100%);pointer-events:none;z-index:1}
@@ -126,7 +132,7 @@ nav .plus::after{display:none}
   pointer-events:none;animation:glintSweep 15s ease-in-out infinite;
 }
 
-/* Лента последних результатов — 255s */
+/* Лента последних результатов */
 .feed-wrap{margin:0 -16px 14px}
 .ticker-row{position:relative;overflow:hidden;white-space:nowrap;padding:4px 0;margin-bottom:8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .ticker-track{display:inline-flex;gap:8px;will-change:transform;padding:0 8px}
@@ -144,10 +150,21 @@ nav .plus::after{display:none}
 /* Модальные окна */
 .modal-bg{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.68);display:grid;place-items:center;padding:20px;backdrop-filter:blur(6px)}
 .modal-card{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line2);border-radius:22px;padding:20px;position:relative;overflow:hidden}
-.lightbox{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px}
-.lightbox img{max-width:100%;max-height:78vh;border-radius:14px;object-fit:contain}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.modal-close{padding:6px 10px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--tx2);font-size:12px;font-weight:600;line-height:1;width:auto;transition:border-color .18s,color .18s}
+.modal-close:active{border-color:var(--acc);color:var(--tx)}
+
+/* Лайтбокс фото */
+.lightbox{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.lightbox-stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;max-width:560px}
+.lightbox img{max-width:100%;max-height:76vh;border-radius:14px;object-fit:contain;background:#000}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:36px;height:48px;border-radius:10px;border:1px solid var(--line2);background:rgba(21,21,23,.85);color:var(--tx);font-size:28px;font-weight:300;line-height:1;display:grid;place-items:center;padding:0;user-select:none;transition:border-color .18s,color .18s,transform .15s}
+.lightbox-nav.prev{left:8px}
+.lightbox-nav.next{right:8px}
+.lightbox-nav:active{border-color:var(--acc);color:var(--acc);transform:translateY(-50%) scale(.94)}
 .lightbox-bar{width:100%;max-width:560px;display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--tx2);font-size:13px}
-.lightbox-close{padding:8px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line2);color:var(--tx);font-weight:600}
+.lightbox-close{padding:6px 10px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--tx);font-weight:600;font-size:12px;line-height:1}
+.lightbox-close:active{border-color:var(--acc);color:var(--acc)}
 
 @media (prefers-reduced-motion:no-preference){.view{animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
 @media (prefers-reduced-motion:reduce){.glint::after{animation:none}.ticker-row .ticker-track{animation:none}}
@@ -158,21 +175,74 @@ nav .plus::after{display:none}
   <div class="load">
     <div class="loader">
       <div class="pixel-cat" aria-hidden="true">
-        <svg viewBox="0 0 64 48" shape-rendering="crispEdges">
-          <g class="cat-body">
-            <rect x="18" y="22" width="24" height="18" fill="#ff6a00"/>
-            <rect x="14" y="10" width="28" height="18" fill="#ff6a00"/>
-            <rect x="14" y="6" width="8" height="8" fill="#ff6a00"/>
-            <rect x="34" y="6" width="8" height="8" fill="#ff6a00"/>
-            <rect class="eye" x="20" y="16" width="4" height="4" fill="#0a0a0b"/>
-            <rect class="eye" x="32" y="16" width="4" height="4" fill="#0a0a0b"/>
-            <rect x="26" y="22" width="4" height="4" fill="#0a0a0b"/>
-            <rect x="22" y="34" width="4" height="6" fill="#ff6a00"/>
-            <rect x="34" y="34" width="4" height="6" fill="#ff6a00"/>
+        <svg viewBox="0 0 140 76" shape-rendering="crispEdges">
+          <!-- Лужайка -->
+          <g class="lawn">
+            <rect x="0" y="58" width="288" height="18" fill="#1e5e2f"/>
+            <rect x="0" y="58" width="288" height="4" fill="#2f9e4f"/>
+            <g fill="#4cd964">
+              <rect x="6" y="54" width="2" height="6"/>
+              <rect x="30" y="54" width="2" height="6"/>
+              <rect x="54" y="54" width="2" height="6"/>
+              <rect x="78" y="54" width="2" height="6"/>
+              <rect x="102" y="54" width="2" height="6"/>
+              <rect x="126" y="54" width="2" height="6"/>
+              <rect x="150" y="54" width="2" height="6"/>
+              <rect x="174" y="54" width="2" height="6"/>
+              <rect x="198" y="54" width="2" height="6"/>
+              <rect x="222" y="54" width="2" height="6"/>
+              <rect x="246" y="54" width="2" height="6"/>
+              <rect x="270" y="54" width="2" height="6"/>
+            </g>
           </g>
-          <g class="tail">
-            <rect x="42" y="26" width="10" height="4" fill="#ff6a00"/>
-            <rect x="48" y="20" width="4" height="8" fill="#ff6a00"/>
+
+          <g class="cat-run">
+            <!-- Хвост -->
+            <g class="tail">
+              <rect x="20" y="34" width="12" height="5" fill="#ff6a00"/>
+              <rect x="12" y="28" width="12" height="5" fill="#ff6a00"/>
+              <rect x="8" y="22" width="5" height="8" fill="#ff6a00"/>
+              <rect x="12" y="20" width="5" height="5" fill="#ff9a3c"/>
+            </g>
+
+            <!-- Задние лапы -->
+            <g class="leg leg-b">
+              <rect x="36" y="46" width="6" height="12" fill="#e65100"/>
+              <rect x="33" y="55" width="10" height="4" fill="#bf360c"/>
+            </g>
+            <g class="leg leg-a">
+              <rect x="48" y="46" width="6" height="12" fill="#ff6a00"/>
+              <rect x="45" y="55" width="10" height="4" fill="#ff8533"/>
+            </g>
+
+            <!-- Тело -->
+            <rect x="32" y="28" width="54" height="20" fill="#ff6a00"/>
+            <rect x="36" y="28" width="46" height="4" fill="#ff8a3d"/>
+            <rect x="42" y="30" width="4" height="12" fill="#e65100"/>
+            <rect x="54" y="30" width="4" height="12" fill="#e65100"/>
+            <rect x="66" y="30" width="4" height="12" fill="#e65100"/>
+
+            <!-- Передние лапы -->
+            <g class="leg leg-a">
+              <rect x="74" y="46" width="6" height="12" fill="#ff6a00"/>
+              <rect x="71" y="55" width="10" height="4" fill="#ff8533"/>
+            </g>
+            <g class="leg leg-b">
+              <rect x="84" y="46" width="6" height="12" fill="#e65100"/>
+              <rect x="81" y="55" width="10" height="4" fill="#bf360c"/>
+            </g>
+
+            <!-- Голова -->
+            <rect x="84" y="14" width="24" height="22" fill="#ff6a00"/>
+            <rect x="84" y="6" width="8" height="10" fill="#ff6a00"/>
+            <rect x="100" y="6" width="8" height="10" fill="#ff6a00"/>
+            <rect x="86" y="8" width="4" height="5" fill="#ffb066"/>
+            <rect x="102" y="8" width="4" height="5" fill="#ffb066"/>
+            <rect class="eye" x="88" y="20" width="4" height="4" fill="#0a0a0b"/>
+            <rect class="eye" x="98" y="20" width="4" height="4" fill="#0a0a0b"/>
+            <rect x="94" y="26" width="4" height="3" fill="#0a0a0b"/>
+            <rect x="92" y="32" width="10" height="4" fill="#fff3e0"/>
+            <rect x="78" y="30" width="8" height="4" fill="#3ddc84"/>
           </g>
         </svg>
       </div>
@@ -183,13 +253,14 @@ nav .plus::after{display:none}
 <nav id="nav" hidden>
   <button data-t="stats">О клубе</button>
   <button data-t="rec">Рекорды</button>
-  <button data-t="plus" class="plus" aria-label="Добавить или мои результаты">+</button>
+  <button data-t="plus" class="plus" aria-label="Личный кабинет">+</button>
   <button data-t="top">ТОП-10</button>
   <button data-t="calc">Темп</button>
 </nav>
 <script>
 /* ⬇️ URL веб-приложения Apps Script (заканчивается на /exec) */
 const API = 'https://script.google.com/macros/s/AKfycbyOtNeZakt17Q68ZIBd9j-1is5xiZEYWhJHNPzUYNnoeUql1y6hW28MPlj2b_g15gIGdQ/exec';
+const DEFAULT_TOP_DIST = '10 км';
 
 const tg = window.Telegram && Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#0a0a0b'); tg.setBackgroundColor('#0a0a0b'); } catch (e) {} }
@@ -225,6 +296,19 @@ let GALLERY = [];
 const S = {rec:'club', scope:'club', gender:'М', dist:null, mode:'pace'};
 const inScope = (r, sc) => sc === 'all' || r.cat === 'Ученик клуба';
 
+function pickDefaultTopDist(){
+  return DISTS.find(x => x.name === DEFAULT_TOP_DIST)
+    || DISTS.find(x => x.name.replace(/\s/g, '') === '10км')
+    || DISTS.find(x => ALL.some(r => r.dist === x.name))
+    || DISTS[0] || null;
+}
+function resetTopDefaults(){
+  const d = pickDefaultTopDist();
+  S.dist = d ? d.name : null;
+  S.gender = 'М';
+  S.scope = 'club';
+}
+
 function prepare(d){
   D = d.payload; ME = d.me || {}; NEEDPWD = !!d.needPassword; ALL = D.results || [];
   HERO_PHOTO = normImg(d.welcomePhotoUrl || '');
@@ -233,7 +317,10 @@ function prepare(d){
   DISTS = Array.from(new Set(ALL.map(r => r.dist))).map(n => ({name:n, m:m[n] || 1e9})).sort((a,b) => a.m-b.m);
   D.distances.forEach(x => { if (!DISTS.find(y => y.name === x.name)) DISTS.push({name:x.name, m:x.m}); });
   DISTS.sort((a,b) => a.m-b.m);
-  if (!S.dist || !DISTS.find(x => x.name === S.dist)) S.dist = (DISTS.find(x => ALL.some(r => r.dist === x.name)) || DISTS[0] || {}).name;
+  if (!S.dist || !DISTS.find(x => x.name === S.dist)) {
+    const dft = pickDefaultTopDist();
+    S.dist = dft ? dft.name : null;
+  }
 }
 
 function best(list){const b={};list.forEach(r=>{const k=nameOf(r);if(!b[k]||r.sec<b[k].sec)b[k]=r});return Object.values(b).sort((a,b)=>a.sec-b.sec)}
@@ -357,7 +444,7 @@ function vStats(){
   </div>`;
 }
 
-/* ───────── РЕКОРДЫ (без «Абсолют») ───────── */
+/* ───────── РЕКОРДЫ КЛУБА (без «Абсолют») ───────── */
 function vRec(){
   const rows = DISTS.slice().reverse().map(d => {
     const l = ALL.filter(r => r.dist === d.name && r.cat === 'Ученик клуба');
@@ -372,6 +459,7 @@ function vRec(){
 
 /* ───────── ТОП-10 ───────── */
 function vTop(){
+  if (!S.dist || !DISTS.find(x => x.name === S.dist)) resetTopDefaults();
   const l = ALL.filter(r => r.dist === S.dist && r.g === S.gender && inScope(r, S.scope));
   const top = best(l).slice(0, 10), b = top[0];
   const sorted = DISTS.slice().sort((a,b) => b.m - a.m);
@@ -506,25 +594,59 @@ function vAthleteProfile(ln, fn){
     <div class="ln">${l.map((r,i) => `<span class="${i===0?'b':''}">${fmtTime(r.sec)}${r.season?' · '+r.season:''}</span>`).join('')}</div></div>`; }).join('') || '<div class="empty">Нет результатов</div>'}`;
 }
 
-/* ───────── ЛАЙТБОКС ФОТО ───────── */
+/* ───────── ЛАЙТБОКС ФОТО (стрелки + клавиатура + зацикливание) ───────── */
 function openLightbox(index){
   const photos = GALLERY.filter(Boolean);
   if (!photos.length) return;
-  let cur = Math.max(0, Math.min(index, photos.length - 1));
+  let cur = ((Number(index) || 0) % photos.length + photos.length) % photos.length;
   const box = document.createElement('div');
   box.className = 'lightbox';
+  const close = () => {
+    document.removeEventListener('keydown', onKey);
+    box.remove();
+  };
   const render = () => {
     box.innerHTML = `
-      <img src="${esc(photos[cur])}" referrerpolicy="no-referrer" alt="">
+      <div class="lightbox-stage">
+        <button class="lightbox-nav prev" id="lbPrev" aria-label="Предыдущее фото">‹</button>
+        <img src="${esc(photos[cur])}" referrerpolicy="no-referrer" alt="">
+        <button class="lightbox-nav next" id="lbNext" aria-label="Следующее фото">›</button>
+      </div>
       <div class="lightbox-bar">
         <span>${cur + 1} / ${photos.length}</span>
         <button class="lightbox-close" id="lbClose">Закрыть</button>
       </div>`;
-    box.querySelector('#lbClose').onclick = () => box.remove();
+    box.querySelector('#lbClose').onclick = close;
+    box.querySelector('#lbPrev').onclick = e => {
+      e.stopPropagation();
+      cur = (cur - 1 + photos.length) % photos.length;
+      render();
+    };
+    box.querySelector('#lbNext').onclick = e => {
+      e.stopPropagation();
+      cur = (cur + 1) % photos.length;
+      render();
+    };
   };
+  const onKey = e => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      cur = (cur - 1 + photos.length) % photos.length;
+      render();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      cur = (cur + 1) % photos.length;
+      render();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+    }
+  };
+  document.addEventListener('keydown', onKey);
   render();
-  box.addEventListener('click', e => { if (e.target === box) box.remove(); });
+  box.addEventListener('click', e => { if (e.target === box) close(); });
   document.body.appendChild(box);
+  tapHap();
 }
 
 /* ───────── МОДАЛКИ ───────── */
@@ -539,13 +661,15 @@ function openModal(html){
 
 function openPwdModal(){
   const modal = openModal(`
-    <h2 style="margin-bottom:10px">🔒 Доступ к результатам</h2>
+    <div class="modal-head">
+      <h2>🔒 Личный кабинет</h2>
+      <button class="modal-close" id="pwdCancel">Закрыть</button>
+    </div>
     <p class="sub" style="margin:0 0 12px">Введите пароль, чтобы добавлять результаты и смотреть личный кабинет.</p>
     <label>Пароль</label>
     <input id="pwdInput" type="password" autocomplete="off" placeholder="Пароль">
     <div class="err" id="pwdErr"></div>
     <button class="btn" id="pwdOk" style="margin-top:14px">Войти</button>
-    <button class="btn ghost" id="pwdCancel" style="margin-top:8px">Отмена</button>
   `);
   const close = () => modal.remove();
   modal.querySelector('#pwdCancel').onclick = close;
@@ -574,10 +698,12 @@ function openPwdModal(){
 
 function openPlusMenu(){
   const modal = openModal(`
-    <h2 style="margin-bottom:12px">Результаты</h2>
+    <div class="modal-head">
+      <h2>Личный кабинет</h2>
+      <button class="modal-close" id="plusClose">Закрыть</button>
+    </div>
     <button class="btn" id="plusAdd" style="margin-top:0">➕ Добавить результат</button>
     <button class="btn ghost" id="plusMe" style="margin-top:10px">📊 Мои результаты</button>
-    <button class="btn ghost" id="plusClose" style="margin-top:16px">Закрыть</button>
   `);
   modal.querySelector('#plusAdd').onclick = () => { modal.remove(); show('add'); };
   modal.querySelector('#plusMe').onclick = () => { modal.remove(); show('me'); };
@@ -595,6 +721,7 @@ const VIEWS = {stats:vStats, rec:vRec, top:vTop, add:vAdd, me:vMe, calc:vCalc};
 function show(t, arg){
   if (t === 'plus') { openPlus(); return; }
   if (t === 'athletes') { ATH_FILTER = arg || 'all'; TAB = 'athletes'; $('#v').innerHTML = `<div class="view">${vAthletes(ATH_FILTER)}</div>`; window.scrollTo(0,0); return; }
+  if (t === 'top' && (!S.dist || !DISTS.find(x => x.name === S.dist))) resetTopDefaults();
   TAB = t;
   $('#v').innerHTML = `<div class="view">${VIEWS[t]()}</div>`;
   document.querySelectorAll('#nav button').forEach(b => {
@@ -606,7 +733,11 @@ function show(t, arg){
 const redraw = () => { const y = scrollY; $('#v').innerHTML = `<div class="view" style="animation:none">${VIEWS[TAB]()}</div>`; scrollTo(0, y); };
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-t]'); if (t) return show(t.dataset.t);
+  const t = e.target.closest('[data-t]');
+  if (t) {
+    if (t.dataset.t === 'top' && t.closest('#nav')) resetTopDefaults();
+    return show(t.dataset.t);
+  }
 
   const ph = e.target.closest('[data-photo]');
   if (ph) { tapHap(); return openLightbox(Number(ph.dataset.photo) || 0); }
@@ -657,7 +788,7 @@ document.addEventListener('change', e => {
   try {
     if (API.indexOf('ВСТАВЬТЕ') === 0) throw new Error('Не указан URL веб-приложения (константа API)');
     prepare(await api('init'));
-    await preloadInitialImages();   // ждём hero-фото и первые фото галереи
+    await preloadInitialImages();
     $('#nav').hidden = false;
     show('stats');
   } catch (e) {
