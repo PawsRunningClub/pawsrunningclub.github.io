@@ -26,9 +26,9 @@ h2{font-family:var(--fd);font-weight:800;font-size:13px;text-transform:uppercase
 .chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:9px 15px;border-radius:99px;border:1px solid var(--line2);font-weight:600;font-size:13px;color:var(--tx2);white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#0a0a0b}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 45%),var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px;position:relative;overflow:hidden}
-.rc{width:100%;text-align:left;display:block;transition:border-color .2s,transform .15s}
-.rc:active{border-color:var(--acc);transform:scale(.995)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px;position:relative;overflow:hidden;transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.rc{width:100%;text-align:left;display:block;user-select:none}
+.rc:active,.stat-btn:active,.ticker-pill:active{transform:scale(.972);border-color:var(--acc);background:var(--card2);box-shadow:0 0 0 1px rgba(255,106,0,.35),0 10px 22px -10px rgba(255,106,0,.55)}
 .rc-h{display:flex;justify-content:space-between;margin-bottom:4px}.rc-h span{font-size:12px;color:var(--tx3)}
 .rr{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
 .rr:first-of-type{border-top:0}
@@ -48,7 +48,7 @@ input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,1
 select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a6a39b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn{display:block;width:100%;padding:16px;border-radius:99px;background:var(--acc);color:#0a0a0b;font-weight:700;font-size:16px;margin-top:20px;position:relative;overflow:hidden;transition:transform .15s,opacity .2s}
-.btn:active{transform:scale(.99)}
+.btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.5}.btn.ghost{background:var(--card);color:var(--tx);border:1px solid var(--line2)}
 .btn.green{background:var(--green);color:#052e16;font-weight:800;box-shadow:0 10px 26px -8px rgba(0,230,118,.65)}
 .err{color:#ff6b6b;font-size:13px;margin-top:12px;min-height:18px}
@@ -57,12 +57,24 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .tag{padding:6px 12px;border-radius:99px;background:var(--soft);color:var(--acc);font-weight:700;font-size:13px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
 .stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;position:relative;overflow:hidden}.stats .num{font-size:30px;display:block}.stats small{color:var(--tx2);font-size:11px}
-.stats button.stat-btn{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;position:relative;overflow:hidden;transition:border-color .2s}
-.stats button.stat-btn:active{border-color:var(--acc)}
+.stats button.stat-btn{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;position:relative;overflow:hidden;transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .18s,background .18s,box-shadow .18s}
 .ln{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ln span{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--card2);color:var(--tx2)}
 .ln span.b{background:var(--soft);color:var(--acc);font-weight:700}.ln a{color:inherit}
 .splits{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.splits div{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .splits b{font-family:var(--fn);font-stretch:75%;font-weight:800;font-size:18px}
+
+/* Hero-блок с фото в стиле сайта */
+.hero{position:relative;border-radius:18px;overflow:hidden;margin-bottom:14px;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px 18px;border:1px solid var(--line);background:#111;user-select:none}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.62) contrast(1.04);transform:scale(1.01)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.22) 0%,rgba(10,10,11,.42) 55%,rgba(10,10,11,.72) 100%);pointer-events:none}
+.hero-meta{position:relative;z-index:1;display:flex;align-items:center;gap:6px;font-size:9px;letter-spacing:.02em;color:rgba(255,255,255,.68);margin-bottom:6px;text-transform:none}
+.hero-meta i{width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 8px var(--green)}
+.hero-title{position:relative;z-index:1;font-family:var(--fd);font-weight:900;text-transform:uppercase;line-height:.8;letter-spacing:-.045em;font-size:clamp(2.1rem,12vw,3.2rem)}
+.hero-title .w{display:block;color:#fff}
+.hero-title .outline{display:block;color:transparent;-webkit-text-stroke:1.8px rgba(255,255,255,.92)}
+.hero-title .acc{display:block;color:var(--acc)}
+.hero-dot{position:absolute;right:14px;bottom:14px;z-index:1;width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.45);display:grid;place-items:center}
+.hero-dot::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc)}
 
 /* Нижнее меню с мягкой подсветкой */
 nav{position:fixed;inset:auto 0 0 0;z-index:9;display:flex;justify-content:space-around;align-items:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(10,10,11,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
@@ -89,15 +101,15 @@ nav .plus::after{display:none}
   pointer-events:none;animation:glintSweep 15s ease-in-out infinite;
 }
 
-/* Лента последних результатов — медленная */
+/* Лента последних результатов — в 3 раза медленнее (255s) */
 .feed-wrap{margin:0 -16px 14px}
 .ticker-row{position:relative;overflow:hidden;white-space:nowrap;padding:4px 0;margin-bottom:8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .ticker-track{display:inline-flex;gap:8px;will-change:transform;padding:0 8px}
-.ticker-row.ltr .ticker-track{animation:scrollLTR 85s linear infinite}
-.ticker-row.rtl .ticker-track{animation:scrollRTL 85s linear infinite}
+.ticker-row.ltr .ticker-track{animation:scrollLTR 255s linear infinite}
+.ticker-row.rtl .ticker-track{animation:scrollRTL 255s linear infinite}
 @keyframes scrollLTR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @keyframes scrollRTL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.ticker-pill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:12px;color:var(--tx2)}
+.ticker-pill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:12px;color:var(--tx2);transition:transform .16s ease,border-color .18s ease,background .18s ease}
 .ticker-pill b{color:var(--tx);font-weight:700}
 .ticker-pill .tm{font-family:var(--fn);font-stretch:70%;font-weight:800;font-size:15px;color:var(--acc)}
 .ticker-pill.m{border-color:rgba(106,165,255,.25)}
@@ -115,7 +127,7 @@ nav .plus::after{display:none}
 <body>
 <main id="v"><div class="load">Загружаем…</div></main>
 <nav id="nav" hidden>
-  <button data-t="stats">Цифры</button>
+  <button data-t="stats">О клубе</button>
   <button data-t="rec">Рекорды</button>
   <button data-t="plus" class="plus" aria-label="Добавить или мои результаты">+</button>
   <button data-t="top">ТОП-10</button>
@@ -131,6 +143,7 @@ const $ = (s, r) => (r || document).querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad = n => String(n).padStart(2, '0');
 const hap = k => { try { tg && tg.HapticFeedback.notificationOccurred(k); } catch (e) {} };
+const tapHap = () => { try { tg && tg.HapticFeedback.impactOccurred('light'); } catch (e) {} };
 const nameOf = r => r.ln + ' ' + r.fn;
 function fmtTime(sec){const t=Math.round(sec*10)/10,h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t-h*3600-m*60,w=Math.floor(s+1e-9),d=Math.round((s-w)*10);let o=h>0?h+':'+pad(m)+':'+pad(w):m+':'+pad(w);return d>0?o+','+d:o}
 const fmtPace = p => p ? Math.floor(p/60) + ':' + pad(Math.round(p%60)) + '/км' : '';
@@ -142,12 +155,13 @@ async function api(a, p){
   const j = await r.json(); if (j.error && !j.code) throw new Error(j.error); return j;
 }
 
-let D, ALL = [], DISTS = [], ME = {}, NEEDPWD = false, TAB = 'stats', ATH_FILTER = 'all';
+let D, ALL = [], DISTS = [], ME = {}, NEEDPWD = false, TAB = 'stats', ATH_FILTER = 'all', HERO_PHOTO = '';
 const S = {rec:'club', scope:'club', gender:'М', dist:null, mode:'pace'};
 const inScope = (r, sc) => sc === 'all' || r.cat === 'Ученик клуба';
 
 function prepare(d){
   D = d.payload; ME = d.me || {}; NEEDPWD = !!d.needPassword; ALL = D.results || [];
+  HERO_PHOTO = d.welcomePhotoUrl || (d.holiday && d.holiday.photoUrl) || '';
   const m = {}; D.distances.forEach(x => m[x.name] = x.m);
   DISTS = Array.from(new Set(ALL.map(r => r.dist))).map(n => ({name:n, m:m[n] || 1e9})).sort((a,b) => a.m-b.m);
   D.distances.forEach(x => { if (!DISTS.find(y => y.name === x.name)) DISTS.push({name:x.name, m:x.m}); });
@@ -158,7 +172,7 @@ function prepare(d){
 function best(list){const b={};list.forEach(r=>{const k=nameOf(r);if(!b[k]||r.sec<b[k].sec)b[k]=r});return Object.values(b).sort((a,b)=>a.sec-b.sec)}
 const seg = (id, items, cur, cls) => `<div class="seg ${cls||''}" id="${id}">${items.map(i => `<button data-v="${esc(i[0])}" class="${i[0]===cur?'on':''}">${esc(i[1])}</button>`).join('')}</div>`;
 
-/* ───────── ГЛАВНАЯ: ЦИФРЫ КЛУБА + ЛЕНТА ───────── */
+/* ───────── О КЛУБЕ (ГЛАВНАЯ) + HERO + ЛЕНТА ───────── */
 function vStats(){
   const recent = ALL.slice().reverse();
   const menFeed = recent.filter(r => r.g === 'М').slice(0, 20);
@@ -188,7 +202,14 @@ function vStats(){
   const tr = total - stu;
   const pbShare = ALL.length ? Math.round(ALL.filter(r=>r.pb).length/ALL.length*100) : 0;
 
-  return `<h1>Цифры <em>клуба</em></h1><p class="sub">Статистика и последние результаты клуба.</p>
+  return `<h1>О <em>клубе</em></h1><p class="sub">Статистика и последние результаты клуба.</p>
+
+  <div class="hero">
+    <div class="hero-bg"${HERO_PHOTO ? ` style="background-image:url('${esc(HERO_PHOTO)}')"` : ''}></div>
+    <div class="hero-meta"><i></i> Сезон 2026 · Paws Running Club</div>
+    <div class="hero-title"><span class="w">PAWS</span><span class="outline">RUNNING</span><span class="acc">CLUB</span></div>
+    <div class="hero-dot"></div>
+  </div>
 
   <div class="feed-wrap">
     <div class="ticker-row ltr"><div class="ticker-track">${menTrack}</div></div>
@@ -357,8 +378,8 @@ function vAthletes(filter){
   const badge = f === 'М' ? 'g-m' : (f === 'Ж' ? 'g-f' : '');
   return `<h1><em>${title}</em></h1>
   <p class="sub">Нажмите на имя, чтобы открыть профиль. Всего: ${list.length}</p>
-  <button class="btn ghost" data-t="stats" style="margin-top:0;margin-bottom:14px">← Назад к цифрам клуба</button>
-  ${list.map(a => `<button class="card rc" data-athlete="${esc(a.ln+'|'+a.fn)}"><div class="rc-h"><h2 class="${badge}">${esc(a.ln)} ${esc(a.fn)}</h2><span>${a.n} рез.</span></div>
+  <button class="btn ghost" data-t="stats" style="margin-top:0;margin-bottom:14px">← Назад к клубу</button>
+  ${list.map(a => `<button class="card rc glint" data-athlete="${esc(a.ln+'|'+a.fn)}"><div class="rc-h"><h2 class="${badge}">${esc(a.ln)} ${esc(a.fn)}</h2><span>${a.n} рез.</span></div>
     <div class="who"><small>${a.g==='М'?'Мужчина':'Женщина'} · ${esc(a.cat)}</small></div></button>`).join('') || '<div class="empty">Пока нет спортсменов</div>'}`;
 }
 
@@ -432,6 +453,7 @@ function openPlusMenu(){
 }
 
 function openPlus(){
+  tapHap();
   if (NEEDPWD) openPwdModal();
   else openPlusMenu();
 }
@@ -455,10 +477,11 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-t]'); if (t) return show(t.dataset.t);
 
   const oa = e.target.closest('[data-open-athletes]');
-  if (oa) return show('athletes', oa.dataset.openAthletes);
+  if (oa) { tapHap(); return show('athletes', oa.dataset.openAthletes); }
 
   const ath = e.target.closest('[data-athlete]');
   if (ath) {
+    tapHap();
     const [ln,fn] = ath.dataset.athlete.split('|');
     $('#v').innerHTML = `<div class="view">${vAthleteProfile(ln,fn)}</div>`;
     window.scrollTo(0,0);
@@ -481,6 +504,7 @@ document.addEventListener('click', e => {
 
   const rc = e.target.closest('.rc');
   if (rc && !rc.dataset.athlete) {
+    tapHap();
     S.dist = rc.dataset.d;
     S.scope = S.rec;
     return show('top');
