@@ -101,10 +101,17 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 }
 .pixel-cat .tail{animation:tailWag .3s steps(1,end) infinite alternate}
 @keyframes tailWag{from{transform:translateY(0)}to{transform:translateY(-2px)}}
-.pixel-cat .leg-a{animation:legA .2s steps(1,end) infinite alternate}
-.pixel-cat .leg-b{animation:legB .2s steps(1,end) infinite alternate}
-@keyframes legA{from{transform:translateX(0)}to{transform:translateX(-2px)}}
-@keyframes legB{from{transform:translateX(0)}to{transform:translateX(2px)}}
+/* Бег: лапа стоит и уезжает назад, затем поднимается и выносится вперёд; пары в противофазе */
+.pixel-cat .leg-a{animation:gaitA .4s steps(1,end) infinite}
+.pixel-cat .leg-b{animation:gaitB .4s steps(1,end) infinite}
+@keyframes gaitA{0%{transform:translate(3px,0)}25%{transform:translate(0,0)}50%{transform:translate(-3px,-2px)}75%{transform:translate(0,-3px)}}
+@keyframes gaitB{0%{transform:translate(-3px,-2px)}25%{transform:translate(0,-3px)}50%{transform:translate(3px,0)}75%{transform:translate(0,0)}}
+/* Финиш: забор исчезает, справа выезжает арка, котик пробегает под ней */
+.pixel-cat .arch{display:none}
+.pixel-cat.finishing .arch{display:block;animation:archMove 2.4s linear forwards}
+.pixel-cat.finishing .fence{display:none}
+.pixel-cat.finishing .jump{animation:none}
+@keyframes archMove{from{transform:translateX(104px)}to{transform:translateX(-64px)}}
 .pixel-cat .eye{animation:blink 3s steps(1) infinite}
 @keyframes blink{0%,92%,100%{opacity:1}95%,98%{opacity:0}}
 .load-text{font-size:14px;font-weight:600;color:var(--tx2)}
@@ -114,18 +121,38 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 @keyframes dotPulse{0%,80%,100%{opacity:.2}40%{opacity:1}}
 
 /* Hero */
-.hero{position:relative;border-radius:var(--r);overflow:hidden;margin-bottom:16px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;border:1px solid var(--line);background:var(--bg2);user-select:none}
+.hero{position:relative;border-radius:var(--r);overflow:hidden;margin-bottom:16px;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;border:1px solid var(--line);background:var(--bg2);user-select:none}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;pointer-events:none}
 .hero-collage{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:2px;pointer-events:none}
 .hero-collage img{width:100%;height:100%;object-fit:cover;display:block}
 .hero::after{content:"";position:absolute;inset:0;background:rgba(10,10,11,.5);pointer-events:none;z-index:1}
 .hero-meta{position:relative;z-index:2;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:rgba(246,244,239,.85);margin-bottom:10px}
 .hero-meta i{width:6px;height:6px;border-radius:50%;background:#3ddc84;display:inline-block}
-.hero-title{position:relative;z-index:2;font-family:var(--fd);font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.045em;font-size:clamp(2rem,11.5vw,3.1rem)}
+.hero-title{position:relative;z-index:2;font-family:var(--fd);font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.045em;font-size:clamp(2.5rem,15vw,4rem)}
 .hero-title .w{display:block;color:#fff}
 .hero-title .outline{display:block;color:transparent;-webkit-text-stroke:1.6px #f6f4ef}
 .hero-title .acc{display:block;color:var(--acc)}
 .hero-dot{display:none}
+/* Слежение за указателем: фото уходит против движения, надпись — за ним */
+.hero-bg,.hero-collage{transform:translate3d(calc(var(--px,0)*-12px),calc(var(--py,0)*-9px),0) scale(1.1);will-change:transform}
+.hero-title{transform:translate3d(calc(var(--px,0)*7px),calc(var(--py,0)*5px),0);will-change:transform}
+.hero-meta{transform:translate3d(calc(var(--px,0)*4px),calc(var(--py,0)*3px),0)}
+@media (prefers-reduced-motion:reduce){.hero-bg,.hero-collage,.hero-title,.hero-meta{transform:none}.hero-bg,.hero-collage{transform:scale(1.02)}}
+
+/* Крупная бегущая надпись под hero */
+.brand-strip{overflow:hidden;white-space:nowrap;margin:-4px -16px 14px;padding:4px 0}
+.brand-track{display:inline-flex;animation:scrollLTR 45s linear infinite}
+.brand-track span{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:46px;letter-spacing:-.045em;line-height:1.1;color:transparent;-webkit-text-stroke:1px var(--line2);padding-right:30px}
+.brand-track span:nth-child(4n+2){color:var(--acc);-webkit-text-stroke:0}
+/* Появление блоков */
+.rv{opacity:0}
+.rv.in{opacity:1;animation:rvIn .55s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes rvIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* Лидер ТОП-10 крупнее остальных */
+.card>.row:first-child .rk{font-size:46px}
+.card>.row:first-child .tm{font-size:46px;color:var(--acc)}
+.card>.row:first-child .who{font-size:15px}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1}.rv.in{animation:none}.brand-track{animation:none}}
 
 /* Клуб в кадре */
 .gallery-card{padding:18px 14px 14px}
@@ -206,6 +233,16 @@ nav .plus.on{background:var(--acc)}
             </g>
             <g fill="#c9965f"><rect x="0" y="32" width="15" height="2"/><rect x="0" y="37" width="15" height="2"/></g>
             <g fill="#7d5733"><rect x="0" y="34" width="15" height="1"/><rect x="0" y="39" width="15" height="1"/></g>
+          </g>
+
+          <!-- арка FINISH (появляется, когда страница готова) -->
+          <defs><pattern id="chk" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#f6f4ef"/><rect x="2" y="2" width="2" height="2" fill="#f6f4ef"/><rect x="2" width="2" height="2" fill="#0a0a0b"/><rect y="2" width="2" height="2" fill="#0a0a0b"/></pattern></defs>
+          <g class="arch">
+            <rect x="0" y="-6" width="3" height="47" fill="#e8e6e0"/>
+            <rect x="53" y="-6" width="3" height="47" fill="#e8e6e0"/>
+            <rect x="0" y="-13" width="56" height="11" fill="#ff6a00"/>
+            <text x="28" y="-4.6" text-anchor="middle" font-family="Unbounded,Archivo,sans-serif" font-weight="900" font-size="7" letter-spacing=".4" fill="#0a0a0b">FINISH</text>
+            <rect x="0" y="-2" width="56" height="4" fill="url(#chk)"/>
           </g>
 
           <!-- котик: бежит вправо, на заборе прыгает -->
@@ -415,6 +452,8 @@ function vStats(){
   return `<h1>О <em>клубе</em></h1><p class="sub">Статистика и последние результаты клуба.</p>
 
   ${renderHero()}
+
+  <div class="brand-strip" aria-hidden="true"><div class="brand-track">${'<span>Paws Running Club</span>'.repeat(8)}</div></div>
 
   <div class="feed-wrap">
     <div class="ticker-row ltr"><div class="ticker-track">${menTrack}</div></div>
@@ -709,6 +748,7 @@ function show(t, arg){
     b.classList.toggle('on', b.dataset.t === t);
   });
   window.scrollTo(0, 0); try { tg && tg.HapticFeedback.selectionChanged(); } catch (e) {}
+  setTimeout(fx, 0);
 }
 const redraw = () => { const y = scrollY; $('#v').innerHTML = `<div class="view" style="animation:none">${VIEWS[TAB]()}</div>`; scrollTo(0, y); };
 
@@ -764,11 +804,88 @@ document.addEventListener('change', e => {
   if (e.target.id === 'cd') $('#ck').hidden = e.target.value !== '__c';
 });
 
+/* ───────── ФИНИШ КОТИКА ───────── */
+// Данные готовы: ждём конца текущего прыжка, убираем забор, выезжает арка FINISH, котик пробегает под ней.
+function finishLoader(){
+  return new Promise(res => {
+    const L = document.querySelector('.pixel-cat');
+    if (!L || matchMedia('(prefers-reduced-motion:reduce)').matches) return res();
+    const fence = L.querySelector('.fence'), arch = L.querySelector('.arch');
+    let ended = false;
+    const end = () => { if (!ended) { ended = true; res(); } };
+    const start = () => {
+      if (L.classList.contains('finishing')) return;
+      L.classList.add('finishing');
+      const t = document.querySelector('.load-text'); if (t) t.textContent = 'Финиш!';
+      hap('success');
+      arch.addEventListener('animationend', () => setTimeout(end, 150));
+      setTimeout(end, 3600);
+    };
+    fence.addEventListener('animationiteration', start, {once:true});
+    setTimeout(start, 2200);
+  });
+}
+
+/* ───────── ЭФФЕКТЫ ПОЯВЛЕНИЯ И ОТСЧЁТ ЦИФР ───────── */
+function countUp(el){
+  const m = el.textContent.trim().match(/^(\d+)(%?)$/);
+  if (!m || +m[1] < 2) return;
+  const to = +m[1], suf = m[2], t0 = performance.now(), dur = 1100;
+  el.textContent = '0' + suf;
+  (function f(t){
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+    el.textContent = Math.round(to * e) + suf;
+    if (p < 1) requestAnimationFrame(f);
+  })(t0);
+}
+function fx(){
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target); e.target.classList.add('in');
+    e.target.querySelectorAll('.stats .num').forEach(countUp);
+    if (e.target.matches('.stats')) e.target.querySelectorAll('.num').forEach(countUp);
+  }), {threshold:.12});
+  document.querySelectorAll('.view .card, .view .stats').forEach((el, i) => {
+    el.classList.add('rv'); el.style.animationDelay = (i % 4) * 60 + 'ms'; io.observe(el);
+  });
+}
+
+/* ───────── СЛЕЖЕНИЕ ЗА УКАЗАТЕЛЕМ (hero) ───────── */
+(function(){
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+  const clamp = v => Math.max(-1, Math.min(1, v));
+  function loop(){
+    cx += (tx - cx) * .1; cy += (ty - cy) * .1;
+    const h = document.querySelector('.hero');
+    if (h) { h.style.setProperty('--px', cx.toFixed(3)); h.style.setProperty('--py', cy.toFixed(3)); }
+    raf = (Math.abs(tx - cx) > .002 || Math.abs(ty - cy) > .002) ? requestAnimationFrame(loop) : 0;
+  }
+  function set(x, y){ tx = clamp(x); ty = clamp(y); if (!raf) raf = requestAnimationFrame(loop); }
+  addEventListener('pointermove', e => set(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1), {passive:true});
+  addEventListener('pointerup', e => { if (e.pointerType === 'touch') set(0, 0); }, {passive:true});
+  addEventListener('pointercancel', () => set(0, 0), {passive:true});
+  // Наклон телефона (Telegram 8.0+), если доступен
+  try {
+    if (tg && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && tg.DeviceOrientation) {
+      tg.DeviceOrientation.start({refresh_rate:60}, ok => {
+        if (!ok) return;
+        tg.onEvent('deviceOrientationChanged', () => {
+          const o = tg.DeviceOrientation;
+          set(clamp((o.gamma || 0) / .5), clamp(((o.beta || 0) - 1) / .5));
+        });
+      });
+    }
+  } catch (e) {}
+})();
+
 (async () => {
   try {
     if (API.indexOf('ВСТАВЬТЕ') === 0) throw new Error('Не указан URL веб-приложения (константа API)');
     prepare(await api('init'));
     await preloadInitialImages();
+    await finishLoader();
     $('#nav').hidden = false;
     show('stats');
   } catch (e) {
