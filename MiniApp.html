@@ -137,7 +137,6 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .hero-bg,.hero-collage{transform:translate3d(calc(var(--px,0)*-12px),calc(var(--py,0)*-9px),0) scale(1.1);will-change:transform}
 .hero-title{transform:translate3d(calc(var(--px,0)*7px),calc(var(--py,0)*5px),0);will-change:transform}
 .hero-meta{transform:translate3d(calc(var(--px,0)*4px),calc(var(--py,0)*3px),0)}
-@media (prefers-reduced-motion:reduce){.hero-bg,.hero-collage,.hero-title,.hero-meta{transform:none}.hero-bg,.hero-collage{transform:scale(1.02)}}
 
 /* Крупная бегущая надпись под hero */
 .brand-strip{overflow:hidden;white-space:nowrap;margin:-4px -16px 14px;padding:4px 0}
@@ -152,7 +151,6 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .card>.row:first-child .rk{font-size:46px}
 .card>.row:first-child .tm{font-size:46px;color:var(--acc)}
 .card>.row:first-child .who{font-size:15px}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1}.rv.in{animation:none}.brand-track{animation:none}}
 
 /* Клуб в кадре */
 .gallery-card{padding:18px 14px 14px}
@@ -203,8 +201,11 @@ nav .plus.on{background:var(--acc)}
 .lightbox-close{padding:7px 12px;border-radius:99px;border:1px solid var(--line2);color:var(--tx);font-weight:600;font-size:12px;line-height:1}
 .lightbox-close:active{border-color:var(--acc);color:var(--acc)}
 
-@media (prefers-reduced-motion:no-preference){.view{animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
-@media (prefers-reduced-motion:reduce){.ticker-track,.pixel-cat *{animation:none!important}}
+@media all{.view{animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+/* Спокойный режим включается только вручную: добавьте ?calm к адресу */
+html.calm .ticker-track,html.calm .brand-track,html.calm .pixel-cat *{animation:none!important}
+html.calm .hero-bg,html.calm .hero-collage,html.calm .hero-title,html.calm .hero-meta{transform:none}
+html.calm .rv{opacity:1}html.calm .rv.in{animation:none}
 </style>
 </head>
 <body>
@@ -306,6 +307,7 @@ nav .plus.on{background:var(--acc)}
 const API = 'https://script.google.com/macros/s/AKfycbyOtNeZakt17Q68ZIBd9j-1is5xiZEYWhJHNPzUYNnoeUql1y6hW28MPlj2b_g15gIGdQ/exec';
 const DEFAULT_TOP_DIST = '10 км';
 
+if (/[?&]calm\b/.test(location.search)) document.documentElement.classList.add('calm');
 const tg = window.Telegram && Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#0a0a0b'); tg.setBackgroundColor('#0a0a0b'); } catch (e) {} }
 const $ = (s, r) => (r || document).querySelector(s);
@@ -809,7 +811,7 @@ document.addEventListener('change', e => {
 function finishLoader(){
   return new Promise(res => {
     const L = document.querySelector('.pixel-cat');
-    if (!L || matchMedia('(prefers-reduced-motion:reduce)').matches) return res();
+    if (!L || document.documentElement.classList.contains('calm')) return res();
     const fence = L.querySelector('.fence'), arch = L.querySelector('.arch');
     let ended = false;
     const end = () => { if (!ended) { ended = true; res(); } };
@@ -839,7 +841,7 @@ function countUp(el){
   })(t0);
 }
 function fx(){
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if (document.documentElement.classList.contains('calm')) return;
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     io.unobserve(e.target); e.target.classList.add('in');
@@ -853,7 +855,7 @@ function fx(){
 
 /* ───────── СЛЕЖЕНИЕ ЗА УКАЗАТЕЛЕМ (hero) ───────── */
 (function(){
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if (document.documentElement.classList.contains('calm')) return;
   let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
   const clamp = v => Math.max(-1, Math.min(1, v));
   function loop(){
