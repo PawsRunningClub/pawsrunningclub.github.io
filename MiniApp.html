@@ -70,11 +70,10 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 /* Сводка (как KPI на сайте): цифры на линиях, без карточек */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 18px}
 .stats+.stats{border-top:0;margin-top:-18px}
-.stats>div,.stats>button.stat-btn{padding:16px 12px 16px 0;border-right:1px solid var(--line);text-align:left;background:none;border-radius:0;transition:background .2s}
-.stats>div+div,.stats>button+button,.stats>button+div{padding-left:14px}
+.stats>div,.stats>button.stat-btn{padding:16px 6px;border-right:1px solid var(--line);text-align:center;background:none;border-radius:0;transition:background .2s}
 .stats>:last-child{border-right:0}
 .stats .num{font-size:40px;display:block}
-.stats small{display:block;margin-top:8px;color:var(--tx2);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.stats small{display:block;margin-top:8px;color:var(--tx2);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .stats button.stat-btn:active{background:var(--card);transform:none}
 .ln{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ln span{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--card2);color:var(--tx2)}
 .ln span.b{background:var(--soft);color:var(--acc);font-weight:700}
@@ -84,7 +83,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 /* Загрузка: котик перепрыгивает забор */
 .load{min-height:70vh;display:grid;place-items:center;color:var(--tx2);text-align:center;padding:20px}
 .loader{display:flex;flex-direction:column;align-items:center;gap:6px}
-.pixel-cat svg{width:240px;height:150px;display:block;image-rendering:pixelated;overflow:hidden}
+.pixel-cat svg{width:240px;height:168px;display:block;overflow:visible}
 .pixel-cat .ground{animation:groundMove .18s linear infinite}
 @keyframes groundMove{to{transform:translateX(-12px)}}
 .pixel-cat .fence{animation:fenceMove 1.8s linear infinite}
@@ -207,6 +206,50 @@ nav .plus.on{background:var(--acc)}
 html.calm .ticker-track,html.calm .brand-track,html.calm .pixel-cat *{animation:none!important}
 html.calm .hero-bg,html.calm .hero-collage,html.calm .hero-title,html.calm .hero-meta{transform:none}
 html.calm .rv{opacity:1}html.calm .rv.in{animation:none}
+/* Котик «Шарфик»: без прыжков, тонкая линия, ветер, оглядывается назад */
+.pixel-cat .gl{stroke:var(--line2);stroke-width:1}
+.pixel-cat .run{animation:runBob .4s steps(1,end) infinite}
+@keyframes runBob{0%,50%{transform:translateY(0)}25%,75%{transform:translateY(-1px)}}
+.pixel-cat .wind line{stroke:var(--tx3);stroke-width:1.5}
+.pixel-cat .wl{animation:windX .5s linear infinite}
+@keyframes windX{0%{transform:translateX(6px);opacity:0}50%{opacity:1}100%{transform:translateX(-6px);opacity:0}}
+.pixel-cat .sc{transform-box:fill-box;transform-origin:100% 50%;animation:scarfSw .3s ease-in-out infinite alternate}
+@keyframes scarfSw{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.pixel-cat .lk{transform-box:fill-box;transform-origin:center;animation:lookBack 5.4s ease-in-out infinite}
+@keyframes lookBack{0%,50%{transform:scaleX(1)}57%,80%{transform:scaleX(-1)}87%,100%{transform:scaleX(1)}}
+.pixel-cat .eye{transform-box:fill-box;transform-origin:center;animation:blinkY 3.2s infinite}
+@keyframes blinkY{0%,80%,86%,92%,100%{transform:scaleY(1)}83%,89%{transform:scaleY(.1)}}
+/* Галерея из Instagram */
+.gallery-grid{grid-template-columns:repeat(3,1fr);gap:6px}
+.gallery-item{aspect-ratio:1;border-radius:10px}
+.ig-link{font-size:12px;font-weight:600;color:var(--acc)}
+/* Календарь тренировок */
+.tr{padding:16px}
+.tr-top{display:flex;gap:14px}
+.tr-date{flex:none;width:56px;text-align:center;padding-right:14px;border-right:1px solid var(--line)}
+.tr-date .num{display:block;font-size:40px}
+.tr-date small{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)}
+.tr-info{min-width:0;flex:1}
+.tr-rel{font-size:11px;font-weight:700;color:var(--acc);letter-spacing:.06em;text-transform:uppercase}
+.tr-time{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.tr-time .num{font-size:34px}
+.tr-type{font-weight:700;font-size:14px}
+.tr-meta{color:var(--tx2);font-size:13px;margin-top:4px}
+.tr-note{color:var(--tx3);font-size:12px;margin-top:4px}
+.tr-cap{margin-top:14px}.tr-cap small{display:block;margin-top:6px;color:var(--tx2);font-size:12px}
+.tr-st{font-size:13px;font-weight:700;margin-top:12px}.tr-st.ok{color:#3ddc84}.tr-st.late{color:var(--gold)}
+.tr-act{display:flex;gap:8px;margin-top:10px}
+.btn.sm{width:auto;flex:1;padding:11px 8px;font-size:13px;margin-top:0}
+.tr-togs{display:flex;gap:6px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.tr-togs button{flex:1;font-size:12px;font-weight:600;color:var(--tx2);padding:8px 4px;border-radius:99px;transition:background .2s,color .2s}
+.tr-togs button.on{background:var(--line);color:var(--tx)}
+.tr-p{display:none;margin-top:10px}.tr-p.open{display:block}
+.who-l{display:flex;flex-wrap:wrap;gap:6px}.who-l span{font-size:12px;padding:5px 10px;border-radius:99px;background:var(--card2);color:var(--tx2)}
+.who-l span.me{background:var(--soft);color:var(--acc);font-weight:700}
+.tr-map iframe{display:block;width:100%;height:200px;border:0;border-radius:12px;background:var(--card2)}
+.mch{display:flex;flex-wrap:wrap;gap:8px}
+.mchip{padding:9px 16px;border-radius:99px;border:1px solid var(--line2);font-weight:600;font-size:13px;color:var(--tx2)}
+.mchip.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:150;max-width:520px;margin:0 auto;padding:12px 16px;border-radius:14px;background:var(--tx);color:var(--bg);font-weight:600;font-size:14px;text-align:center;animation:in .25s ease}
 </style>
 </head>
 <body>
@@ -214,48 +257,33 @@ html.calm .rv{opacity:1}html.calm .rv.in{animation:none}
   <div class="load">
     <div class="loader">
       <div class="pixel-cat" aria-hidden="true">
-        <svg viewBox="0 -16 96 60" shape-rendering="crispEdges">
-          <!-- земля -->
-          <rect x="0" y="41" width="96" height="1" fill="#2a2a2e"/>
-          <g class="ground" fill="#3ddc84">
-            <rect x="0" y="42" width="3" height="1"/><rect x="12" y="42" width="3" height="1"/><rect x="24" y="42" width="3" height="1"/><rect x="36" y="42" width="3" height="1"/>
-            <rect x="48" y="42" width="3" height="1"/><rect x="60" y="42" width="3" height="1"/><rect x="72" y="42" width="3" height="1"/><rect x="84" y="42" width="3" height="1"/>
-            <rect x="96" y="42" width="3" height="1"/><rect x="108" y="42" width="3" height="1"/>
-            <rect x="6" y="43" width="2" height="1"/><rect x="18" y="43" width="2" height="1"/><rect x="30" y="43" width="2" height="1"/><rect x="42" y="43" width="2" height="1"/>
-            <rect x="54" y="43" width="2" height="1"/><rect x="66" y="43" width="2" height="1"/><rect x="78" y="43" width="2" height="1"/><rect x="90" y="43" width="2" height="1"/>
-            <rect x="102" y="43" width="2" height="1"/>
-          </g>
-
-          <!-- забор (едет справа налево) -->
-          <g class="fence">
-            <g fill="#a9794a">
-              <rect x="0" y="29" width="3" height="12"/><rect x="1" y="28" width="1" height="1"/>
-              <rect x="6" y="29" width="3" height="12"/><rect x="7" y="28" width="1" height="1"/>
-              <rect x="12" y="29" width="3" height="12"/><rect x="13" y="28" width="1" height="1"/>
-            </g>
-            <g fill="#c9965f"><rect x="0" y="32" width="15" height="2"/><rect x="0" y="37" width="15" height="2"/></g>
-            <g fill="#7d5733"><rect x="0" y="34" width="15" height="1"/><rect x="0" y="39" width="15" height="1"/></g>
-          </g>
-
-          <!-- арка FINISH (появляется, когда страница готова) -->
+        <svg viewBox="0 -12 100 70">
           <defs><pattern id="chk" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#f6f4ef"/><rect x="2" y="2" width="2" height="2" fill="#f6f4ef"/><rect x="2" width="2" height="2" fill="#0a0a0b"/><rect y="2" width="2" height="2" fill="#0a0a0b"/></pattern></defs>
+          <line class="gl" x1="6" y1="50.5" x2="94" y2="50.5"/>
           <g class="arch">
-            <rect x="0" y="-6" width="3" height="47" fill="#e8e6e0"/>
-            <rect x="53" y="-6" width="3" height="47" fill="#e8e6e0"/>
-            <rect x="0" y="-13" width="56" height="11" fill="#ff6a00"/>
-            <text x="28" y="-4.6" text-anchor="middle" font-family="Unbounded,Archivo,sans-serif" font-weight="900" font-size="7" letter-spacing=".4" fill="#0a0a0b">FINISH</text>
-            <rect x="0" y="-2" width="56" height="4" fill="url(#chk)"/>
+            <rect x="0" y="-10" width="3" height="60" fill="#e8e6e0"/>
+            <rect x="53" y="-10" width="3" height="60" fill="#e8e6e0"/>
+            <rect x="0" y="-10" width="56" height="9" fill="#ff6a00"/>
+            <text x="28" y="-3.4" text-anchor="middle" font-family="Unbounded,Archivo,sans-serif" font-weight="900" font-size="6.5" letter-spacing=".4" fill="#0a0a0b">FINISH</text>
+            <rect x="0" y="-1" width="56" height="4" fill="url(#chk)"/>
           </g>
-
-          <!-- котик: бежит вправо, на заборе прыгает -->
-          <g class="jump">
-            <g class="tail"><rect x="4" y="20" width="3" height="7" fill="#ff6a00"/><rect x="6" y="25" width="4" height="3" fill="#ff6a00"/></g>
-            <g class="leg-a"><rect x="11" y="36" width="3" height="5" fill="#ff6a00"/><rect x="34" y="36" width="3" height="5" fill="#ff6a00"/></g>
-            <g class="leg-b"><rect x="16" y="36" width="3" height="5" fill="#ff6a00"/><rect x="29" y="36" width="3" height="5" fill="#ff6a00"/></g>
-            <rect x="8" y="25" width="30" height="12" fill="#ff6a00"/>
-            <rect x="30" y="15" width="15" height="14" fill="#ff6a00"/>
-            <rect x="31" y="11" width="4" height="4" fill="#ff6a00"/><rect x="40" y="11" width="4" height="4" fill="#ff6a00"/>
-            <g class="eye"><rect x="35" y="20" width="2" height="4" fill="#0a0a0b"/><rect x="40" y="20" width="2" height="4" fill="#0a0a0b"/></g>
+          <g class="wind" stroke-linecap="round">
+            <line class="wl" x1="4" y1="20" x2="16" y2="20"/>
+            <line class="wl" x1="2" y1="30" x2="12" y2="30" style="animation-delay:-.2s"/>
+            <line class="wl" x1="6" y1="40" x2="17" y2="40" style="animation-delay:-.35s"/>
+          </g>
+          <g class="run">
+            <g class="leg-a"><rect x="26" y="42" width="4" height="8" fill="#ff6a00"/><rect x="50" y="42" width="4" height="8" fill="#ff6a00"/></g>
+            <g class="leg-b"><rect x="34" y="42" width="4" height="8" fill="#ff6a00"/><rect x="42" y="42" width="4" height="8" fill="#ff6a00"/></g>
+            <rect x="20" y="28" width="36" height="14" rx="4" fill="#ff6a00"/>
+            <g class="lk">
+              <rect x="50" y="18" width="18" height="17" rx="5" fill="#ff6a00"/>
+              <polygon points="51,19 53,11 59,18" fill="#ff6a00"/><polygon points="60,18 66,11 67,19" fill="#ff6a00"/>
+              <g class="eye"><circle cx="58" cy="25" r="2.1" fill="#0a0a0b"/><circle cx="64" cy="25" r="2.1" fill="#0a0a0b"/><circle cx="58.7" cy="24.3" r=".7" fill="#fff"/><circle cx="64.7" cy="24.3" r=".7" fill="#fff"/></g>
+              <circle cx="61" cy="29.5" r="1.2" fill="#ff9bb5"/>
+            </g>
+            <rect x="49" y="32" width="8" height="5" fill="#f6f4ef"/>
+            <polygon class="sc" points="50,33 20,30 22,37 50,38" fill="#f6f4ef"/>
           </g>
         </svg>
       </div>
@@ -306,7 +334,7 @@ async function api(a, p){
 }
 
 let D, ALL = [], DISTS = [], ME = {}, NEEDPWD = false, TAB = 'stats', ATH_FILTER = 'all', HERO_PHOTO = '';
-let GALLERY = [];
+let GALLERY = [], GALLERY_LINKS = [], INSTA_OK = false;
 const S = {rec:'club', scope:'club', gender:'М', dist:null, mode:'pace'};
 const inScope = (r, sc) => sc === 'all' || r.cat === 'Ученик клуба';
 
@@ -326,7 +354,7 @@ function resetTopDefaults(){
 function prepare(d){
   D = d.payload; ME = d.me || {}; NEEDPWD = !!d.needPassword; ALL = D.results || [];
   HERO_PHOTO = normImg(d.welcomePhotoUrl || '');
-  GALLERY = (d.galleryPhotos || []).map(normImg).filter(Boolean);
+  if (!INSTA_OK) { GALLERY = (d.galleryPhotos || []).map(normImg).filter(Boolean); GALLERY_LINKS = []; }
   const m = {}; D.distances.forEach(x => m[x.name] = x.m);
   DISTS = Array.from(new Set(ALL.map(r => r.dist))).map(n => ({name:n, m:m[n] || 1e9})).sort((a,b) => a.m-b.m);
   D.distances.forEach(x => { if (!DISTS.find(y => y.name === x.name)) DISTS.push({name:x.name, m:x.m}); });
@@ -379,15 +407,11 @@ function renderHero() {
 }
 
 function renderGalleryBlock() {
-  const photos = GALLERY.slice(0, 6);
-  if (!photos.length) {
-    return `<div class="card gallery-card"><h2>Клуб в кадре</h2><div class="gallery-empty">Фото пока не добавлены</div></div>`;
-  }
-  const items = photos.map((u, i) => `<button class="gallery-item" data-photo="${i}" aria-label="Фото ${i+1}"><img src="${esc(u)}" referrerpolicy="no-referrer" loading="lazy" alt=""></button>`).join('');
-  return `<div class="card gallery-card">
-    <div class="rc-h" style="margin-bottom:0;padding:0 4px"><h2>Клуб в кадре</h2><span>${GALLERY.length} фото</span></div>
-    <div class="gallery-grid">${items}</div>
-  </div>`;
+  const photos = GALLERY.slice(0, 12);
+  const head = `<div class="rc-h" style="margin-bottom:0;padding:0 4px"><h2>Клуб в кадре</h2><button class="ig-link" data-link="https://www.instagram.com/runpawsclub/">@runpawsclub ›</button></div>`;
+  if (!photos.length) return `<div class="card gallery-card">${head}<div class="gallery-empty">Фото загружаются…</div></div>`;
+  const items = photos.map((u, i) => `<button class="gallery-item" data-photo="${i}" aria-label="Фото ${i+1}"><img src="${esc(u)}" referrerpolicy="no-referrer" loading="lazy" alt="" onerror="this.parentElement.style.visibility='hidden'"></button>`).join('');
+  return `<div class="card gallery-card">${head}<div class="gallery-grid">${items}</div></div>`;
 }
 
 function vStats(){
@@ -626,9 +650,11 @@ function openLightbox(index){
       </div>
       <div class="lightbox-bar">
         <span>${cur + 1} / ${photos.length}</span>
+        ${GALLERY_LINKS[cur] ? '<button class="lightbox-close" id="lbIg">Открыть в Instagram</button>' : ''}
         <button class="lightbox-close" id="lbClose">Закрыть</button>
       </div>`;
     box.querySelector('#lbClose').onclick = close;
+    const ig = box.querySelector('#lbIg'); if (ig) ig.onclick = e => { e.stopPropagation(); openExt(GALLERY_LINKS[cur]); };
     box.querySelector('#lbPrev').onclick = e => { e.stopPropagation(); cur = (cur - 1 + photos.length) % photos.length; render(); };
     box.querySelector('#lbNext').onclick = e => { e.stopPropagation(); cur = (cur + 1) % photos.length; render(); };
   };
@@ -691,12 +717,14 @@ function openPwdModal(){
 function openPlusMenu(){
   const modal = openModal(`
     <div class="modal-head"><h2>Личный кабинет</h2><button class="modal-close" id="plusClose">Закрыть</button></div>
-    <button class="btn" id="plusAdd" style="margin-top:0">Добавить результат</button>
+    <button class="btn" id="plusCal" style="margin-top:0">Тренировки и запись</button>
+    <button class="btn ghost" id="plusAdd" style="margin-top:10px">Добавить результат</button>
     <button class="btn ghost" id="plusMe" style="margin-top:10px">Мои результаты</button>
   `);
   modal.querySelector('#plusAdd').onclick = () => { modal.remove(); show('add'); };
   modal.querySelector('#plusMe').onclick = () => { modal.remove(); show('me'); };
   modal.querySelector('#plusClose').onclick = () => modal.remove();
+  modal.querySelector('#plusCal').onclick = () => { modal.remove(); show('cal'); };
 }
 
 function openPlus(){
@@ -705,8 +733,123 @@ function openPlus(){
   else openPlusMenu();
 }
 
+/* ───────── ТРЕНИРОВКИ ───────── */
+let SESS = [], SESS_LOADED = false, WRITE_ASKED = false;
+const OPEN = {};
+function openExt(u){ try { if (tg && tg.openLink) return tg.openLink(u); } catch (e) {} window.open(u, '_blank'); }
+function toast(t){ const el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2800); }
+function mapInfo(s){
+  const raw = (s.map || '').trim(); if (!raw) return null;
+  const m = raw.match(/^(-?\d+(?:[.,]\d+)?)\s*[,;\s]\s*(-?\d+(?:[.,]\d+)?)$/);
+  if (m) { const la = m[1].replace(',', '.'), lo = m[2].replace(',', '.');
+    return {frame:`https://yandex.ru/map-widget/v1/?ll=${lo}%2C${la}&z=16&pt=${lo},${la},pm2rdm`, open:`https://yandex.ru/maps/?pt=${lo},${la}&z=16&l=map`, route:`https://yandex.ru/maps/?rtext=~${la}%2C${lo}&rtt=auto`}; }
+  if (/^https?:\/\//i.test(raw)) return {open:raw};
+  return {open:'https://yandex.ru/maps/?text=' + encodeURIComponent(raw)};
+}
+function trWho(s){
+  return s.going.length ? `<div class="who-l">${s.going.map(g => `<span class="${g.me?'me':''}">${esc(g.n)}${g.late ? ' · +' + g.late + ' мин' : ''}</span>`).join('')}</div>` : '<div class="empty" style="padding:8px">Пока никто не записался</div>';
+}
+function trCard(s){
+  const full = s.limit > 0 && s.count >= s.limit && !s.my;
+  const pct = s.limit > 0 ? Math.min(100, Math.round(s.count / s.limit * 100)) : Math.min(100, s.count * 8);
+  const cap = s.limit > 0 ? `${s.count} из ${s.limit} · ${full ? 'мест нет' : 'свободно ' + (s.limit - s.count)}` : `Записалось: ${s.count}`;
+  const mi = mapInfo(s), ow = OPEN[s.id + 'who'], om = OPEN[s.id + 'map'];
+  const st = s.my ? `<div class="tr-st ${s.my.late ? 'late' : 'ok'}">${s.my.late ? 'Вы опаздываете на ' + s.my.late + ' мин' : 'Вы записаны'}</div>` : '';
+  const act = s.my
+    ? `<div class="tr-act"><button class="btn ghost sm" data-tr-late="${s.id}">Я опаздываю</button><button class="btn ghost sm" data-tr-leave="${s.id}">Отменить</button></div>`
+    : `<button class="btn" style="margin-top:14px" data-tr-join="${s.id}" ${full ? 'disabled' : ''}>${full ? 'Мест нет' : 'Записаться'}</button>`;
+  const frame = om && mi && mi.frame ? `<iframe src="${esc(mi.frame)}" loading="lazy"></iframe>` : '';
+  return `<div class="card tr" data-sid="${s.id}">
+    <div class="tr-top"><div class="tr-date"><small>${esc(s.wd)}</small><span class="num">${esc(s.d)}</span><small>${esc(s.mon)}</small></div>
+      <div class="tr-info">${s.rel ? `<div class="tr-rel">${esc(s.rel)}</div>` : ''}<div class="tr-time"><span class="num">${esc(s.t)}</span><span class="tr-type">${esc(s.type)}</span></div>
+      <div class="tr-meta">${esc(s.place)}${s.trainer ? ' · ' + esc(s.trainer) : ''}</div>${s.note ? `<div class="tr-note">${esc(s.note)}</div>` : ''}</div></div>
+    <div class="tr-cap"><div class="bar"><i style="width:${pct}%"></i></div><small>${cap}</small></div>
+    ${st}${act}
+    <div class="tr-togs"><button data-tr-tog="${s.id}" data-k="who" class="${ow ? 'on' : ''}">Кто идёт (${s.count})</button>${mi ? `<button data-tr-tog="${s.id}" data-k="map" class="${om ? 'on' : ''}">Карта</button>` : ''}</div>
+    <div class="tr-p tr-who ${ow ? 'open' : ''}">${trWho(s)}</div>
+    ${mi ? `<div class="tr-p tr-map ${om ? 'open' : ''}">${frame}<div class="tr-act" style="margin-top:8px">${mi.route ? `<button class="btn ghost sm" data-link="${esc(mi.route)}">Построить маршрут</button>` : ''}<button class="btn ghost sm" data-link="${esc(mi.open)}">Открыть карту</button></div></div>` : ''}
+  </div>`;
+}
+function vCal(){
+  const list = SESS_LOADED ? (SESS.length ? SESS.map(trCard).join('') : '<div class="empty">Ближайших тренировок пока нет.<br>Тренер добавит их в таблицу.</div>') : '<div class="empty">Загружаем расписание…</div>';
+  return `<h1>Тренировки <em>клуба</em></h1><p class="sub">Запишитесь в один клик. Напомним в Telegram за сутки и за 2 часа.</p><div id="trList">${list}</div>`;
+}
+async function loadSessions(){
+  const box = () => document.getElementById('trList');
+  try {
+    const r = await api('tr_list');
+    if (r.code === 'pwd') { NEEDPWD = true; show('stats'); return openPwdModal(); }
+    SESS = r.sessions || []; SESS_LOADED = true;
+    if (box()) box().innerHTML = SESS.length ? SESS.map(trCard).join('') : '<div class="empty">Ближайших тренировок пока нет.<br>Тренер добавит их в таблицу.</div>';
+  } catch (e) { if (box()) box().innerHTML = `<div class="empty">Не удалось загрузить расписание.<br><small>${esc(e.message)}</small></div>`; }
+}
+function trReplace(s){
+  const i = SESS.findIndex(x => x.id === s.id); if (i >= 0) SESS[i] = s;
+  const el = document.querySelector(`[data-sid="${s.id}"]`); if (el) el.outerHTML = trCard(s);
+}
+function trReset(id){ const s = SESS.find(x => x.id === id); if (s) trReplace(s); }
+function trToggle(sid, k){
+  const card = document.querySelector(`[data-sid="${sid}"]`); if (!card) return;
+  const p = card.querySelector('.tr-' + k); if (!p) return;
+  const open = p.classList.toggle('open'); OPEN[sid + k] = open;
+  const b = card.querySelector(`[data-tr-tog="${sid}"][data-k="${k}"]`); if (b) b.classList.toggle('on', open);
+  if (k === 'map' && open && !p.querySelector('iframe')) {
+    const s = SESS.find(x => x.id === sid), mi = s && mapInfo(s);
+    if (mi && mi.frame) { const f = document.createElement('iframe'); f.src = mi.frame; p.insertBefore(f, p.firstChild); }
+  }
+  tapHap();
+}
+async function trJoin(id, nm){
+  const btn = document.querySelector(`[data-tr-join="${id}"]`); if (btn) { btn.disabled = true; btn.textContent = 'Записываем…'; }
+  if (tg && tg.requestWriteAccess && !WRITE_ASKED) { WRITE_ASKED = true; try { tg.requestWriteAccess(); } catch (e) {} }
+  try {
+    const r = await api('tr_join', Object.assign({id}, nm || {}));
+    if (r.code === 'pwd') { NEEDPWD = true; trReset(id); return openPwdModal(); }
+    if (r.code === 'noname') { trReset(id); return askName(id); }
+    trReplace(r.session); hap('success'); toast('Вы записаны. Напомним в Telegram');
+  } catch (e) { trReset(id); toast(e.message || 'Ошибка'); hap('error'); loadSessions(); }
+}
+async function trLeave(id){
+  try { const r = await api('tr_leave', {id}); trReplace(r.session); toast('Запись отменена'); }
+  catch (e) { toast(e.message || 'Ошибка'); }
+}
+function askName(id){
+  const m = openModal(`<div class="modal-head"><h2>Как вас записать?</h2><button class="modal-close" id="nm-x">Закрыть</button></div>
+    <label style="margin-top:0">Фамилия</label><input id="nm-ln" autocomplete="family-name"><label>Имя</label><input id="nm-fn" autocomplete="given-name">
+    <div class="err" id="nm-er"></div><button class="btn" id="nm-ok" style="margin-top:12px">Записаться</button>`);
+  m.querySelector('#nm-x').onclick = () => m.remove();
+  m.querySelector('#nm-ok').onclick = () => {
+    const ln = m.querySelector('#nm-ln').value.trim(), fn = m.querySelector('#nm-fn').value.trim();
+    if (!ln || !fn) { m.querySelector('#nm-er').textContent = 'Укажите фамилию и имя'; return; }
+    m.remove(); trJoin(id, {ln, fn});
+  };
+}
+function openLate(id){
+  let sel = 10;
+  const m = openModal(`<div class="modal-head"><h2>Я опаздываю</h2><button class="modal-close" id="lt-x">Закрыть</button></div>
+    <p class="sub" style="margin:0 0 12px">Сообщим тренеру и отметим в списке.</p>
+    <div class="mch">${[5,10,15,20,30,45].map(n => `<button class="mchip ${n === 10 ? 'on' : ''}" data-m="${n}">${n} мин</button>`).join('')}</div>
+    <button class="btn" id="lt-ok" style="margin-top:14px">Отправить</button>`);
+  m.querySelector('#lt-x').onclick = () => m.remove();
+  m.querySelectorAll('.mchip').forEach(b => b.onclick = () => { sel = +b.dataset.m; m.querySelectorAll('.mchip').forEach(x => x.classList.toggle('on', x === b)); });
+  m.querySelector('#lt-ok').onclick = async () => {
+    const ok = m.querySelector('#lt-ok'); ok.disabled = true; ok.textContent = 'Отправляем…';
+    try { const r = await api('tr_late', {id, min: sel}); m.remove(); trReplace(r.session); hap('success'); toast('Сообщили тренеру'); }
+    catch (e) { m.remove(); toast(e.message || 'Ошибка'); hap('error'); }
+  };
+}
+async function loadInsta(){
+  try {
+    const r = await api('insta');
+    if (r.photos && r.photos.length) {
+      INSTA_OK = true; GALLERY = r.photos.map(p => p.url); GALLERY_LINKS = r.photos.map(p => p.link);
+      if (TAB === 'stats') redraw();
+    }
+  } catch (e) {}
+}
+
 /* ───────── РОУТИНГ ───────── */
-const VIEWS = {stats:vStats, rec:vRec, top:vTop, add:vAdd, me:vMe, calc:vCalc};
+const VIEWS = {stats:vStats, rec:vRec, top:vTop, add:vAdd, me:vMe, calc:vCalc, cal:vCal};
 function show(t, arg){
   if (t === 'plus') { openPlus(); return; }
   if (t === 'athletes') { ATH_FILTER = arg || 'all'; TAB = 'athletes'; $('#v').innerHTML = `<div class="view">${vAthletes(ATH_FILTER)}</div>`; window.scrollTo(0,0); return; }
@@ -719,6 +862,7 @@ function show(t, arg){
   });
   window.scrollTo(0, 0); try { tg && tg.HapticFeedback.selectionChanged(); } catch (e) {}
   setTimeout(fx, 0);
+  if (t === 'cal') loadSessions();
 }
 const redraw = () => { const y = scrollY; $('#v').innerHTML = `<div class="view" style="animation:none">${VIEWS[TAB]()}</div>`; scrollTo(0, y); };
 
@@ -729,6 +873,12 @@ document.addEventListener('click', e => {
     return show(t.dataset.t);
   }
 
+  const lk = e.target.closest('[data-link]');
+  if (lk) { tapHap(); return openExt(lk.dataset.link); }
+  const tj = e.target.closest('[data-tr-join]'); if (tj) return trJoin(tj.dataset.trJoin);
+  const tlv = e.target.closest('[data-tr-leave]'); if (tlv) return trLeave(tlv.dataset.trLeave);
+  const tla = e.target.closest('[data-tr-late]'); if (tla) return openLate(tla.dataset.trLate);
+  const tt = e.target.closest('[data-tr-tog]'); if (tt) return trToggle(tt.dataset.trTog, tt.dataset.k);
   const ph = e.target.closest('[data-photo]');
   if (ph) { tapHap(); return openLightbox(Number(ph.dataset.photo) || 0); }
 
@@ -790,19 +940,16 @@ function finishLoader(){
   return new Promise(res => {
     const L = document.querySelector('.pixel-cat');
     if (!L || document.documentElement.classList.contains('calm')) return res();
-    const fence = L.querySelector('.fence'), arch = L.querySelector('.arch');
+    const arch = L.querySelector('.arch');
     let ended = false;
     const end = () => { if (!ended) { ended = true; res(); } };
-    const start = () => {
-      if (L.classList.contains('finishing')) return;
+    setTimeout(() => {
       L.classList.add('finishing');
       const t = document.querySelector('.load-text'); if (t) t.textContent = 'Финиш!';
       hap('success');
       arch.addEventListener('animationend', () => setTimeout(end, 150));
       setTimeout(end, 3600);
-    };
-    fence.addEventListener('animationiteration', start, {once:true});
-    setTimeout(start, 2200);
+    }, 700);
   });
 }
 
@@ -868,6 +1015,7 @@ function fx(){
     await finishLoader();
     $('#nav').hidden = false;
     show('stats');
+    loadInsta();
   } catch (e) {
     $('#v').innerHTML = `<div class="load">Не удалось загрузить данные.<br><small>${esc(e.message)}</small></div>`;
   }
