@@ -61,6 +61,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .btn{display:block;width:100%;padding:15px;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:15px;margin-top:20px;transition:transform .15s,opacity .2s}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.5}.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line2)}
+.hint{font-size:12px;color:var(--tx3);margin-top:6px}
 .err{color:#ff6b6b;font-size:13px;margin-top:12px;min-height:18px}
 .big{text-align:center;padding:26px 16px}.big .num{font-size:76px;display:block;margin:6px 0}
 .big p{color:var(--tx2)}.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
@@ -104,8 +105,8 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 /* Бег: лапа стоит и уезжает назад, затем поднимается и выносится вперёд; пары в противофазе */
 .pixel-cat .leg-a{animation:gaitA .4s steps(1,end) infinite}
 .pixel-cat .leg-b{animation:gaitB .4s steps(1,end) infinite}
-@keyframes gaitA{0%{transform:translate(3px,0)}25%{transform:translate(0,0)}50%{transform:translate(-3px,-2px)}75%{transform:translate(0,-3px)}}
-@keyframes gaitB{0%{transform:translate(-3px,-2px)}25%{transform:translate(0,-3px)}50%{transform:translate(3px,0)}75%{transform:translate(0,0)}}
+@keyframes gaitA{0%{transform:translate(2px,0)}25%{transform:translate(0,0)}50%{transform:translate(-2px,-2px)}75%{transform:translate(0,-2px)}}
+@keyframes gaitB{0%{transform:translate(-2px,-2px)}25%{transform:translate(0,-2px)}50%{transform:translate(2px,0)}75%{transform:translate(0,0)}}
 /* Финиш: забор исчезает, справа выезжает арка, котик пробегает под ней */
 .pixel-cat .arch{display:none}
 .pixel-cat.finishing .arch{display:block;animation:archMove 2.4s linear forwards}
@@ -248,46 +249,13 @@ html.calm .rv{opacity:1}html.calm .rv.in{animation:none}
 
           <!-- котик: бежит вправо, на заборе прыгает -->
           <g class="jump">
-            <!-- хвост -->
-            <g class="tail">
-              <rect x="8" y="29" width="4" height="3" fill="#ff8a2a"/>
-              <rect x="5" y="25" width="4" height="5" fill="#ff8a2a"/>
-              <rect x="5" y="22" width="3" height="3" fill="#ff8a2a"/>
-              <rect x="5" y="21" width="3" height="2" fill="#ffe3bd"/>
-            </g>
-            <!-- задние лапки -->
-            <g class="leg-b"><rect x="12" y="36" width="4" height="5" fill="#ff8a2a"/><rect x="12" y="39" width="4" height="2" fill="#ffe3bd"/></g>
-            <g class="leg-a"><rect x="19" y="36" width="4" height="5" fill="#ff8a2a"/><rect x="19" y="39" width="4" height="2" fill="#ffe3bd"/></g>
-            <!-- тело -->
-            <rect x="11" y="27" width="22" height="11" fill="#ff8a2a"/>
-            <rect x="12" y="26" width="20" height="1" fill="#ff8a2a"/>
-            <rect x="15" y="33" width="14" height="5" fill="#ffe3bd"/>
-            <rect x="16" y="27" width="2" height="3" fill="#e5671a"/><rect x="21" y="27" width="2" height="3" fill="#e5671a"/><rect x="26" y="27" width="2" height="3" fill="#e5671a"/>
-            <!-- передние лапки -->
-            <g class="leg-a"><rect x="27" y="36" width="4" height="5" fill="#ff8a2a"/><rect x="27" y="39" width="4" height="2" fill="#ffe3bd"/></g>
-            <g class="leg-b"><rect x="33" y="36" width="4" height="5" fill="#ff8a2a"/><rect x="33" y="39" width="4" height="2" fill="#ffe3bd"/></g>
-            <!-- голова -->
-            <rect x="27" y="14" width="16" height="15" fill="#ff8a2a"/>
-            <rect x="26" y="16" width="18" height="11" fill="#ff8a2a"/>
-            <rect x="28" y="13" width="14" height="1" fill="#ff8a2a"/>
-            <rect x="28" y="28" width="14" height="1" fill="#ff8a2a"/>
-            <!-- ушки -->
-            <rect x="27" y="9" width="4" height="5" fill="#ff8a2a"/><rect x="27" y="8" width="2" height="1" fill="#ff8a2a"/>
-            <rect x="39" y="9" width="4" height="5" fill="#ff8a2a"/><rect x="41" y="8" width="2" height="1" fill="#ff8a2a"/>
-            <rect x="28" y="10" width="2" height="3" fill="#ff9bb5"/><rect x="40" y="10" width="2" height="3" fill="#ff9bb5"/>
-            <!-- полоски на лбу -->
-            <rect x="33" y="14" width="1" height="3" fill="#e5671a"/><rect x="35" y="14" width="1" height="4" fill="#e5671a"/><rect x="37" y="14" width="1" height="3" fill="#e5671a"/>
-            <!-- щёчки и мордочка -->
-            <rect x="29" y="23" width="12" height="5" fill="#ffe3bd"/>
-            <!-- глазки -->
-            <g class="eye"><rect x="30" y="19" width="4" height="5" fill="#1a1a1d"/><rect x="31" y="20" width="2" height="2" fill="#fff"/></g>
-            <g class="eye"><rect x="37" y="19" width="4" height="5" fill="#1a1a1d"/><rect x="38" y="20" width="2" height="2" fill="#fff"/></g>
-            <!-- румянец, носик, ротик -->
-            <rect x="28" y="24" width="2" height="1" fill="#ff9bb5"/><rect x="41" y="24" width="2" height="1" fill="#ff9bb5"/>
-            <rect x="34" y="24" width="3" height="1" fill="#ff7a9c"/>
-            <rect x="33" y="26" width="1" height="1" fill="#1a1a1d"/><rect x="34" y="27" width="3" height="1" fill="#1a1a1d"/><rect x="37" y="26" width="1" height="1" fill="#1a1a1d"/>
-            <!-- усики -->
-            <rect x="43" y="22" width="4" height="1" fill="#ffe3bd"/><rect x="43" y="25" width="4" height="1" fill="#ffe3bd"/>
+            <g class="tail"><rect x="4" y="20" width="3" height="7" fill="#ff6a00"/><rect x="6" y="25" width="4" height="3" fill="#ff6a00"/></g>
+            <g class="leg-a"><rect x="11" y="36" width="3" height="5" fill="#ff6a00"/><rect x="34" y="36" width="3" height="5" fill="#ff6a00"/></g>
+            <g class="leg-b"><rect x="16" y="36" width="3" height="5" fill="#ff6a00"/><rect x="29" y="36" width="3" height="5" fill="#ff6a00"/></g>
+            <rect x="8" y="25" width="30" height="12" fill="#ff6a00"/>
+            <rect x="30" y="15" width="15" height="14" fill="#ff6a00"/>
+            <rect x="31" y="11" width="4" height="4" fill="#ff6a00"/><rect x="40" y="11" width="4" height="4" fill="#ff6a00"/>
+            <g class="eye"><rect x="35" y="20" width="2" height="4" fill="#0a0a0b"/><rect x="40" y="20" width="2" height="4" fill="#0a0a0b"/></g>
           </g>
         </svg>
       </div>
@@ -547,7 +515,7 @@ function vAdd(){
   <div class="two"><div><label>Сезон</label><input id="se" inputmode="numeric" maxlength="4" value="${yr}"></div>
   <div><label>Дистанция</label><select id="di">${DISTS.slice().sort((a,b)=>b.m-a.m).map(d => `<option ${d.name===S.dist?'selected':''}>${esc(d.name)}</option>`).join('')}<option value="__c">Другая (км)…</option></select></div></div>
   <input id="dc" inputmode="decimal" placeholder="Сколько км, например 50" hidden style="margin-top:10px">
-  <label>Результат (Ч:ММ:СС)</label><input id="ti" inputmode="numeric" placeholder="0:35:43" autocomplete="off">
+  <label>Результат (Ч:ММ:СС)</label><input id="ti" inputmode="numeric" data-mask="t" placeholder="0:35:43" autocomplete="off"><div class="hint">Вводите только цифры: двоеточия появятся сами</div>
   <label>Личный рекорд?</label>${seg('fp', [['Нет','Нет'],['Да','Да']], 'Нет')}
   <label>Ссылка на трек (Strava / Garmin) — по желанию</label><input id="tr" type="url" placeholder="https://">
   <div class="err" id="er"></div><button class="btn" id="go">Записать результат</button></div>`;
@@ -557,7 +525,7 @@ const segVal = id => { const b = $('#' + id + ' .on'); return b ? b.dataset.v : 
 async function submitAdd(){
   const er = $('#er'), btn = $('#go'); er.textContent = '';
   const dist = val('di') === '__c' ? val('dc').trim() : val('di');
-  const p = {lastName:val('ln'), firstName:val('fn'), gender:segVal('fg'), category:segVal('fc'), season:val('se'), distance:dist, time:val('ti').trim(), pb:segVal('fp'), track:val('tr')};
+  const p = {lastName:val('ln'), firstName:val('fn'), gender:segVal('fg'), category:segVal('fc'), season:val('se'), distance:dist, time:val('ti').trim().replace(/^(\d{1,2}:\d{2})$/,'0:$1'), pb:segVal('fp'), track:val('tr')};
   if (!p.lastName.trim() || !p.firstName.trim()) return er.textContent = 'Укажите фамилию и имя';
   if (!p.gender) return er.textContent = 'Выберите пол';
   if (!dist) return er.textContent = 'Выберите дистанцию';
@@ -583,7 +551,7 @@ function vCalc(){
   return `<h1>Калькулятор <em>темпа</em></h1><p class="sub">Считает прямо в приложении, ничего не сохраняется.</p>
   ${seg('cm', [['pace','Темп'],['result','Результат'],['lap','Круг']], m)}
   ${m !== 'lap' ? dist : ''}
-  ${m === 'pace' ? `<label>Время (Ч:ММ:СС)</label><input id="cv" inputmode="numeric" placeholder="0:50:00">` : `<label>Темп (мм:сс на км)</label><input id="cv" inputmode="numeric" placeholder="${m==='lap'?'4:00':'5:00'}">`}
+  ${m === 'pace' ? `<label>Время (Ч:ММ:СС)</label><input id="cv" inputmode="numeric" data-mask="t" placeholder="0:50:00" autocomplete="off"><div class="hint">Вводите только цифры: двоеточия появятся сами</div>` : `<label>Темп (мм:сс на км)</label><input id="cv" inputmode="numeric" data-mask="p" placeholder="${m==='lap'?'4:00':'5:00'}" autocomplete="off"><div class="hint">Вводите только цифры: двоеточие появится само</div>`}
   <div class="err" id="ce"></div><button class="btn" id="cc">Посчитать</button><div id="co" style="margin-top:16px"></div>`;
 }
 function calc(){
@@ -805,6 +773,16 @@ document.addEventListener('change', e => {
   if (e.target.id === 'di') $('#dc').hidden = e.target.value !== '__c';
   if (e.target.id === 'cd') $('#ck').hidden = e.target.value !== '__c';
 });
+
+/* ───────── МАСКА ВРЕМЕНИ: цифровая клавиатура без двоеточия ───────── */
+function maskTime(el, mode){
+  let d = el.value.replace(/\D/g, '').slice(0, mode === 'p' ? 4 : 6), o = d;
+  if (mode === 'p') { if (d.length > 2) o = d.slice(0, -2) + ':' + d.slice(-2); }
+  else if (d.length > 4) o = d.slice(0, -4) + ':' + d.slice(-4, -2) + ':' + d.slice(-2);
+  else if (d.length > 2) o = d.slice(0, -2) + ':' + d.slice(-2);
+  el.value = o;
+}
+document.addEventListener('input', e => { const m = e.target.dataset && e.target.dataset.mask; if (m) maskTime(e.target, m); });
 
 /* ───────── ФИНИШ КОТИКА ───────── */
 // Данные готовы: ждём конца текущего прыжка, убираем забор, выезжает арка FINISH, котик пробегает под ней.
