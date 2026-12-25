@@ -296,6 +296,21 @@ html.calm .snow i{animation:none}
 .track .who-l span{background:rgba(255,255,255,.2);color:#fff}.track .who-l span.me{background:#fff;color:#b4472b}
 .track .tr-map iframe{background:#fff}
 .trk-finish{height:10px;margin:14px -16px -16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='5' height='5' fill='%23fff'/%3E%3Crect x='5' y='5' width='5' height='5' fill='%23fff'/%3E%3Crect x='5' width='5' height='5' fill='%23111'/%3E%3Crect y='5' width='5' height='5' fill='%23111'/%3E%3C/svg%3E") repeat-x}
+/* Компактная карточка ближайшей тренировки */
+.next-tr{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;transition:border-color .2s,transform .15s}
+.next-tr:active{transform:scale(.985);border-color:var(--acc)}
+.nt-date{flex:none;width:44px;text-align:center}
+.nt-date .num{display:block;font-size:30px}
+.nt-date small{display:block;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)}
+.nt-info{min-width:0;flex:1}
+.nt-k{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.nt-type{font-weight:700;font-size:14px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt-meta{font-size:12px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt-btn{flex:none;padding:10px 14px;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:13px}
+.nt-btn:disabled{opacity:.5}
+.nt-ok{flex:none;font-size:12px;font-weight:700;color:#3ddc84}
+.next-tr.xmas{background:#10281d;border-color:#c9a24a}.next-tr.xmas .nt-k,.next-tr.xmas .nt-date small{color:#e8c36a}.next-tr.xmas .nt-btn{background:#d6322e;color:#fff}.next-tr.xmas .nt-meta{color:#b9cdbf}
+.next-tr.track{background:#b4472b;border-color:#fff;box-shadow:inset 4px 0 0 #fff}.next-tr.track .nt-k,.next-tr.track .nt-meta,.next-tr.track .nt-date small{color:#ffe2d6}.next-tr.track .nt-btn{background:#fff;color:#b4472b}.next-tr.track .nt-ok{color:#fff}
 </style>
 </head>
 <body>
@@ -493,6 +508,8 @@ function vStats(){
 
   ${renderHero()}
 
+  <div id="nextTr">${nextTrHtml()}</div>
+
   <div class="brand-strip" aria-hidden="true"><div class="brand-track">${'<span>Paws Running Club</span>'.repeat(8)}</div></div>
 
   <div class="feed-wrap">
@@ -575,7 +592,7 @@ function vLk(){
 }
 let LOCK_RETURN = 'lk';
 function vLock(){
-  return `<h1>Личный <em>кабинет</em></h1><p class="sub">Введите пароль клуба: он нужен для записи на тренировки и добавления результатов.</p>
+  return `<h1>Новый <em>результат</em></h1><p class="sub">Чтобы вносить результаты, введите пароль клуба. Запись на тренировки и просмотр данных открыты всем.</p>
   <label style="margin-top:0">Пароль</label><input id="lkpw" type="password" autocomplete="off" placeholder="Пароль">
   <div class="err" id="lker"></div><button class="btn" id="lkok">Войти</button>`;
 }
@@ -784,6 +801,17 @@ function trCard(s){
   ${tk ? '<div class="trk-finish"></div>' : ''}
   </div>`;
 }
+function nextTrHtml(){
+  if (!SESS_LOADED || !SESS.length) return '';
+  const s = SESS[0];
+  const full = s.limit > 0 && s.count >= s.limit && !s.my;
+  const left = s.limit > 0 ? (full ? 'мест нет' : 'свободно ' + (s.limit - s.count)) : 'записалось ' + s.count;
+  const btn = s.my ? '<span class="nt-ok">Вы записаны</span>' : `<button class="nt-btn" data-nt-join="${s.id}" ${full ? 'disabled' : ''}>${full ? 'Мест нет' : 'Записаться'}</button>`;
+  const th = isXmas(s) ? ' xmas' : (s.theme === 'track' ? ' track' : '');
+  return `<div class="next-tr${th}" data-nt-open="1"><div class="nt-date"><small>${esc(s.wd)}</small><b class="num">${esc(s.d)}</b><small>${esc(s.mon)}</small></div>
+    <div class="nt-info"><div class="nt-k">Ближайшая тренировка${s.rel ? ' · ' + esc(s.rel) : ''}</div><div class="nt-type">${esc(s.t)} · ${esc(s.type)}</div><div class="nt-meta">${esc(s.place)} · ${left}</div></div>${btn}</div>`;
+}
+function renderNextTr(){ const el = document.getElementById('nextTr'); if (el) el.innerHTML = nextTrHtml(); }
 function vCal(){
   const list = SESS_LOADED ? (SESS.length ? SESS.map(trCard).join('') : '<div class="empty">Ближайших тренировок пока нет.<br>Тренер добавит их в таблицу.</div>') : '<div class="empty">Загружаем расписание…</div>';
   return `<h1>Тренировки <em>клуба</em></h1><p class="sub">Запишитесь в один клик. Напомним в Telegram за сутки и за 2 часа.</p><div id="trList">${list}</div>`;
@@ -792,14 +820,14 @@ async function loadSessions(){
   const box = () => document.getElementById('trList');
   try {
     const r = await api('tr_list');
-    if (r.code === 'pwd') { NEEDPWD = true; return show(TAB === 'lk' ? 'lk' : 'cal'); }
-    SESS = r.sessions || []; SESS_LOADED = true;
+    SESS = r.sessions || []; SESS_LOADED = true; renderNextTr();
     const ls = document.getElementById('lkSess'); if (ls) ls.innerHTML = mySessHtml();
     if (box()) box().innerHTML = SESS.length ? SESS.map(trCard).join('') : '<div class="empty">Ближайших тренировок пока нет.<br>Тренер добавит их в таблицу.</div>';
   } catch (e) { if (box()) box().innerHTML = `<div class="empty">Не удалось загрузить расписание.<br><small>${esc(e.message)}</small></div>`; }
 }
 function trReplace(s){
   const i = SESS.findIndex(x => x.id === s.id); if (i >= 0) SESS[i] = s;
+  renderNextTr();
   if (TAB === 'lk') { const ls = document.getElementById('lkSess'); if (ls) ls.innerHTML = mySessHtml(); return; }
   const el = document.querySelector(`[data-sid="${s.id}"]`); if (el) el.outerHTML = trCard(s);
 }
@@ -820,7 +848,6 @@ async function trJoin(id, nm){
   if (tg && tg.requestWriteAccess && !WRITE_ASKED) { WRITE_ASKED = true; try { tg.requestWriteAccess(); } catch (e) {} }
   try {
     const r = await api('tr_join', Object.assign({id}, nm || {}));
-    if (r.code === 'pwd') { NEEDPWD = true; return show('cal'); }
     if (r.code === 'about') { trReset(id); return askAbout(id); }
     trReplace(r.session); hap('success'); toast('Вы записаны. Напомним в Telegram');
   } catch (e) { trReset(id); toast(e.message || 'Ошибка'); hap('error'); loadSessions(); }
@@ -878,12 +905,12 @@ async function loadInsta(){
 /* ───────── РОУТИНГ ───────── */
 const VIEWS = {stats:vStats, top:vTop, add:vAdd, me:vLk, lk:vLk, lock:vLock, calc:vCalc, cal:vCal};
 function show(t, arg){
-  if (NEEDPWD && ['cal','lk','add','me'].indexOf(t) >= 0) { LOCK_RETURN = t === 'me' ? 'lk' : t; t = 'lock'; }
+  if (NEEDPWD && t === 'add') { LOCK_RETURN = 'add'; t = 'lock'; }
   if (t === 'athletes') { ATH_FILTER = arg || 'all'; TAB = 'athletes'; $('#v').innerHTML = `<div class="view">${vAthletes(ATH_FILTER)}</div>`; window.scrollTo(0,0); return; }
   if (t === 'top' && (!S.dist || !DISTS.find(x => x.name === S.dist))) resetTopDefaults();
   TAB = t;
   $('#v').innerHTML = `<div class="view">${VIEWS[t]()}</div>`;
-  const hl = t === 'lock' ? LOCK_RETURN : ({add:'lk', me:'lk'}[t] || t);
+  const ret = t === 'lock' ? LOCK_RETURN : t, hl = {add:'lk', me:'lk'}[ret] || ret;
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.t === hl));
   window.scrollTo(0, 0); try { tg && tg.HapticFeedback.selectionChanged(); } catch (e) {}
   setTimeout(fx, 0);
@@ -898,6 +925,9 @@ document.addEventListener('click', e => {
     return show(t.dataset.t);
   }
 
+  const ntj = e.target.closest('[data-nt-join]');
+  if (ntj) { ntj.disabled = true; ntj.textContent = '…'; return trJoin(ntj.dataset.ntJoin); }
+  if (e.target.closest('[data-nt-open]')) { tapHap(); return show('cal'); }
   const lk = e.target.closest('[data-link]');
   if (lk) { tapHap(); return openExt(lk.dataset.link); }
   const tj = e.target.closest('[data-tr-join]'); if (tj) return trJoin(tj.dataset.trJoin);
@@ -1042,6 +1072,7 @@ function fx(){
     $('#nav').hidden = false;
     show('stats');
     loadInsta();
+    loadSessions();
   } catch (e) {
     $('#v').innerHTML = `<div class="load">Не удалось загрузить данные.<br><small>${esc(e.message)}</small></div>`;
   }
