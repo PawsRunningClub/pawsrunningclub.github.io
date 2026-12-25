@@ -162,9 +162,9 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 
 /* Нижнее меню */
 nav{position:fixed;inset:auto 0 0 0;z-index:9;display:flex;justify-content:space-around;align-items:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(10,10,11,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
-nav button{flex:1;padding:10px 4px;margin:0 2px;border-radius:99px;font-size:12px;font-weight:600;color:var(--tx3);transition:color .2s,background .2s}
+nav button{flex:1;padding:10px 2px;margin:0 2px;border-radius:99px;font-size:12px;font-weight:600;color:var(--tx3);transition:color .2s,background .2s}
 nav button.on{color:var(--tx);background:var(--line)}
-nav .plus{flex:none;width:50px;height:50px;margin:-20px 4px 0;padding:0;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-size:28px;font-weight:400;line-height:1;border:4px solid var(--bg)}
+nav .plus{flex:none;width:auto;height:44px;margin:-14px 4px 0;padding:0 16px;border-radius:14px;background:var(--acc);color:var(--acc-ink);font-size:13px;font-weight:700;line-height:1;border:4px solid var(--bg);box-sizing:content-box}
 nav .plus.on{background:var(--acc)}
 
 /* Бегущая лента — как на сайте */
@@ -250,6 +250,11 @@ html.calm .rv{opacity:1}html.calm .rv.in{animation:none}
 .mchip{padding:9px 16px;border-radius:99px;border:1px solid var(--line2);font-weight:600;font-size:13px;color:var(--tx2)}
 .mchip.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 .toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:150;max-width:520px;margin:0 auto;padding:12px 16px;border-radius:14px;background:var(--tx);color:var(--bg);font-weight:600;font-size:14px;text-align:center;animation:in .25s ease}
+.pb.cr{background:var(--acc);color:var(--acc-ink)}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 12px}
+textarea{width:100%;padding:13px 15px;border-radius:14px;background:var(--card);border:1px solid var(--line);outline:0;font:inherit;font-size:16px;color:inherit;resize:none;transition:border-color .2s}
+textarea:focus{border-color:var(--acc)}
+.modal-card{max-height:88vh;overflow-y:auto}
 </style>
 </head>
 <body>
@@ -293,10 +298,10 @@ html.calm .rv{opacity:1}html.calm .rv.in{animation:none}
 </main>
 <nav id="nav" hidden>
   <button data-t="stats">О клубе</button>
-  <button data-t="rec">Рекорды</button>
-  <button data-t="plus" class="plus" aria-label="Личный кабинет">+</button>
   <button data-t="top">ТОП-10</button>
-  <button data-t="calc">Темп</button>
+  <button data-t="cal" class="plus">Тренировки</button>
+  <button data-t="lk">ЛК</button>
+  <button data-t="calc">Pace calc</button>
 </nav>
 <script>
 /* ⬇️ URL веб-приложения Apps Script (заканчивается на /exec) */
@@ -484,24 +489,13 @@ function vStats(){
   </div>`;
 }
 
-/* ───────── РЕКОРДЫ КЛУБА ───────── */
-function vRec(){
-  const rows = DISTS.slice().reverse().map(d => {
-    const l = ALL.filter(r => r.dist === d.name && r.cat === 'Ученик клуба');
-    const pick = g => l.filter(r => r.g === g).sort((a,b) => a.sec-b.sec)[0];
-    return {d:d.name, m:pick('М'), f:pick('Ж')};
-  }).filter(x => x.m || x.f);
-  const line = (x, g) => x ? `<div class="rr"><div class="who"><span class="g-${g==='М'?'m':'f'}">${g==='М'?'Мужчины':'Женщины'}</span>${esc(nameOf(x))}${x.pb?'<span class="pb">PB</span>':''}<small>${x.season||''}</small></div><div class="t"><span class="num">${fmtTime(x.sec)}</span><small>${fmtPace(x.pace)}</small></div></div>` : '';
-  return `<h1>Рекорды <em>клуба</em></h1>
-  <p class="sub">Лучшие результаты учеников клуба за всё время. Нажмите на дистанцию — откроется ТОП-10.</p>
-  ${rows.map(x => `<button class="card rc" data-d="${esc(x.d)}"><div class="rc-h"><h2>${esc(x.d)}</h2><span>ТОП-10 ›</span></div>${line(x.m,'М')}${line(x.f,'Ж')}</button>`).join('') || '<div class="empty">Пока нет результатов</div>'}`;
-}
-
 /* ───────── ТОП-10 ───────── */
 function vTop(){
   if (!S.dist || !DISTS.find(x => x.name === S.dist)) resetTopDefaults();
   const l = ALL.filter(r => r.dist === S.dist && r.g === S.gender && inScope(r, S.scope));
   const top = best(l).slice(0, 10), b = top[0];
+  const cr = ALL.filter(r => r.dist === S.dist && r.g === S.gender && r.cat === 'Ученик клуба').sort((x, y) => x.sec - y.sec)[0];
+  const crName = cr ? nameOf(cr) : null;
   const sorted = DISTS.slice().sort((a,b) => b.m - a.m);
   const row1 = sorted.filter(d => d.m >= 5000);
   const row2 = sorted.filter(d => d.m < 5000);
@@ -512,21 +506,46 @@ function vTop(){
   ${seg('topG', [['М','Мужчины'],['Ж','Женщины']], S.gender, 'g')}
   ${seg('topS', [['club','Ученики клуба'],['all','Абсолют']], S.scope)}
   <div class="card">${top.map((r,i) => `<div class="row ${i<3?'top':''}"><span class="rk num">${i+1}</span>
-    <div class="who">${esc(nameOf(r))}${r.pb?'<span class="pb">PB</span>':''}<small>${r.season||''} · ${fmtPace(r.pace)}</small><div class="bar"><i style="width:${(b.sec/r.sec*100).toFixed(1)}%"></i></div></div>
+    <div class="who">${esc(nameOf(r))}${r.pb?'<span class="pb">PB</span>':''}${nameOf(r)===crName?'<span class="pb cr">CLUB RECORD</span>':''}<small>${r.season||''} · ${fmtPace(r.pace)}</small><div class="bar"><i style="width:${(b.sec/r.sec*100).toFixed(1)}%"></i></div></div>
     <span class="tm num">${fmtTime(r.sec)}</span></div>`).join('') || '<div class="empty">Здесь пока никого.<br>Попробуйте другую дистанцию или пол.</div>'}</div>`;
 }
 
 /* ───────── МОИ РЕЗУЛЬТАТЫ ───────── */
-function vMe(){
-  if (!ME.ln || !ME.fn) return `<h1>Мои <em>результаты</em></h1><div class="empty">Результатов пока нет.<br>Добавьте первый — и здесь появится ваша история.</div><button class="btn" data-t="add">Добавить результат</button>`;
+function myResultsHtml(){
+  if (!ME.ln || !ME.fn) return '<div class="empty">Результатов пока нет.<br>Добавьте первый — и здесь появится ваша история.</div>';
   const mine = ALL.filter(r => r.ln === ME.ln && r.fn === ME.fn);
   const by = {}; mine.forEach(r => (by[r.dist] = by[r.dist] || []).push(r));
   const ds = DISTS.filter(d => by[d.name]).slice().reverse();
-  return `<h1>${esc(ME.fn)} <em>${esc(ME.ln)}</em></h1><p class="sub">${esc(ME.cat || '')}</p>
-  <div class="stats"><div><span class="num">${mine.length}</span><small>результатов</small></div><div><span class="num">${mine.filter(r=>r.pb).length}</span><small>рекордов</small></div><div><span class="num">${ds.length}</span><small>дистанций</small></div></div>
+  return `<div class="stats"><div><span class="num">${mine.length}</span><small>результатов</small></div><div><span class="num">${mine.filter(r=>r.pb).length}</span><small>рекордов</small></div><div><span class="num">${ds.length}</span><small>дистанций</small></div></div>
   ${ds.map(d => { const l = by[d.name].sort((a,b) => a.sec-b.sec); return `<div class="card"><div class="rc-h"><h2>${esc(d.name)}</h2><span class="num" style="font-size:30px;color:var(--tx)">${fmtTime(l[0].sec)}</span></div>
     <div class="ln">${l.map((r,i) => `<span class="${i===0?'b':''}">${fmtTime(r.sec)}${r.season?' · '+r.season:''}${r.track?` · <a href="${esc(r.track)}" target="_blank" rel="noopener">трек</a>`:''}</span>`).join('')}</div></div>`; }).join('') || '<div class="empty">Результатов не нашлось</div>'}`;
 }
+function mySessHtml(){
+  const mine = SESS.filter(s => s.my);
+  return mine.length ? mine.map(trCard).join('') : '<div class="card" style="text-align:center"><p style="color:var(--tx2);font-size:14px">Вы пока никуда не записаны.</p><button class="btn" data-t="cal" style="margin-top:12px">Выбрать тренировку</button></div>';
+}
+function vLk(){
+  const who = ME.ln && ME.fn ? esc(ME.fn) + ' ' + esc(ME.ln) + (ME.cat ? ' · ' + esc(ME.cat) : '') : 'Ваши записи и результаты';
+  return `<h1>Личный <em>кабинет</em></h1><p class="sub">${who}</p>
+  <div class="sec-h"><h2>Мои записи</h2><button class="ig-link" data-t="cal">Все тренировки ›</button></div>
+  <div id="lkSess">${SESS_LOADED ? mySessHtml() : '<div class="empty">Загружаем…</div>'}</div>
+  <div class="sec-h" style="margin-top:22px"><h2>Мои результаты</h2><button class="ig-link" data-t="add">+ Добавить</button></div>
+  ${myResultsHtml()}`;
+}
+let LOCK_RETURN = 'lk';
+function vLock(){
+  return `<h1>Личный <em>кабинет</em></h1><p class="sub">Введите пароль клуба: он нужен для записи на тренировки и добавления результатов.</p>
+  <label style="margin-top:0">Пароль</label><input id="lkpw" type="password" autocomplete="off" placeholder="Пароль">
+  <div class="err" id="lker"></div><button class="btn" id="lkok">Войти</button>`;
+}
+async function unlock(){
+  const pw = val('lkpw').trim(), er = $('#lker'), b = $('#lkok'); er.textContent = '';
+  if (!pw) { er.textContent = 'Введите пароль'; return; }
+  b.disabled = true; b.textContent = 'Проверяем…';
+  try { const r = await api('verify_pwd', {password: pw}); if (r.error) throw new Error(r.error); NEEDPWD = false; hap('success'); show(LOCK_RETURN); }
+  catch (e) { er.textContent = e.message || 'Ошибка'; b.disabled = false; b.textContent = 'Войти'; hap('error'); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'lkpw') unlock(); });
 
 /* ───────── ДОБАВИТЬ ───────── */
 function vAdd(){
@@ -561,7 +580,7 @@ async function submitAdd(){
     hap('success'); ME = r.me; NEEDPWD = false;
     $('#v').innerHTML = `<div class="view card big"><h2>Результат записан</h2><span class="num">${esc(p.time)}</span><p>${esc(r.me.fn)}, ${esc(r.me.ln)} · ${esc(dist)}${r.pace ? ' · ' + esc(r.pace) : ''}</p>
       <div class="tags">${r.club ? '<span class="tag">🐾 Рекорд клуба</span>' : ''}${r.pb ? '<span class="tag">Личный рекорд</span>' : ''}${r.rank === 1 ? '<span class="tag">Лучший в сезоне</span>' : ''}${r.rank > 1 ? `<span class="tag">${r.rank} место в сезоне из ${r.total}</span>` : ''}</div></div>
-      <button class="btn" data-t="top">Смотреть ТОП-10</button><button class="btn ghost" data-t="stats">На главную</button>`;
+      <button class="btn" data-t="top">Смотреть ТОП-10</button><button class="btn ghost" data-t="lk">Личный кабинет</button>`;
     S.dist = dist; S.gender = r.me.g; S.scope = r.me.cat === 'Тренер' ? 'all' : 'club';
     api('init').then(prepare).catch(() => {});
   } catch (e) { er.textContent = e.message; btn.disabled = false; btn.textContent = 'Записать результат'; hap('error'); }
@@ -572,7 +591,7 @@ function distKm(){ if (val('cd') === '__c') { const k = parseFloat(val('ck').rep
 function vCalc(){
   const m = S.mode;
   const dist = `<label>Дистанция</label><select id="cd">${DISTS.slice().sort((a,b)=>b.m-a.m).map(d => `<option ${d.name===S.dist?'selected':''}>${esc(d.name)}</option>`).join('')}<option value="__c">Другая (км)…</option></select><input id="ck" inputmode="decimal" placeholder="Сколько км, например 12,5" hidden style="margin-top:10px">`;
-  return `<h1>Калькулятор <em>темпа</em></h1><p class="sub">Считает прямо в приложении, ничего не сохраняется.</p>
+  return `<h1>Pace <em>calc</em></h1><p class="sub">Считает прямо в приложении, ничего не сохраняется.</p>
   ${seg('cm', [['pace','Темп'],['result','Результат'],['lap','Круг']], m)}
   ${m !== 'lap' ? dist : ''}
   ${m === 'pace' ? `<label>Время (Ч:ММ:СС)</label><input id="cv" inputmode="numeric" data-mask="t" placeholder="0:50:00" autocomplete="off"><div class="hint">Вводите только цифры: двоеточия появятся сами</div>` : `<label>Темп (мм:сс на км)</label><input id="cv" inputmode="numeric" data-mask="p" placeholder="${m==='lap'?'4:00':'5:00'}" autocomplete="off"><div class="hint">Вводите только цифры: двоеточие появится само</div>`}
@@ -680,59 +699,6 @@ function openModal(html){
   return modal;
 }
 
-function openPwdModal(){
-  const modal = openModal(`
-    <div class="modal-head"><h2>Личный кабинет</h2><button class="modal-close" id="pwdCancel">Закрыть</button></div>
-    <p class="sub" style="margin:0 0 12px">Введите пароль, чтобы добавлять результаты и смотреть личный кабинет.</p>
-    <label>Пароль</label>
-    <input id="pwdInput" type="password" autocomplete="off" placeholder="Пароль">
-    <div class="err" id="pwdErr"></div>
-    <button class="btn" id="pwdOk" style="margin-top:14px">Войти</button>
-  `);
-  const close = () => modal.remove();
-  modal.querySelector('#pwdCancel').onclick = close;
-  modal.querySelector('#pwdOk').onclick = async () => {
-    const pwd = modal.querySelector('#pwdInput').value.trim();
-    const err = modal.querySelector('#pwdErr');
-    err.textContent = '';
-    if (!pwd) { err.textContent = 'Введите пароль'; return; }
-    const btn = modal.querySelector('#pwdOk');
-    btn.disabled = true; btn.textContent = 'Проверяем…';
-    try {
-      const r = await api('verify_pwd', {password: pwd});
-      if (r.error) throw new Error(r.error);
-      NEEDPWD = false;
-      hap('success');
-      close();
-      openPlusMenu();
-    } catch (e) {
-      err.textContent = e.message || 'Ошибка';
-      btn.disabled = false; btn.textContent = 'Войти';
-      hap('error');
-    }
-  };
-  setTimeout(() => { const i = modal.querySelector('#pwdInput'); if (i) i.focus(); }, 100);
-}
-
-function openPlusMenu(){
-  const modal = openModal(`
-    <div class="modal-head"><h2>Личный кабинет</h2><button class="modal-close" id="plusClose">Закрыть</button></div>
-    <button class="btn" id="plusCal" style="margin-top:0">Тренировки и запись</button>
-    <button class="btn ghost" id="plusAdd" style="margin-top:10px">Добавить результат</button>
-    <button class="btn ghost" id="plusMe" style="margin-top:10px">Мои результаты</button>
-  `);
-  modal.querySelector('#plusAdd').onclick = () => { modal.remove(); show('add'); };
-  modal.querySelector('#plusMe').onclick = () => { modal.remove(); show('me'); };
-  modal.querySelector('#plusClose').onclick = () => modal.remove();
-  modal.querySelector('#plusCal').onclick = () => { modal.remove(); show('cal'); };
-}
-
-function openPlus(){
-  tapHap();
-  if (NEEDPWD) openPwdModal();
-  else openPlusMenu();
-}
-
 /* ───────── ТРЕНИРОВКИ ───────── */
 let SESS = [], SESS_LOADED = false, WRITE_ASKED = false;
 const OPEN = {};
@@ -778,13 +744,15 @@ async function loadSessions(){
   const box = () => document.getElementById('trList');
   try {
     const r = await api('tr_list');
-    if (r.code === 'pwd') { NEEDPWD = true; show('stats'); return openPwdModal(); }
+    if (r.code === 'pwd') { NEEDPWD = true; return show(TAB === 'lk' ? 'lk' : 'cal'); }
     SESS = r.sessions || []; SESS_LOADED = true;
+    const ls = document.getElementById('lkSess'); if (ls) ls.innerHTML = mySessHtml();
     if (box()) box().innerHTML = SESS.length ? SESS.map(trCard).join('') : '<div class="empty">Ближайших тренировок пока нет.<br>Тренер добавит их в таблицу.</div>';
   } catch (e) { if (box()) box().innerHTML = `<div class="empty">Не удалось загрузить расписание.<br><small>${esc(e.message)}</small></div>`; }
 }
 function trReplace(s){
   const i = SESS.findIndex(x => x.id === s.id); if (i >= 0) SESS[i] = s;
+  if (TAB === 'lk') { const ls = document.getElementById('lkSess'); if (ls) ls.innerHTML = mySessHtml(); return; }
   const el = document.querySelector(`[data-sid="${s.id}"]`); if (el) el.outerHTML = trCard(s);
 }
 function trReset(id){ const s = SESS.find(x => x.id === id); if (s) trReplace(s); }
@@ -804,8 +772,8 @@ async function trJoin(id, nm){
   if (tg && tg.requestWriteAccess && !WRITE_ASKED) { WRITE_ASKED = true; try { tg.requestWriteAccess(); } catch (e) {} }
   try {
     const r = await api('tr_join', Object.assign({id}, nm || {}));
-    if (r.code === 'pwd') { NEEDPWD = true; trReset(id); return openPwdModal(); }
-    if (r.code === 'noname') { trReset(id); return askName(id); }
+    if (r.code === 'pwd') { NEEDPWD = true; return show('cal'); }
+    if (r.code === 'about') { trReset(id); return askAbout(id); }
     trReplace(r.session); hap('success'); toast('Вы записаны. Напомним в Telegram');
   } catch (e) { trReset(id); toast(e.message || 'Ошибка'); hap('error'); loadSessions(); }
 }
@@ -813,15 +781,25 @@ async function trLeave(id){
   try { const r = await api('tr_leave', {id}); trReplace(r.session); toast('Запись отменена'); }
   catch (e) { toast(e.message || 'Ошибка'); }
 }
-function askName(id){
-  const m = openModal(`<div class="modal-head"><h2>Как вас записать?</h2><button class="modal-close" id="nm-x">Закрыть</button></div>
-    <label style="margin-top:0">Фамилия</label><input id="nm-ln" autocomplete="family-name"><label>Имя</label><input id="nm-fn" autocomplete="given-name">
-    <div class="err" id="nm-er"></div><button class="btn" id="nm-ok" style="margin-top:12px">Записаться</button>`);
-  m.querySelector('#nm-x').onclick = () => m.remove();
-  m.querySelector('#nm-ok').onclick = () => {
-    const ln = m.querySelector('#nm-ln').value.trim(), fn = m.querySelector('#nm-fn').value.trim();
-    if (!ln || !fn) { m.querySelector('#nm-er').textContent = 'Укажите фамилию и имя'; return; }
-    m.remove(); trJoin(id, {ln, fn});
+function askAbout(id){
+  const m = openModal(`<div class="modal-head"><h2>Расскажите о себе</h2><button class="modal-close" id="ab-x">Закрыть</button></div>
+    <p class="sub" style="margin:0 0 4px">Вы у нас впервые. Эти данные попадут в таблицу клуба и к тренерам.</p>
+    <div class="two"><div><label>Фамилия</label><input id="ab-ln" autocomplete="family-name"></div><div><label>Имя</label><input id="ab-fn" autocomplete="given-name"></div></div>
+    <label>Пол</label><div class="seg g" id="ab-g"><button data-v="М">Мужской</button><button data-v="Ж">Женский</button></div>
+    <label>Возраст</label><input id="ab-age" inputmode="numeric" maxlength="2" placeholder="Например, 34">
+    <label>Спортивное прошлое</label><textarea id="ab-past" rows="2" placeholder="Что занимались, сколько лет, какие результаты"></textarea>
+    <label>Цели</label><textarea id="ab-goals" rows="2" placeholder="Например: пробежать полумарафон за 1:45"></textarea>
+    <div class="err" id="ab-er"></div><button class="btn" id="ab-ok" style="margin-top:12px">Записаться</button>`);
+  m.querySelector('#ab-x').onclick = () => m.remove();
+  m.querySelector('#ab-ok').onclick = () => {
+    const q = x => m.querySelector(x), g = q('#ab-g .on');
+    const about = {ln:q('#ab-ln').value.trim(), fn:q('#ab-fn').value.trim(), gender:g ? g.dataset.v : '', age:q('#ab-age').value.trim(), past:q('#ab-past').value.trim(), goals:q('#ab-goals').value.trim()};
+    const er = q('#ab-er');
+    if (!about.ln || !about.fn) return er.textContent = 'Укажите фамилию и имя';
+    if (!about.gender) return er.textContent = 'Выберите пол';
+    if (!(+about.age >= 5 && +about.age <= 99)) return er.textContent = 'Возраст — число от 5 до 99';
+    if (!about.past || !about.goals) return er.textContent = 'Заполните спортивное прошлое и цели (можно коротко)';
+    m.remove(); trJoin(id, {about});
   };
 }
 function openLate(id){
@@ -849,20 +827,18 @@ async function loadInsta(){
 }
 
 /* ───────── РОУТИНГ ───────── */
-const VIEWS = {stats:vStats, rec:vRec, top:vTop, add:vAdd, me:vMe, calc:vCalc, cal:vCal};
+const VIEWS = {stats:vStats, top:vTop, add:vAdd, me:vLk, lk:vLk, lock:vLock, calc:vCalc, cal:vCal};
 function show(t, arg){
-  if (t === 'plus') { openPlus(); return; }
+  if (NEEDPWD && ['cal','lk','add','me'].indexOf(t) >= 0) { LOCK_RETURN = t === 'me' ? 'lk' : t; t = 'lock'; }
   if (t === 'athletes') { ATH_FILTER = arg || 'all'; TAB = 'athletes'; $('#v').innerHTML = `<div class="view">${vAthletes(ATH_FILTER)}</div>`; window.scrollTo(0,0); return; }
   if (t === 'top' && (!S.dist || !DISTS.find(x => x.name === S.dist))) resetTopDefaults();
   TAB = t;
   $('#v').innerHTML = `<div class="view">${VIEWS[t]()}</div>`;
-  document.querySelectorAll('#nav button').forEach(b => {
-    if (b.dataset.t === 'plus') return;
-    b.classList.toggle('on', b.dataset.t === t);
-  });
+  const hl = t === 'lock' ? LOCK_RETURN : ({add:'lk', me:'lk'}[t] || t);
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.t === hl));
   window.scrollTo(0, 0); try { tg && tg.HapticFeedback.selectionChanged(); } catch (e) {}
   setTimeout(fx, 0);
-  if (t === 'cal') loadSessions();
+  if (t === 'cal' || t === 'lk') loadSessions();
 }
 const redraw = () => { const y = scrollY; $('#v').innerHTML = `<div class="view" style="animation:none">${VIEWS[TAB]()}</div>`; scrollTo(0, y); };
 
@@ -915,6 +891,7 @@ document.addEventListener('click', e => {
     return show('top');
   }
 
+  if (e.target.id === 'lkok') return unlock();
   if (e.target.id === 'go') return submitAdd();
   if (e.target.id === 'cc') return calc();
 });
