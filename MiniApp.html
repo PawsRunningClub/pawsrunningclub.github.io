@@ -255,6 +255,27 @@ html.calm .rv{opacity:1}html.calm .rv.in{animation:none}
 textarea{width:100%;padding:13px 15px;border-radius:14px;background:var(--card);border:1px solid var(--line);outline:0;font:inherit;font-size:16px;color:inherit;resize:none;transition:border-color .2s}
 textarea:focus{border-color:var(--acc)}
 .modal-card{max-height:88vh;overflow-y:auto}
+/* Рождественская карточка тренировки: плоские цвета, без градиентов */
+.card.xmas{background:#10281d;border-color:#c9a24a}
+.xmas>*:not(.snow){position:relative;z-index:1}
+.xmas-garland{height:14px;margin:-16px -16px 10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14'%3E%3Cpath d='M0 2 Q14 11 28 2 T56 2' fill='none' stroke='%232f6b4a' stroke-width='1.5'/%3E%3Ccircle cx='14' cy='7' r='3' fill='%23d6322e'/%3E%3Ccircle cx='28' cy='3' r='3' fill='%23e8c36a'/%3E%3Ccircle cx='42' cy='7' r='3' fill='%23ffffff'/%3E%3Ccircle cx='0' cy='3' r='3' fill='%2338a169'/%3E%3C/svg%3E") repeat-x}
+.xmas-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.xmas-tag{display:inline-block;padding:5px 11px;border-radius:99px;background:#d6322e;color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.xmas-tree{width:26px;height:32px}
+.xmas .tr-date{border-right-color:rgba(201,162,74,.45)}
+.xmas .tr-date small,.xmas .tr-rel{color:#e8c36a}
+.xmas .tr-date .num,.xmas .tr-time .num{color:#fff}
+.xmas .tr-meta,.xmas .tr-cap small{color:#b9cdbf}
+.xmas .bar{background:rgba(255,255,255,.14)}.xmas .bar i{background:#e8c36a}
+.xmas .btn:not(.ghost){background:#d6322e;color:#fff}
+.xmas .btn.ghost{border-color:rgba(201,162,74,.55);color:#f6f4ef}
+.xmas .tr-togs{border-top-color:rgba(201,162,74,.35)}
+.xmas .tr-togs button{color:#b9cdbf}.xmas .tr-togs button.on{background:rgba(201,162,74,.2);color:#fff}
+.xmas .who-l span{background:rgba(255,255,255,.1);color:#e8eee9}.xmas .who-l span.me{background:#d6322e;color:#fff}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-8px;border-radius:50%;background:#fff;opacity:.75;animation:snowFall 6s linear infinite}
+@keyframes snowFall{to{transform:translate(14px,380px)}}
+html.calm .snow i{animation:none}
 </style>
 </head>
 <body>
@@ -715,6 +736,10 @@ function mapInfo(s){
 function trWho(s){
   return s.going.length ? `<div class="who-l">${s.going.map(g => `<span class="${g.me?'me':''}">${esc(g.n)}${g.late ? ' · +' + g.late + ' мин' : ''}</span>`).join('')}</div>` : '<div class="empty" style="padding:8px">Пока никто не записался</div>';
 }
+const XMAS_IDS = ['1e526ebb'];
+const isXmas = s => s.theme === 'xmas' || XMAS_IDS.indexOf(s.id) >= 0;
+const XMAS_TREE = '<svg class="xmas-tree" viewBox="0 0 28 34" aria-hidden="true"><polygon points="14,1 16,6 21,6.5 17.4,10 18.4,15 14,12.5 9.6,15 10.6,10 7,6.5 12,6" fill="#e8c36a"/><polygon points="14,9 22,20 6,20" fill="#2f9e62"/><polygon points="14,15 25,28 3,28" fill="#238a50"/><rect x="12" y="28" width="4" height="5" fill="#7a4a24"/><circle cx="11" cy="19" r="1.3" fill="#d6322e"/><circle cx="17" cy="24" r="1.3" fill="#e8c36a"/><circle cx="9" cy="25" r="1.3" fill="#fff"/><circle cx="19" cy="20" r="1.3" fill="#fff"/></svg>';
+const xmasDecor = () => '<div class="snow" aria-hidden="true">' + Array.from({length:12}, (_, i) => `<i style="left:${(i * 8.3 + 3) % 100}%;animation-duration:${5 + (i % 4)}s;animation-delay:-${(i * 0.7).toFixed(1)}s;width:${3 + (i % 3)}px;height:${3 + (i % 3)}px"></i>`).join('') + '</div><div class="xmas-garland"></div><div class="xmas-h"><span class="xmas-tag">Рождественская тренировка</span>' + XMAS_TREE + '</div>';
 function trCard(s){
   const full = s.limit > 0 && s.count >= s.limit && !s.my;
   const pct = s.limit > 0 ? Math.min(100, Math.round(s.count / s.limit * 100)) : Math.min(100, s.count * 8);
@@ -725,7 +750,8 @@ function trCard(s){
     ? `<div class="tr-act"><button class="btn ghost sm" data-tr-late="${s.id}">Я опаздываю</button><button class="btn ghost sm" data-tr-leave="${s.id}">Отменить</button></div>`
     : `<button class="btn" style="margin-top:14px" data-tr-join="${s.id}" ${full ? 'disabled' : ''}>${full ? 'Мест нет' : 'Записаться'}</button>`;
   const frame = om && mi && mi.frame ? `<iframe src="${esc(mi.frame)}" loading="lazy"></iframe>` : '';
-  return `<div class="card tr" data-sid="${s.id}">
+  const xm = isXmas(s);
+  return `<div class="card tr${xm ? ' xmas' : ''}" data-sid="${s.id}">${xm ? xmasDecor() : ''}
     <div class="tr-top"><div class="tr-date"><small>${esc(s.wd)}</small><span class="num">${esc(s.d)}</span><small>${esc(s.mon)}</small></div>
       <div class="tr-info">${s.rel ? `<div class="tr-rel">${esc(s.rel)}</div>` : ''}<div class="tr-time"><span class="num">${esc(s.t)}</span><span class="tr-type">${esc(s.type)}</span></div>
       <div class="tr-meta">${esc(s.place)}${s.trainer ? ' · ' + esc(s.trainer) : ''}</div>${s.note ? `<div class="tr-note">${esc(s.note)}</div>` : ''}</div></div>
@@ -819,11 +845,12 @@ function openLate(id){
 async function loadInsta(){
   try {
     const r = await api('insta');
+    if (!(r.photos && r.photos.length)) console.warn('Instagram:', r.hint || 'нет фото');
     if (r.photos && r.photos.length) {
       INSTA_OK = true; GALLERY = r.photos.map(p => p.url); GALLERY_LINKS = r.photos.map(p => p.link);
       if (TAB === 'stats') redraw();
     }
-  } catch (e) {}
+  } catch (e) { console.warn('Instagram:', e.message); }
 }
 
 /* ───────── РОУТИНГ ───────── */
