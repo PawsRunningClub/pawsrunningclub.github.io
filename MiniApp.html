@@ -276,6 +276,26 @@ textarea:focus{border-color:var(--acc)}
 .snow i{position:absolute;top:-8px;border-radius:50%;background:#fff;opacity:.75;animation:snowFall 6s linear infinite}
 @keyframes snowFall{to{transform:translate(14px,380px)}}
 html.calm .snow i{animation:none}
+/* Тема «Трек»: беговая дорожка как в проспектах соревнований */
+.tr-date.rng{width:76px}
+.tr-date.rng .num{font-size:26px;white-space:nowrap}
+.card.track{background-color:#b4472b;border-color:#fff;box-shadow:inset 5px 0 0 #fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect y='38' width='40' height='2' fill='%23ffffff' fill-opacity='.28'/%3E%3C/svg%3E")}
+.trk-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.trk-tag{display:inline-block;padding:5px 10px;border-radius:4px;background:#fff;color:#b4472b;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.trk-lanes{display:flex;gap:4px}
+.trk-lanes b{width:20px;height:20px;border:1.5px solid #fff;border-radius:50%;display:grid;place-items:center;font:800 11px var(--fn);color:#fff}
+.track .tr-date{border-right:3px solid #fff}
+.track .tr-date small,.track .tr-rel,.track .tr-meta,.track .tr-note,.track .tr-cap small{color:#ffe2d6}
+.track .tr-date .num,.track .tr-time .num{color:#fff}
+.track .bar{background:rgba(255,255,255,.28)}.track .bar i{background:#fff}
+.track .btn:not(.ghost){background:#fff;color:#b4472b}
+.track .btn.ghost{border-color:#fff;color:#fff}
+.track .tr-st.ok{color:#fff}.track .tr-st.late{color:#ffe2a0}
+.track .tr-togs{border-top-color:rgba(255,255,255,.45)}
+.track .tr-togs button{color:#ffe2d6}.track .tr-togs button.on{background:rgba(255,255,255,.22);color:#fff}
+.track .who-l span{background:rgba(255,255,255,.2);color:#fff}.track .who-l span.me{background:#fff;color:#b4472b}
+.track .tr-map iframe{background:#fff}
+.trk-finish{height:10px;margin:14px -16px -16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='5' height='5' fill='%23fff'/%3E%3Crect x='5' y='5' width='5' height='5' fill='%23fff'/%3E%3Crect x='5' width='5' height='5' fill='%23111'/%3E%3Crect y='5' width='5' height='5' fill='%23111'/%3E%3C/svg%3E") repeat-x}
 </style>
 </head>
 <body>
@@ -739,7 +759,8 @@ function trWho(s){
 const XMAS_IDS = ['1e526ebb'];
 const isXmas = s => s.theme === 'xmas' || XMAS_IDS.indexOf(s.id) >= 0;
 const XMAS_TREE = '<svg class="xmas-tree" viewBox="0 0 28 34" aria-hidden="true"><polygon points="14,1 16,6 21,6.5 17.4,10 18.4,15 14,12.5 9.6,15 10.6,10 7,6.5 12,6" fill="#e8c36a"/><polygon points="14,9 22,20 6,20" fill="#2f9e62"/><polygon points="14,15 25,28 3,28" fill="#238a50"/><rect x="12" y="28" width="4" height="5" fill="#7a4a24"/><circle cx="11" cy="19" r="1.3" fill="#d6322e"/><circle cx="17" cy="24" r="1.3" fill="#e8c36a"/><circle cx="9" cy="25" r="1.3" fill="#fff"/><circle cx="19" cy="20" r="1.3" fill="#fff"/></svg>';
-const xmasDecor = () => '<div class="snow" aria-hidden="true">' + Array.from({length:12}, (_, i) => `<i style="left:${(i * 8.3 + 3) % 100}%;animation-duration:${5 + (i % 4)}s;animation-delay:-${(i * 0.7).toFixed(1)}s;width:${3 + (i % 3)}px;height:${3 + (i % 3)}px"></i>`).join('') + '</div><div class="xmas-garland"></div><div class="xmas-h"><span class="xmas-tag">Новогодний интенсив 4-9 января</span>' + XMAS_TREE + '</div>';
+const TRACK_HEAD = '<div class="trk-h"><span class="trk-tag">Track &amp; Field</span><span class="trk-lanes"><b>1</b><b>2</b><b>3</b><b>4</b></span></div>';
+const xmasDecor = () => '<div class="snow" aria-hidden="true">' + Array.from({length:12}, (_, i) => `<i style="left:${(i * 8.3 + 3) % 100}%;animation-duration:${5 + (i % 4)}s;animation-delay:-${(i * 0.7).toFixed(1)}s;width:${3 + (i % 3)}px;height:${3 + (i % 3)}px"></i>`).join('') + '</div><div class="xmas-garland"></div><div class="xmas-h"><span class="xmas-tag">Новогодний интенсив</span>' + XMAS_TREE + '</div>';
 function trCard(s){
   const full = s.limit > 0 && s.count >= s.limit && !s.my;
   const pct = s.limit > 0 ? Math.min(100, Math.round(s.count / s.limit * 100)) : Math.min(100, s.count * 8);
@@ -750,9 +771,9 @@ function trCard(s){
     ? `<div class="tr-act"><button class="btn ghost sm" data-tr-late="${s.id}">Я опаздываю</button><button class="btn ghost sm" data-tr-leave="${s.id}">Отменить</button></div>`
     : `<button class="btn" style="margin-top:14px" data-tr-join="${s.id}" ${full ? 'disabled' : ''}>${full ? 'Мест нет' : 'Записаться'}</button>`;
   const frame = om && mi && mi.frame ? `<iframe src="${esc(mi.frame)}" loading="lazy"></iframe>` : '';
-  const xm = isXmas(s);
-  return `<div class="card tr${xm ? ' xmas' : ''}" data-sid="${s.id}">${xm ? xmasDecor() : ''}
-    <div class="tr-top"><div class="tr-date"><small>${esc(s.wd)}</small><span class="num">${esc(s.d)}</span><small>${esc(s.mon)}</small></div>
+  const xm = isXmas(s), tk = !xm && s.theme === 'track';
+  return `<div class="card tr${xm ? ' xmas' : ''}${tk ? ' track' : ''}" data-sid="${s.id}">${xm ? xmasDecor() : ''}${tk ? TRACK_HEAD : ''}
+    <div class="tr-top"><div class="tr-date${s.range ? ' rng' : ''}"><small>${esc(s.wd)}</small><span class="num">${esc(s.d)}</span><small>${esc(s.mon)}</small></div>
       <div class="tr-info">${s.rel ? `<div class="tr-rel">${esc(s.rel)}</div>` : ''}<div class="tr-time"><span class="num">${esc(s.t)}</span><span class="tr-type">${esc(s.type)}</span></div>
       <div class="tr-meta">${esc(s.place)}${s.trainer ? ' · ' + esc(s.trainer) : ''}</div>${s.note ? `<div class="tr-note">${esc(s.note)}</div>` : ''}</div></div>
     <div class="tr-cap"><div class="bar"><i style="width:${pct}%"></i></div><small>${cap}</small></div>
@@ -760,6 +781,7 @@ function trCard(s){
     <div class="tr-togs"><button data-tr-tog="${s.id}" data-k="who" class="${ow ? 'on' : ''}">Кто идёт (${s.count})</button>${mi ? `<button data-tr-tog="${s.id}" data-k="map" class="${om ? 'on' : ''}">Карта</button>` : ''}</div>
     <div class="tr-p tr-who ${ow ? 'open' : ''}">${trWho(s)}</div>
     ${mi ? `<div class="tr-p tr-map ${om ? 'open' : ''}">${frame}<div class="tr-act" style="margin-top:8px">${mi.route ? `<button class="btn ghost sm" data-link="${esc(mi.route)}">Построить маршрут</button>` : ''}<button class="btn ghost sm" data-link="${esc(mi.open)}">Открыть карту</button></div></div>` : ''}
+  ${tk ? '<div class="trk-finish"></div>' : ''}
   </div>`;
 }
 function vCal(){
