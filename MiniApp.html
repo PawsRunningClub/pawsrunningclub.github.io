@@ -331,6 +331,42 @@ html.calm .snow i{animation:none}
 .cd b{display:block;font-size:30px}
 .cd small{display:block;margin-top:4px;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)}
 .cd .cd-go{grid-column:1/-1;font-family:var(--fd);font-weight:800;color:var(--acc);text-transform:uppercase}
+/* Компактные карточки: текст поверх фото */
+.hd{position:relative;overflow:hidden;padding:12px 14px}
+.hd>.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hd::after{content:"";position:absolute;inset:0;background:rgba(10,10,11,.66)}
+.hd>*:not(.ph):not(.snow){position:relative;z-index:2}
+.hd>.snow{z-index:1}
+.xmas .hd::after{background:rgba(16,40,29,.8)}
+.track .hd::after{background:rgba(180,71,43,.82)}
+.card.tr,.next-tr{padding:0}
+.next-tr{display:block;overflow:hidden}
+.tr .bd{padding:12px 14px}
+.tr .tr-cap{margin:0}
+.tr .btn{margin-top:10px;padding:12px}
+.tr .btn.sm{margin-top:0;padding:10px 6px}
+.tr .tr-act{margin-top:8px;align-items:center}
+.tr .tr-st{margin-top:8px}.tr .tr-act .tr-st{margin:0;flex:1}
+.tr .tr-togs{margin-top:8px;padding-top:6px}
+.tr .tr-date .num{font-size:32px}.tr .tr-date.rng .num{font-size:24px}
+.tr .tr-time .num{font-size:28px}
+.tr .tr-meta,.tr .tr-note,.tr .tr-rel{color:rgba(246,244,239,.85)}
+.hd-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.free{display:inline-block;padding:5px 10px;border-radius:99px;background:var(--gold);color:#1a1200;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.tr .xmas-garland{margin:-12px -14px 8px}
+.tr .trk-finish{margin:0}
+.nt-row{display:flex;align-items:center;gap:12px}
+.hd .nt-date small,.hd .nt-meta{color:rgba(246,244,239,.85)}
+.nr-card .hd .cd{margin-top:10px;border-color:rgba(255,255,255,.25)}
+.hd .cd{margin-top:8px;border:0}.hd .cd>div{padding:4px 0;border-color:rgba(255,255,255,.25)}
+.hd .cd b{font-size:26px}.hd .cd small{color:rgba(246,244,239,.75)}
+.credit{margin-top:4px;text-align:right;font-size:8px;color:rgba(255,255,255,.55)}
+.race-who{margin:10px 0 0;padding:0;border:0}
+.race-who summary{font-size:12px;font-weight:700;color:var(--tx2);cursor:pointer;padding:4px 0}
+.race-who .who-l,.race-who .tr-note{margin-top:8px}
+.tr .bd .ig-link{margin-top:8px}
+.att .num{font-size:40px}.att small{color:var(--tx2);font-size:12px}
+.att p{display:flex;justify-content:space-between;gap:12px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--tx2)}
 </style>
 </head>
 <body>
@@ -341,13 +377,6 @@ html.calm .snow i{animation:none}
         <svg viewBox="0 -12 100 70">
           <defs><pattern id="chk" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#f6f4ef"/><rect x="2" y="2" width="2" height="2" fill="#f6f4ef"/><rect x="2" width="2" height="2" fill="#0a0a0b"/><rect y="2" width="2" height="2" fill="#0a0a0b"/></pattern></defs>
           <line class="gl" x1="6" y1="50.5" x2="94" y2="50.5"/>
-          <g class="arch">
-            <rect x="0" y="-10" width="3" height="60" fill="#e8e6e0"/>
-            <rect x="53" y="-10" width="3" height="60" fill="#e8e6e0"/>
-            <rect x="0" y="-10" width="56" height="9" fill="#ff6a00"/>
-            <text x="28" y="-3.4" text-anchor="middle" font-family="Unbounded,Archivo,sans-serif" font-weight="900" font-size="6.5" letter-spacing=".4" fill="#0a0a0b">FINISH</text>
-            <rect x="0" y="-1" width="56" height="4" fill="url(#chk)"/>
-          </g>
           <g class="wind" stroke-linecap="round">
             <line class="wl" x1="4" y1="20" x2="16" y2="20"/>
             <line class="wl" x1="2" y1="30" x2="12" y2="30" style="animation-delay:-.2s"/>
@@ -392,7 +421,8 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 const pad = n => String(n).padStart(2, '0');
 const hap = k => { try { tg && tg.HapticFeedback.notificationOccurred(k); } catch (e) {} };
 const tapHap = () => { try { tg && tg.HapticFeedback.impactOccurred('light'); } catch (e) {} };
-const nameOf = r => r.ln + ' ' + r.fn;
+const nameOf = r => (r.ln ? r.ln + ' ' : '') + r.fn;
+let MEMBER = true, ATT = {count:0, list:[]};
 function fmtTime(sec){const t=Math.round(sec*10)/10,h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t-h*3600-m*60,w=Math.floor(s+1e-9),d=Math.round((s-w)*10);let o=h>0?h+':'+pad(m)+':'+pad(w):m+':'+pad(w);return d>0?o+','+d:o}
 const fmtPace = p => p ? Math.floor(p/60) + ':' + pad(Math.round(p%60)) + '/км' : '';
 function parseT(s){const p=String(s).trim().replace(',','.').split(':').map(Number);if(p.some(isNaN)||p.length<2||p.length>3)return null;const v=p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1];return v>0?v:null}
@@ -433,6 +463,7 @@ function resetTopDefaults(){
 }
 
 function prepare(d){
+  MEMBER = d.member !== false; ATT = d.attendance || {count:0, list:[]};
   D = d.payload; ME = d.me || {}; NEEDPWD = !!d.needPassword; ALL = D.results || [];
   HERO_PHOTO = normImg(d.welcomePhotoUrl || '');
   if (!INSTA_OK) { GALLERY = (d.galleryPhotos || []).map(normImg).filter(Boolean); GALLERY_LINKS = []; }
@@ -448,31 +479,6 @@ function prepare(d){
 
 function best(list){const b={};list.forEach(r=>{const k=nameOf(r);if(!b[k]||r.sec<b[k].sec)b[k]=r});return Object.values(b).sort((a,b)=>a.sec-b.sec)}
 const seg = (id, items, cur, cls) => `<div class="seg ${cls||''}" id="${id}">${items.map(i => `<button data-v="${esc(i[0])}" class="${i[0]===cur?'on':''}">${esc(i[1])}</button>`).join('')}</div>`;
-
-/* ───────── ПРЕДЗАГРУЗКА ФОТО ───────── */
-function preloadImage(url, timeoutMs) {
-  return new Promise(resolve => {
-    if (!url) return resolve(false);
-    const img = new Image();
-    let done = false;
-    const finish = ok => { if (done) return; done = true; clearTimeout(timer); resolve(ok); };
-    const timer = setTimeout(() => finish(false), timeoutMs || 7000);
-    img.onload = () => finish(true);
-    img.onerror = () => finish(false);
-    img.referrerPolicy = 'no-referrer';
-    img.src = url;
-  });
-}
-async function preloadInitialImages() {
-  if (HERO_PHOTO) {
-    const ok = await preloadImage(HERO_PHOTO, 7000);
-    if (!ok) HERO_PHOTO = '';
-  }
-  if (GALLERY.length) {
-    const checks = await Promise.all(GALLERY.map(u => preloadImage(u, 7000)));
-    GALLERY = GALLERY.filter((_, i) => checks[i]);
-  }
-}
 
 /* ───────── О КЛУБЕ ───────── */
 function renderHero() {
@@ -606,6 +612,9 @@ function mySessHtml(){
 function vLk(){
   const who = ME.ln && ME.fn ? esc(ME.fn) + ' ' + esc(ME.ln) + (ME.cat ? ' · ' + esc(ME.cat) : '') : 'Ваши записи и результаты';
   return `<h1>Личный <em>кабинет</em></h1><p class="sub">${who}</p>
+  ${!MEMBER ? '<div class="card"><h2>Вы из клуба?</h2><p class="sub" style="margin:6px 0 0">Введите пароль, чтобы видеть фамилии и добавлять результаты.</p><button class="btn ghost" data-unlock="1">Ввести пароль</button></div>' : ''}
+  <div class="sec-h"><h2>Посещаемость</h2></div>
+  <div class="card att"><div><span class="num">${ATT.count}</span> <small>тренировок посещено</small></div>${ATT.list.map(a => `<p><span>${esc(a.date)}</span><span>${esc(a.type)}</span></p>`).join('')}</div>
   <div class="sec-h"><h2>Мои записи</h2><button class="ig-link" data-t="cal">Все тренировки ›</button></div>
   <div id="lkSess">${SESS_LOADED ? mySessHtml() : '<div class="empty">Загружаем…</div>'}</div>
   <div class="sec-h" style="margin-top:22px"><h2>Мои результаты</h2><button class="ig-link" data-t="add">+ Добавить</button></div>
@@ -621,7 +630,7 @@ async function unlock(){
   const pw = val('lkpw').trim(), er = $('#lker'), b = $('#lkok'); er.textContent = '';
   if (!pw) { er.textContent = 'Введите пароль'; return; }
   b.disabled = true; b.textContent = 'Проверяем…';
-  try { const r = await api('verify_pwd', {password: pw}); if (r.error) throw new Error(r.error); NEEDPWD = false; hap('success'); show(LOCK_RETURN); }
+  try { const r = await api('verify_pwd', {password: pw}); if (r.error) throw new Error(r.error); await boot(); NEEDPWD = false; hap('success'); show(LOCK_RETURN); }
   catch (e) { er.textContent = e.message || 'Ошибка'; b.disabled = false; b.textContent = 'Войти'; hap('error'); }
 }
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'lkpw') unlock(); });
@@ -661,7 +670,7 @@ async function submitAdd(){
       <div class="tags">${r.club ? '<span class="tag">🐾 Рекорд клуба</span>' : ''}${r.pb ? '<span class="tag">Личный рекорд</span>' : ''}${r.rank === 1 ? '<span class="tag">Лучший в сезоне</span>' : ''}${r.rank > 1 ? `<span class="tag">${r.rank} место в сезоне из ${r.total}</span>` : ''}</div></div>
       <button class="btn" data-t="top">Смотреть ТОП-10</button><button class="btn ghost" data-t="lk">Личный кабинет</button>`;
     S.dist = dist; S.gender = r.me.g; S.scope = r.me.cat === 'Тренер' ? 'all' : 'club';
-    api('init').then(prepare).catch(() => {});
+    boot().catch(() => {});
   } catch (e) { er.textContent = e.message; btn.disabled = false; btn.textContent = 'Записать результат'; hap('error'); }
 }
 
@@ -799,27 +808,40 @@ const isXmas = s => s.theme === 'xmas' || XMAS_IDS.indexOf(s.id) >= 0;
 const XMAS_TREE = '<svg class="xmas-tree" viewBox="0 0 28 34" aria-hidden="true"><polygon points="14,1 16,6 21,6.5 17.4,10 18.4,15 14,12.5 9.6,15 10.6,10 7,6.5 12,6" fill="#e8c36a"/><polygon points="14,9 22,20 6,20" fill="#2f9e62"/><polygon points="14,15 25,28 3,28" fill="#238a50"/><rect x="12" y="28" width="4" height="5" fill="#7a4a24"/><circle cx="11" cy="19" r="1.3" fill="#d6322e"/><circle cx="17" cy="24" r="1.3" fill="#e8c36a"/><circle cx="9" cy="25" r="1.3" fill="#fff"/><circle cx="19" cy="20" r="1.3" fill="#fff"/></svg>';
 const TRACK_HEAD = '<div class="trk-h"><span class="trk-tag">Track &amp; Field</span><span class="trk-lanes"><b>1</b><b>2</b><b>3</b><b>4</b></span></div>';
 const xmasDecor = () => '<div class="snow" aria-hidden="true">' + Array.from({length:12}, (_, i) => `<i style="left:${(i * 8.3 + 3) % 100}%;animation-duration:${5 + (i % 4)}s;animation-delay:-${(i * 0.7).toFixed(1)}s;width:${3 + (i % 3)}px;height:${3 + (i % 3)}px"></i>`).join('') + '</div><div class="xmas-garland"></div><div class="xmas-h"><span class="xmas-tag">Новогодний интенсив</span>' + XMAS_TREE + '</div>';
+const freeTag = () => !MEMBER && !ATT.count ? '<span class="free">Первая тренировка бесплатно</span>' : '';
+const photo = u => u ? `<img class="ph" src="${esc(u)}" referrerpolicy="no-referrer" loading="lazy" alt="" onerror="this.remove()">` : '';
+const trPhoto = s => normImg(s.cover) || (GALLERY.length ? GALLERY[Array.from(String(s.id)).reduce((a, c) => a + c.charCodeAt(0), 0) % GALLERY.length] : '');
+const snow = () => '<div class="snow" aria-hidden="true">' + Array.from({length:10}, (_, i) => `<i style="left:${(i * 10 + 3) % 100}%;animation-duration:${5 + i % 4}s;animation-delay:-${i * .7}s;width:4px;height:4px"></i>`).join('') + '</div>';
+function shareTr(id){
+  const s = SESS.find(x => x.id === id); if (!s) return;
+  const link = 'https://t.me/pawsrunning_bot/run?startapp=tr_' + s.id;
+  const text = `Пошли со мной на тренировку Paws Running Club: ${s.type}, ${s.d} ${s.mon} в ${s.t}${s.place ? ', ' + s.place : ''}`;
+  const u = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text);
+  try { if (tg && tg.openTelegramLink) return tg.openTelegramLink(u); } catch (e) {}
+  openExt(u);
+}
 function trCard(s){
   const full = s.limit > 0 && s.count >= s.limit && !s.my;
   const pct = s.limit > 0 ? Math.min(100, Math.round(s.count / s.limit * 100)) : Math.min(100, s.count * 8);
   const cap = s.limit > 0 ? `${s.count} из ${s.limit} · ${full ? 'мест нет' : 'свободно ' + (s.limit - s.count)}` : `Записалось: ${s.count}`;
   const mi = mapInfo(s), ow = OPEN[s.id + 'who'], om = OPEN[s.id + 'map'];
+  const xm = isXmas(s), tk = !xm && s.theme === 'track';
   const st = s.my ? `<div class="tr-st ${s.my.late ? 'late' : 'ok'}">${s.my.late ? 'Вы опаздываете на ' + s.my.late + ' мин' : 'Вы записаны'}</div>` : '';
   const act = s.my
-    ? `<div class="tr-act"><button class="btn ghost sm" data-tr-late="${s.id}">Я опаздываю</button><button class="btn ghost sm" data-tr-leave="${s.id}">Отменить</button></div>`
-    : `<button class="btn" style="margin-top:14px" data-tr-join="${s.id}" ${full ? 'disabled' : ''}>${full ? 'Мест нет' : 'Записаться'}</button>`;
+    ? `<button class="btn" data-share="${s.id}">Позвать друга</button><div class="tr-act"><button class="btn ghost sm" data-tr-late="${s.id}">Я опаздываю</button><button class="btn ghost sm" data-tr-leave="${s.id}">Отменить</button></div>`
+    : `<button class="btn" data-tr-join="${s.id}" ${full ? 'disabled' : ''}>${full ? 'Мест нет' : 'Записаться'}</button>`;
   const frame = om && mi && mi.frame ? `<iframe src="${esc(mi.frame)}" loading="lazy"></iframe>` : '';
-  const xm = isXmas(s), tk = !xm && s.theme === 'track';
-  return `<div class="card tr${xm ? ' xmas' : ''}${tk ? ' track' : ''}" data-sid="${s.id}">${xm ? xmasDecor() : ''}${tk ? TRACK_HEAD : ''}
-    <div class="tr-top"><div class="tr-date${s.range ? ' rng' : ''}"><small>${esc(s.wd)}</small><span class="num">${esc(s.d)}</span><small>${esc(s.mon)}</small></div>
+  const tags = (xm ? '<span class="xmas-tag">Новогодний интенсив</span>' : '') + (tk ? '<span class="trk-tag">Track &amp; Field</span>' : '') + freeTag();
+  return `<div class="card tr${xm ? ' xmas' : ''}${tk ? ' track' : ''}" data-sid="${s.id}">
+    <div class="hd">${photo(trPhoto(s))}${xm ? snow() + '<div class="xmas-garland"></div>' : ''}${tags ? `<div class="hd-tags">${tags}</div>` : ''}
+      <div class="tr-top"><div class="tr-date${s.range ? ' rng' : ''}"><small>${esc(s.wd)}</small><span class="num">${esc(s.d)}</span><small>${esc(s.mon)}</small></div>
       <div class="tr-info">${s.rel ? `<div class="tr-rel">${esc(s.rel)}</div>` : ''}<div class="tr-time"><span class="num">${esc(s.t)}</span><span class="tr-type">${esc(s.type)}</span></div>
-      <div class="tr-meta">${esc(s.place)}${s.trainer ? ' · ' + esc(s.trainer) : ''}</div>${s.note ? `<div class="tr-note">${esc(s.note)}</div>` : ''}</div></div>
-    <div class="tr-cap"><div class="bar"><i style="width:${pct}%"></i></div><small>${cap}</small></div>
-    ${st}${act}
+      <div class="tr-meta">${esc(s.place)}${s.trainer ? ' · ' + esc(s.trainer) : ''}</div>${s.note ? `<div class="tr-note">${esc(s.note)}</div>` : ''}</div></div></div>
+    <div class="bd"><div class="tr-cap"><div class="bar"><i style="width:${pct}%"></i></div><small>${cap}</small></div>${st}${act}
     <div class="tr-togs"><button data-tr-tog="${s.id}" data-k="who" class="${ow ? 'on' : ''}">Кто идёт (${s.count})</button>${mi ? `<button data-tr-tog="${s.id}" data-k="map" class="${om ? 'on' : ''}">Карта</button>` : ''}</div>
     <div class="tr-p tr-who ${ow ? 'open' : ''}">${trWho(s)}</div>
-    ${mi ? `<div class="tr-p tr-map ${om ? 'open' : ''}">${frame}<div class="tr-act" style="margin-top:8px">${mi.route ? `<button class="btn ghost sm" data-link="${esc(mi.route)}">Построить маршрут</button>` : ''}<button class="btn ghost sm" data-link="${esc(mi.open)}">Открыть карту</button></div></div>` : ''}
-  ${tk ? '<div class="trk-finish"></div>' : ''}
+    ${mi ? `<div class="tr-p tr-map ${om ? 'open' : ''}">${frame}<div class="tr-act">${mi.route ? `<button class="btn ghost sm" data-link="${esc(mi.route)}">Построить маршрут</button>` : ''}<button class="btn ghost sm" data-link="${esc(mi.open)}">Открыть карту</button></div></div>` : ''}</div>
+    ${tk ? '<div class="trk-finish"></div>' : ''}
   </div>`;
 }
 function nextTrHtml(){
@@ -829,26 +851,23 @@ function nextTrHtml(){
   const left = s.limit > 0 ? (full ? 'мест нет' : 'свободно ' + (s.limit - s.count)) : 'записалось ' + s.count;
   const btn = s.my ? '<span class="nt-ok">Вы записаны</span>' : `<button class="nt-btn" data-nt-join="${s.id}" ${full ? 'disabled' : ''}>${full ? 'Мест нет' : 'Записаться'}</button>`;
   const th = isXmas(s) ? ' xmas' : (s.theme === 'track' ? ' track' : '');
-  return `<div class="next-tr${th}" data-nt-open="1"><div class="nt-date"><small>${esc(s.wd)}</small><b class="num">${esc(s.d)}</b><small>${esc(s.mon)}</small></div>
-    <div class="nt-info"><div class="nt-k">Ближайшая тренировка${s.rel ? ' · ' + esc(s.rel) : ''}</div><div class="nt-type">${esc(s.t)} · ${esc(s.type)}</div><div class="nt-meta">${esc(s.place)} · ${left}</div></div>${btn}</div>`;
+  return `<div class="next-tr${th}" data-nt-open="1"><div class="hd">${photo(trPhoto(s))}${freeTag() ? `<div class="hd-tags">${freeTag()}</div>` : ''}
+    <div class="nt-row"><div class="nt-date"><small>${esc(s.wd)}</small><b class="num">${esc(s.d)}</b><small>${esc(s.mon)}</small></div>
+    <div class="nt-info"><div class="nt-k">Ближайшая тренировка${s.rel ? ' · ' + esc(s.rel) : ''}</div><div class="nt-type">${esc(s.t)} · ${esc(s.type)}</div><div class="nt-meta">${esc(s.place)} · ${left}</div></div>${btn}</div></div></div>`;
 }
 function renderNextTr(){ const el = document.getElementById('nextTr'); if (el) el.innerHTML = nextTrHtml(); }
 let RACES = [], RACES_LOADED = false;
 const dayWord = n => { const m = n % 100, d = n % 10; return m > 10 && m < 20 ? 'дней' : d === 1 ? 'день' : d > 1 && d < 5 ? 'дня' : 'дней'; };
 function raceCard(r){
-  const who = r.going.length ? `<div class="who-l">${r.going.map(g => `<span class="${g.me?'me':''}">${esc(g.n)}${g.dist ? ' · ' + esc(g.dist) : ''}</span>`).join('')}</div>` : '<div style="color:var(--tx3);font-size:13px">Станьте первым из клуба</div>';
   const act = r.my
-    ? `<div class="tr-st ok">Вы бежите${r.my.dist ? ': ' + esc(r.my.dist) : ''}</div><div class="tr-act">${r.dists.length > 1 ? `<button class="btn ghost sm" data-race-go="${esc(r.id)}">Сменить дистанцию</button>` : ''}<button class="btn ghost sm" data-race-leave="${esc(r.id)}">Не бегу</button></div>`
-    : `<button class="btn" style="margin-top:14px" data-race-go="${esc(r.id)}">Я бегу</button>`;
-  return `<div class="card tr" data-race="${esc(r.id)}">${coverHtml(r)}
-    <div class="tr-top"><div class="tr-date"><small>${r.year}</small><span class="num">${esc(r.d)}</span><small>${esc(r.mon)}</small></div>
-      <div class="tr-info"><div class="race-t">${esc(r.title)}</div>
-      <div class="tr-meta">${esc([r.city, r.dists.join(', ')].filter(Boolean).join(' · '))}</div>${r.note ? `<div class="tr-note">${esc(r.note)}</div>` : ''}</div></div>
-    ${cdHtml(r.ts)}
-    ${act}
-    <div class="race-who"><h2>Бегут из клуба · ${r.going.length}</h2>${who}</div>
-    ${/^https?:\/\//i.test(r.url) ? `<button class="ig-link" style="margin-top:12px" data-link="${esc(r.url)}">Сайт старта ›</button>` : ''}
-  </div>`;
+    ? `<div class="tr-act"><span class="tr-st ok">Вы бежите${r.my.dist ? ': ' + esc(r.my.dist) : ''}</span>${r.dists.length > 1 ? `<button class="btn ghost sm" data-race-go="${esc(r.id)}">Дистанция</button>` : ''}<button class="btn ghost sm" data-race-leave="${esc(r.id)}">Не бегу</button></div>`
+    : `<button class="btn" data-race-go="${esc(r.id)}">Я бегу</button>`;
+  const who = r.going.length ? `<div class="who-l">${r.going.map(g => `<span class="${g.me?'me':''}">${esc(g.n)}${g.dist ? ' · ' + esc(g.dist) : ''}</span>`).join('')}</div>` : '<div class="tr-note">Станьте первым из клуба</div>';
+  return `<div class="card tr" data-race="${esc(r.id)}"><div class="hd">${photo(normImg(r.cover))}
+      <div class="tr-rel">${esc(r.d)} ${esc(r.mon)} ${r.year}${r.city ? ' · ' + esc(r.city) : ''}</div><div class="race-t">${esc(r.title)}</div>
+      <div class="tr-meta">${esc(r.dists.join(' · '))}</div>${r.note ? `<div class="tr-note">${esc(r.note)}</div>` : ''}${cdHtml(r.ts)}${r.credit ? `<div class="credit">${esc(r.credit)}</div>` : ''}</div>
+    <div class="bd">${act}<details class="race-who"><summary>Бегут из клуба · ${r.going.length}</summary>${who}</details>
+    ${/^https?:\/\//i.test(r.url) ? `<button class="ig-link" data-link="${esc(r.url)}">Сайт старта ›</button>` : ''}</div></div>`;
 }
 function coverHtml(r){
   const u = normImg(r.cover);
@@ -867,8 +886,10 @@ function nextRaceHtml(){
   const r = RACES[0];
   const dists = r.dists.map(d => { const n = r.going.filter(g => g.dist === d).length; return esc(d) + (n ? ' — ' + n : ''); }).join(' · ');
   const btn = r.my ? '<span class="nt-ok">Вы бежите</span>' : `<button class="nt-btn" data-race-go="${esc(r.id)}">Я бегу</button>`;
-  return `<div class="nr-card" data-nr-open="1">${coverHtml(r)}<div class="next-tr nr"><div class="nt-date"><small>${r.year}</small><b class="num">${esc(r.d)}</b><small>${esc(r.mon)}</small></div>
-    <div class="nt-info"><div class="nt-k">Ближайший забег</div><div class="nt-type">${esc(r.title)}</div><div class="nt-meta">${dists}</div><div class="nt-meta">Из клуба: <b>${r.going.length}</b></div></div>${btn}</div>${cdHtml(r.ts)}</div>`;
+  return `<div class="nr-card" data-nr-open="1"><div class="hd">${photo(normImg(r.cover))}
+    <div class="nt-row"><div class="nt-date"><small>${r.year}</small><b class="num">${esc(r.d)}</b><small>${esc(r.mon)}</small></div>
+    <div class="nt-info"><div class="nt-k">Ближайший забег</div><div class="nt-type">${esc(r.title)}</div><div class="nt-meta">${dists} · из клуба: <b>${r.going.length}</b></div></div>${btn}</div>
+    ${cdHtml(r.ts)}${r.credit ? `<div class="credit">${esc(r.credit)}</div>` : ''}</div></div>`;
 }
 function renderNextRace(){ const el = document.getElementById('nextRace'); if (el) el.innerHTML = nextRaceHtml(); }
 const raceListHtml = () => RACES.length ? RACES.map(raceCard).join('') : '<div class="empty">Ближайших стартов пока нет.</div>';
@@ -1034,6 +1055,8 @@ document.addEventListener('click', e => {
   const rgo = e.target.closest('[data-race-go]'); if (rgo) return raceAsk(rgo.dataset.raceGo);
   const rlv = e.target.closest('[data-race-leave]'); if (rlv) return raceLeave(rlv.dataset.raceLeave);
   if (e.target.closest('[data-nr-open]')) { tapHap(); S.calTab = 'race'; show('cal'); return loadRaces(); }
+  const sh = e.target.closest('[data-share]'); if (sh) { tapHap(); return shareTr(sh.dataset.share); }
+  if (e.target.closest('[data-unlock]')) { LOCK_RETURN = 'lk'; return show('lock'); }
   const lk = e.target.closest('[data-link]');
   if (lk) { tapHap(); return openExt(lk.dataset.link); }
   const tj = e.target.closest('[data-tr-join]'); if (tj) return trJoin(tj.dataset.trJoin);
@@ -1097,25 +1120,6 @@ function maskTime(el, mode){
 }
 document.addEventListener('input', e => { const m = e.target.dataset && e.target.dataset.mask; if (m) maskTime(e.target, m); });
 
-/* ───────── ФИНИШ КОТИКА ───────── */
-// Данные готовы: ждём конца текущего прыжка, убираем забор, выезжает арка FINISH, котик пробегает под ней.
-function finishLoader(){
-  return new Promise(res => {
-    const L = document.querySelector('.pixel-cat');
-    if (!L || document.documentElement.classList.contains('calm')) return res();
-    const arch = L.querySelector('.arch');
-    let ended = false;
-    const end = () => { if (!ended) { ended = true; res(); } };
-    setTimeout(() => {
-      L.classList.add('finishing');
-      const t = document.querySelector('.load-text'); if (t) t.textContent = 'Финиш!';
-      hap('success');
-      arch.addEventListener('animationend', () => setTimeout(end, 150));
-      setTimeout(end, 3600);
-    }, 700);
-  });
-}
-
 /* ───────── ЭФФЕКТЫ ПОЯВЛЕНИЯ И ОТСЧЁТ ЦИФР ───────── */
 function countUp(el){
   const m = el.textContent.trim().match(/^(\d+)(%?)$/);
@@ -1170,19 +1174,35 @@ function fx(){
   } catch (e) {}
 })();
 
+const CACHE_KEY = 'paws-boot-v2';
+function applyBoot(d){
+  prepare(d);
+  SESS = d.sessions || []; SESS_LOADED = true;
+  RACES = d.races || []; RACES_LOADED = true;
+  if (d.insta && d.insta.length) { INSTA_OK = true; GALLERY = d.insta.map(p => p.url); GALLERY_LINKS = d.insta.map(p => p.link); }
+}
+async function boot(){
+  const d = await api('boot');
+  applyBoot(d);
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify(d)); } catch (e) {}
+}
+function start(){
+  $('#nav').hidden = false;
+  const sp = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '';
+  if (sp.indexOf('tr_') !== 0) return show('stats');
+  show('cal');
+  setTimeout(() => { const el = document.querySelector(`[data-sid="${sp.slice(3).replace(/[^\w-]/g, '')}"]`); if (el) el.scrollIntoView({block:'center'}); }, 300);
+}
 (async () => {
+  let shown = false;
+  try { const c = localStorage.getItem(CACHE_KEY); if (c) { applyBoot(JSON.parse(c)); start(); shown = true; } } catch (e) {}
   try {
-    if (API.indexOf('ВСТАВЬТЕ') === 0) throw new Error('Не указан URL веб-приложения (константа API)');
-    prepare(await api('init'));
-    await preloadInitialImages();
-    await finishLoader();
-    $('#nav').hidden = false;
-    show('stats');
-    loadInsta();
-    loadSessions();
-    loadRaces();
+    await boot();
+    if (!shown) start();
+    else if (['stats','top','lk','cal'].indexOf(TAB) >= 0 && !document.querySelector('.modal-bg,.lightbox')) redraw();
+    if (!INSTA_OK) loadInsta();
   } catch (e) {
-    $('#v').innerHTML = `<div class="load">Не удалось загрузить данные.<br><small>${esc(e.message)}</small></div>`;
+    if (!shown) $('#v').innerHTML = `<div class="load">Не удалось загрузить данные.<br><small>${esc(e.message)}</small></div>`;
   }
 })();
 </script>
