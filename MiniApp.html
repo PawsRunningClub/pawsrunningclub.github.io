@@ -314,6 +314,23 @@ html.calm .snow i{animation:none}
 .race-t{font-family:var(--fd);font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:-.02em;line-height:1.2;margin:4px 0}
 .race-who{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .race-who h2{font-size:11px;color:var(--tx2);margin-bottom:8px}
+#nextTr .next-tr{margin-bottom:8px}
+.next-tr.nr .nt-type,.next-tr.nr .nt-meta{white-space:normal}
+.next-tr.nr .nt-meta b{color:var(--tx)}
+/* Обложка и обратный отсчёт */
+.race-cover{position:relative;margin:-16px -16px 14px;height:160px;background:var(--card2)}
+.race-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.race-cover span{position:absolute;right:8px;bottom:6px;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.55);color:rgba(255,255,255,.8);font-size:9px}
+.nr-card{margin-bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer}
+.nr-card .race-cover{margin:0;height:112px}
+.nr-card .next-tr{margin:0;border:0;border-radius:0;background:none}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nr-card .cd{margin-top:0;border-bottom:0}
+.cd>div{padding:10px 0;text-align:center;border-right:1px solid var(--line)}
+.cd>div:last-child{border-right:0}
+.cd b{display:block;font-size:30px}
+.cd small{display:block;margin-top:4px;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)}
+.cd .cd-go{grid-column:1/-1;font-family:var(--fd);font-weight:800;color:var(--acc);text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -512,6 +529,7 @@ function vStats(){
   ${renderHero()}
 
   <div id="nextTr">${nextTrHtml()}</div>
+  <div id="nextRace">${nextRaceHtml()}</div>
 
   <div class="brand-strip" aria-hidden="true"><div class="brand-track">${'<span>Paws Running Club</span>'.repeat(8)}</div></div>
 
@@ -822,15 +840,37 @@ function raceCard(r){
   const act = r.my
     ? `<div class="tr-st ok">Вы бежите${r.my.dist ? ': ' + esc(r.my.dist) : ''}</div><div class="tr-act">${r.dists.length > 1 ? `<button class="btn ghost sm" data-race-go="${esc(r.id)}">Сменить дистанцию</button>` : ''}<button class="btn ghost sm" data-race-leave="${esc(r.id)}">Не бегу</button></div>`
     : `<button class="btn" style="margin-top:14px" data-race-go="${esc(r.id)}">Я бегу</button>`;
-  return `<div class="card tr" data-race="${esc(r.id)}">
+  return `<div class="card tr" data-race="${esc(r.id)}">${coverHtml(r)}
     <div class="tr-top"><div class="tr-date"><small>${r.year}</small><span class="num">${esc(r.d)}</span><small>${esc(r.mon)}</small></div>
-      <div class="tr-info"><div class="tr-rel">${r.days ? 'Через ' + r.days + ' ' + dayWord(r.days) : 'Сегодня'}</div><div class="race-t">${esc(r.title)}</div>
+      <div class="tr-info"><div class="race-t">${esc(r.title)}</div>
       <div class="tr-meta">${esc([r.city, r.dists.join(', ')].filter(Boolean).join(' · '))}</div>${r.note ? `<div class="tr-note">${esc(r.note)}</div>` : ''}</div></div>
+    ${cdHtml(r.ts)}
     ${act}
     <div class="race-who"><h2>Бегут из клуба · ${r.going.length}</h2>${who}</div>
     ${/^https?:\/\//i.test(r.url) ? `<button class="ig-link" style="margin-top:12px" data-link="${esc(r.url)}">Сайт старта ›</button>` : ''}
   </div>`;
 }
+function coverHtml(r){
+  const u = normImg(r.cover);
+  return u ? `<div class="race-cover"><img src="${esc(u)}" referrerpolicy="no-referrer" alt="" onerror="this.parentElement.remove()">${r.credit ? `<span>${esc(r.credit)}</span>` : ''}</div>` : '';
+}
+function cdCells(ts){
+  const left = Math.floor((ts - Date.now()) / 1000);
+  if (left <= 0) return '<div class="cd-go">Старт!</div>';
+  return [[Math.floor(left / 86400), 'дней'], [Math.floor(left % 86400 / 3600), 'часов'], [Math.floor(left % 3600 / 60), 'минут'], [left % 60, 'секунд']]
+    .map((c, i) => `<div><b class="num">${i ? pad(c[0]) : c[0]}</b><small>${c[1]}</small></div>`).join('');
+}
+const cdHtml = ts => ts ? `<div class="cd" data-cd="${ts}">${cdCells(ts)}</div>` : '';
+setInterval(() => document.querySelectorAll('[data-cd]').forEach(el => { el.innerHTML = cdCells(+el.dataset.cd); }), 1000);
+function nextRaceHtml(){
+  if (!RACES_LOADED || !RACES.length) return '';
+  const r = RACES[0];
+  const dists = r.dists.map(d => { const n = r.going.filter(g => g.dist === d).length; return esc(d) + (n ? ' — ' + n : ''); }).join(' · ');
+  const btn = r.my ? '<span class="nt-ok">Вы бежите</span>' : `<button class="nt-btn" data-race-go="${esc(r.id)}">Я бегу</button>`;
+  return `<div class="nr-card" data-nr-open="1">${coverHtml(r)}<div class="next-tr nr"><div class="nt-date"><small>${r.year}</small><b class="num">${esc(r.d)}</b><small>${esc(r.mon)}</small></div>
+    <div class="nt-info"><div class="nt-k">Ближайший забег</div><div class="nt-type">${esc(r.title)}</div><div class="nt-meta">${dists}</div><div class="nt-meta">Из клуба: <b>${r.going.length}</b></div></div>${btn}</div>${cdHtml(r.ts)}</div>`;
+}
+function renderNextRace(){ const el = document.getElementById('nextRace'); if (el) el.innerHTML = nextRaceHtml(); }
 const raceListHtml = () => RACES.length ? RACES.map(raceCard).join('') : '<div class="empty">Ближайших стартов пока нет.</div>';
 function vCal(){
   const tabs = seg('calTab', [['tr','Тренировки'],['race','Старты']], S.calTab === 'race' ? 'race' : 'tr');
@@ -840,11 +880,12 @@ function vCal(){
 }
 async function loadRaces(){
   const box = () => document.getElementById('raceList');
-  try { const r = await api('tr_races'); RACES = r.races || []; RACES_LOADED = true; if (box()) box().innerHTML = raceListHtml(); }
+  try { const r = await api('tr_races'); RACES = r.races || []; RACES_LOADED = true; renderNextRace(); if (box()) box().innerHTML = raceListHtml(); }
   catch (e) { if (box()) box().innerHTML = `<div class="empty">Не удалось загрузить старты.<br><small>${esc(e.message)}</small></div>`; }
 }
 function raceReplace(r){
   const i = RACES.findIndex(x => x.id === r.id); if (i >= 0) RACES[i] = r;
+  renderNextRace();
   const el = document.querySelector(`[data-race="${r.id}"]`); if (el) el.outerHTML = raceCard(r);
 }
 function raceAsk(id){
@@ -992,6 +1033,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-nt-open]')) { tapHap(); S.calTab = 'tr'; return show('cal'); }
   const rgo = e.target.closest('[data-race-go]'); if (rgo) return raceAsk(rgo.dataset.raceGo);
   const rlv = e.target.closest('[data-race-leave]'); if (rlv) return raceLeave(rlv.dataset.raceLeave);
+  if (e.target.closest('[data-nr-open]')) { tapHap(); S.calTab = 'race'; show('cal'); return loadRaces(); }
   const lk = e.target.closest('[data-link]');
   if (lk) { tapHap(); return openExt(lk.dataset.link); }
   const tj = e.target.closest('[data-tr-join]'); if (tj) return trJoin(tj.dataset.trJoin);
@@ -1138,6 +1180,7 @@ function fx(){
     show('stats');
     loadInsta();
     loadSessions();
+    loadRaces();
   } catch (e) {
     $('#v').innerHTML = `<div class="load">Не удалось загрузить данные.<br><small>${esc(e.message)}</small></div>`;
   }
