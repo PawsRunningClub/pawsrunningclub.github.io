@@ -130,7 +130,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .hero-meta i{width:6px;height:6px;border-radius:50%;background:#3ddc84;display:inline-block}
 .hero-title{position:relative;z-index:2;font-family:var(--fd);font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.045em;font-size:clamp(2.5rem,15vw,4rem)}
 .hero-title .w{display:block;color:#fff}
-.hero-title .outline{display:block;color:transparent;-webkit-text-stroke:1.6px #f6f4ef}
+.hero-title .outline{display:block;color:rgba(246,244,239,.45)}
 .hero-title .acc{display:block;color:var(--acc)}
 .hero-dot{display:none}
 /* Слежение за указателем: фото уходит против движения, надпись — за ним */
@@ -140,8 +140,8 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 
 /* Крупная бегущая надпись под hero */
 .brand-strip{overflow:hidden;white-space:nowrap;margin:-4px -16px 14px;padding:4px 0}
-.brand-track{display:inline-flex;animation:scrollLTR 45s linear infinite}
-.brand-track span{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:46px;letter-spacing:-.045em;line-height:1.1;color:transparent;-webkit-text-stroke:1px var(--line2);padding-right:30px}
+.brand-track{display:inline-flex;animation:scrollRTL 45s linear infinite}
+.brand-track span{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:46px;letter-spacing:-.045em;line-height:1.1;color:#232327;padding-right:30px}
 .brand-track span:nth-child(4n+2){color:var(--acc);-webkit-text-stroke:0}
 /* Появление блоков */
 .rv{opacity:0}
@@ -255,47 +255,6 @@ html.calm .rv{opacity:1}html.calm .rv.in{animation:none}
 textarea{width:100%;padding:13px 15px;border-radius:14px;background:var(--card);border:1px solid var(--line);outline:0;font:inherit;font-size:16px;color:inherit;resize:none;transition:border-color .2s}
 textarea:focus{border-color:var(--acc)}
 .modal-card{max-height:88vh;overflow-y:auto}
-/* Рождественская карточка тренировки: плоские цвета, без градиентов */
-.card.xmas{background:#10281d;border-color:#c9a24a}
-.xmas>*:not(.snow){position:relative;z-index:1}
-.xmas-garland{height:14px;margin:-16px -16px 10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14'%3E%3Cpath d='M0 2 Q14 11 28 2 T56 2' fill='none' stroke='%232f6b4a' stroke-width='1.5'/%3E%3Ccircle cx='14' cy='7' r='3' fill='%23d6322e'/%3E%3Ccircle cx='28' cy='3' r='3' fill='%23e8c36a'/%3E%3Ccircle cx='42' cy='7' r='3' fill='%23ffffff'/%3E%3Ccircle cx='0' cy='3' r='3' fill='%2338a169'/%3E%3C/svg%3E") repeat-x}
-.xmas-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.xmas-tag{display:inline-block;padding:5px 11px;border-radius:99px;background:#d6322e;color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.xmas-tree{width:26px;height:32px}
-.xmas .tr-date{border-right-color:rgba(201,162,74,.45)}
-.xmas .tr-date small,.xmas .tr-rel{color:#e8c36a}
-.xmas .tr-date .num,.xmas .tr-time .num{color:#fff}
-.xmas .tr-meta,.xmas .tr-cap small{color:#b9cdbf}
-.xmas .bar{background:rgba(255,255,255,.14)}.xmas .bar i{background:#e8c36a}
-.xmas .btn:not(.ghost){background:#d6322e;color:#fff}
-.xmas .btn.ghost{border-color:rgba(201,162,74,.55);color:#f6f4ef}
-.xmas .tr-togs{border-top-color:rgba(201,162,74,.35)}
-.xmas .tr-togs button{color:#b9cdbf}.xmas .tr-togs button.on{background:rgba(201,162,74,.2);color:#fff}
-.xmas .who-l span{background:rgba(255,255,255,.1);color:#e8eee9}.xmas .who-l span.me{background:#d6322e;color:#fff}
-.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.snow i{position:absolute;top:-8px;border-radius:50%;background:#fff;opacity:.75;animation:snowFall 6s linear infinite}
-@keyframes snowFall{to{transform:translate(14px,380px)}}
-html.calm .snow i{animation:none}
-/* Тема «Трек»: беговая дорожка как в проспектах соревнований */
-.tr-date.rng{width:76px}
-.tr-date.rng .num{font-size:26px;white-space:nowrap}
-.card.track{background-color:#b4472b;border-color:#fff;box-shadow:inset 5px 0 0 #fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect y='38' width='40' height='2' fill='%23ffffff' fill-opacity='.28'/%3E%3C/svg%3E")}
-.trk-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.trk-tag{display:inline-block;padding:5px 10px;border-radius:4px;background:#fff;color:#b4472b;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.trk-lanes{display:flex;gap:4px}
-.trk-lanes b{width:20px;height:20px;border:1.5px solid #fff;border-radius:50%;display:grid;place-items:center;font:800 11px var(--fn);color:#fff}
-.track .tr-date{border-right:3px solid #fff}
-.track .tr-date small,.track .tr-rel,.track .tr-meta,.track .tr-note,.track .tr-cap small{color:#ffe2d6}
-.track .tr-date .num,.track .tr-time .num{color:#fff}
-.track .bar{background:rgba(255,255,255,.28)}.track .bar i{background:#fff}
-.track .btn:not(.ghost){background:#fff;color:#b4472b}
-.track .btn.ghost{border-color:#fff;color:#fff}
-.track .tr-st.ok{color:#fff}.track .tr-st.late{color:#ffe2a0}
-.track .tr-togs{border-top-color:rgba(255,255,255,.45)}
-.track .tr-togs button{color:#ffe2d6}.track .tr-togs button.on{background:rgba(255,255,255,.22);color:#fff}
-.track .who-l span{background:rgba(255,255,255,.2);color:#fff}.track .who-l span.me{background:#fff;color:#b4472b}
-.track .tr-map iframe{background:#fff}
-.trk-finish{height:10px;margin:14px -16px -16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='5' height='5' fill='%23fff'/%3E%3Crect x='5' y='5' width='5' height='5' fill='%23fff'/%3E%3Crect x='5' width='5' height='5' fill='%23111'/%3E%3Crect y='5' width='5' height='5' fill='%23111'/%3E%3C/svg%3E") repeat-x}
 /* Компактная карточка ближайшей тренировки */
 .next-tr{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;transition:border-color .2s,transform .15s}
 .next-tr:active{transform:scale(.985);border-color:var(--acc)}
@@ -309,8 +268,6 @@ html.calm .snow i{animation:none}
 .nt-btn{flex:none;padding:10px 14px;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:13px}
 .nt-btn:disabled{opacity:.5}
 .nt-ok{flex:none;font-size:12px;font-weight:700;color:#3ddc84}
-.next-tr.xmas{background:#10281d;border-color:#c9a24a}.next-tr.xmas .nt-k,.next-tr.xmas .nt-date small{color:#e8c36a}.next-tr.xmas .nt-btn{background:#d6322e;color:#fff}.next-tr.xmas .nt-meta{color:#b9cdbf}
-.next-tr.track{background:#b4472b;border-color:#fff;box-shadow:inset 4px 0 0 #fff}.next-tr.track .nt-k,.next-tr.track .nt-meta,.next-tr.track .nt-date small{color:#ffe2d6}.next-tr.track .nt-btn{background:#fff;color:#b4472b}.next-tr.track .nt-ok{color:#fff}
 .race-t{font-family:var(--fd);font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:-.02em;line-height:1.2;margin:4px 0}
 .race-who{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .race-who h2{font-size:11px;color:var(--tx2);margin-bottom:8px}
@@ -331,42 +288,88 @@ html.calm .snow i{animation:none}
 .cd b{display:block;font-size:30px}
 .cd small{display:block;margin-top:4px;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)}
 .cd .cd-go{grid-column:1/-1;font-family:var(--fd);font-weight:800;color:var(--acc);text-transform:uppercase}
-/* Компактные карточки: текст поверх фото */
+/* ───── Карточки: компактные, без фото; тема живёт в шапке ───── */
+.card.tr,.next-tr{padding:0;overflow:hidden}
+.next-tr{display:block}
 .hd{position:relative;overflow:hidden;padding:12px 14px}
-.hd>.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hd::after{content:"";position:absolute;inset:0;background:rgba(10,10,11,.66)}
-.hd>*:not(.ph):not(.snow){position:relative;z-index:2}
-.hd>.snow{z-index:1}
-.xmas .hd::after{background:rgba(16,40,29,.8)}
-.track .hd::after{background:rgba(180,71,43,.82)}
-.card.tr,.next-tr{padding:0}
-.next-tr{display:block;overflow:hidden}
-.tr .bd{padding:12px 14px}
-.tr .tr-cap{margin:0}
-.tr .btn{margin-top:10px;padding:12px}
-.tr .btn.sm{margin-top:0;padding:10px 6px}
-.tr .tr-act{margin-top:8px;align-items:center}
-.tr .tr-st{margin-top:8px}.tr .tr-act .tr-st{margin:0;flex:1}
-.tr .tr-togs{margin-top:8px;padding-top:6px}
-.tr .tr-date .num{font-size:32px}.tr .tr-date.rng .num{font-size:24px}
-.tr .tr-time .num{font-size:28px}
-.tr .tr-meta,.tr .tr-note,.tr .tr-rel{color:rgba(246,244,239,.85)}
-.hd-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.free{display:inline-block;padding:5px 10px;border-radius:99px;background:var(--gold);color:#1a1200;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
-.tr .xmas-garland{margin:-12px -14px 8px}
-.tr .trk-finish{margin:0}
+.hd>*:not(.ph):not(.snow):not(.lanes){position:relative;z-index:2}
+.hd-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.tr .bd{padding:0 14px 8px}
+.tr .tr-top{gap:12px}
+.tr .tr-date{width:46px;padding-right:12px}.tr .tr-date .num{font-size:30px}
+.tr .tr-date.rng{width:62px}.tr .tr-date.rng .num{font-size:22px;white-space:nowrap}
+.tr .tr-time{gap:8px}.tr .tr-time .num{font-size:26px}
+.tr .tr-meta{font-size:12px;margin-top:2px}
+.tr[data-sid] .tr-note{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;margin-top:5px;cursor:pointer}
+.tr[data-sid] .tr-note.open{display:block}
+.tr .tr-cap{display:flex;align-items:center;gap:10px;margin:10px 0 0}.tr .tr-cap .bar{flex:1;margin:0}.tr .tr-cap small{margin:0;white-space:nowrap}
+.tr .bar i{transform-origin:left;animation:barFill .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes barFill{from{transform:scaleX(0)}}
+.tr .btn{margin-top:10px;padding:10px;font-size:14px}
+.tr .btn.sm{margin-top:0;padding:8px 6px;font-size:12px}
+.acts{display:flex;gap:6px;margin-top:8px}
+.pill{flex:1;padding:7px 4px;border-radius:99px;border:1px solid var(--line2);font-size:12px;font-weight:700;white-space:nowrap;transition:transform .15s}
+.pill:active{transform:scale(.95)}
+.pill.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.tr .tr-st{margin:8px 0 0;font-size:12px}
+.tr .tr-act{margin-top:8px;align-items:center}.tr .tr-act .tr-st{margin:0;flex:1}
+.tr .tr-togs{margin-top:8px;padding-top:4px}.tr .tr-togs button{padding:6px 4px}
+.free{display:inline-block;padding:4px 9px;border-radius:99px;background:var(--gold);color:#1a1200;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .nt-row{display:flex;align-items:center;gap:12px}
-.hd .nt-date small,.hd .nt-meta{color:rgba(246,244,239,.85)}
-.nr-card .hd .cd{margin-top:10px;border-color:rgba(255,255,255,.25)}
+/* Фото остаются только на карточках стартов (обложка из таблицы) */
+.hd>.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+[data-race] .hd::after,.nr-card .hd::after{content:"";position:absolute;inset:0;background:rgba(10,10,11,.62)}
+.hd .nt-date small,.hd .nt-meta,[data-race] .hd .tr-meta,[data-race] .hd .tr-note{color:rgba(246,244,239,.85)}
 .hd .cd{margin-top:8px;border:0}.hd .cd>div{padding:4px 0;border-color:rgba(255,255,255,.25)}
 .hd .cd b{font-size:26px}.hd .cd small{color:rgba(246,244,239,.75)}
-.credit{margin-top:4px;text-align:right;font-size:8px;color:rgba(255,255,255,.55)}
-.race-who{margin:10px 0 0;padding:0;border:0}
+.credit{margin-top:2px;text-align:right;font-size:8px;color:rgba(255,255,255,.55)}
+.race-who{margin:8px 0 0;padding:0;border:0}
 .race-who summary{font-size:12px;font-weight:700;color:var(--tx2);cursor:pointer;padding:4px 0}
 .race-who .who-l,.race-who .tr-note{margin-top:8px}
-.tr .bd .ig-link{margin-top:8px}
+.tr .bd .ig-link{margin-top:6px}
+[data-race] .bd{padding-top:0}
 .att .num{font-size:40px}.att small{color:var(--tx2);font-size:12px}
 .att p{display:flex;justify-content:space-between;gap:12px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--tx2)}
+/* Тема «Трек»: вираж стадиона и бегущие по нему точки */
+.card.track,.next-tr.track{border-color:#b4472b}
+.track .hd{background:#a8412a}
+.lanes{position:absolute;right:0;bottom:0;width:170px;height:170px;pointer-events:none;z-index:0}
+.trk-tag{display:inline-block;padding:4px 9px;border-radius:4px;background:#fff;color:#a8412a;font-weight:800;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.track .tr-date{border-right:3px solid #fff}
+.track .tr-date .num,.track .tr-time .num{color:#fff}
+.track .hd .tr-date small,.track .hd .tr-rel,.track .hd .tr-meta,.track .hd .tr-note,.track .hd .nt-k,.track .hd .nt-meta,.track .hd .nt-date small{color:#ffe2d6}
+.track .bar i{background:#e0603f}
+.track .btn:not(.ghost),.track .pill.pri{background:#c24e33;border-color:#c24e33;color:#fff}
+.track .nt-btn{background:#fff;color:#a8412a}.track .hd .nt-ok{color:#fff}
+/* Тема «Новый год»: гирлянда, снег, ёлка */
+.card.xmas,.next-tr.xmas{border-color:#c9a24a;background:#101f17}
+.xmas .hd{background:#143524}
+.xmas-garland{height:14px;margin:-12px -14px 6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14'%3E%3Cpath d='M0 2 Q14 11 28 2 T56 2' fill='none' stroke='%232f6b4a' stroke-width='1.5'/%3E%3Ccircle cx='14' cy='7' r='3' fill='%23d6322e'/%3E%3Ccircle cx='28' cy='3' r='3' fill='%23e8c36a'/%3E%3Ccircle cx='42' cy='7' r='3' fill='%23ffffff'/%3E%3Ccircle cx='0' cy='3' r='3' fill='%2338a169'/%3E%3C/svg%3E") repeat-x;animation:twinkle 2.4s linear infinite}
+@keyframes twinkle{to{background-position:56px 0}}
+.xmas-tag{display:inline-block;padding:4px 10px;border-radius:99px;background:#d6322e;color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.xmas-tree{width:22px;height:27px;margin-left:auto}
+.xmas .tr-date{border-right-color:rgba(201,162,74,.45)}
+.xmas .hd .tr-date small,.xmas .hd .tr-rel,.xmas .hd .nt-k,.xmas .hd .nt-date small{color:#e8c36a}
+.xmas .hd .tr-meta,.xmas .hd .tr-note,.xmas .hd .nt-meta,.xmas .tr-cap small{color:#c3d6c9}
+.xmas .bar{background:rgba(255,255,255,.14)}.xmas .bar i{background:#e8c36a}
+.xmas .btn:not(.ghost),.xmas .pill.pri,.xmas .nt-btn{background:#d6322e;border-color:#d6322e;color:#fff}
+.xmas .pill,.xmas .btn.ghost{border-color:rgba(201,162,74,.55)}
+.xmas .tr-togs{border-top-color:rgba(201,162,74,.3)}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.snow i{position:absolute;top:-8px;border-radius:50%;background:#fff;opacity:.6;animation:snowFall 6s linear infinite}
+@keyframes snowFall{to{transform:translate(12px,240px)}}
+/* Эффекты: цифры таймера и праздник после записи */
+.cd b.flip{animation:flip .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes flip{from{transform:translateY(-45%);opacity:0}}
+.confetti{position:fixed;left:50%;top:48%;z-index:200;pointer-events:none}
+.confetti i{position:absolute;width:8px;height:12px;border-radius:2px;animation:burst 1.5s cubic-bezier(.15,.7,.3,1) forwards}
+.confetti i:nth-child(3n){width:9px;height:9px;border-radius:50%}
+.confetti b{position:absolute;left:0;top:-90px;white-space:nowrap;padding:12px 22px;border-radius:99px;background:var(--tx);color:var(--bg);font-family:var(--fd);font-weight:900;font-size:22px;text-transform:uppercase;transform:translate(-50%,0) rotate(-6deg);animation:stamp 1.5s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes burst{0%{transform:translate(0,0) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 140px)) rotate(var(--r));opacity:0}}
+@keyframes stamp{0%{transform:translate(-50%,0) rotate(-6deg) scale(2.2);opacity:0}22%{transform:translate(-50%,0) rotate(-6deg) scale(1);opacity:1}80%{opacity:1}100%{opacity:0}}
+html.calm .snow i,html.calm .xmas-garland,html.calm .tr .bar i{animation:none}html.calm .lanes .runners{display:none}
+nav button{white-space:nowrap}
+.next-tr .nt-type{white-space:normal;line-height:1.3}
 </style>
 </head>
 <body>
@@ -808,9 +811,15 @@ const isXmas = s => s.theme === 'xmas' || XMAS_IDS.indexOf(s.id) >= 0;
 const XMAS_TREE = '<svg class="xmas-tree" viewBox="0 0 28 34" aria-hidden="true"><polygon points="14,1 16,6 21,6.5 17.4,10 18.4,15 14,12.5 9.6,15 10.6,10 7,6.5 12,6" fill="#e8c36a"/><polygon points="14,9 22,20 6,20" fill="#2f9e62"/><polygon points="14,15 25,28 3,28" fill="#238a50"/><rect x="12" y="28" width="4" height="5" fill="#7a4a24"/><circle cx="11" cy="19" r="1.3" fill="#d6322e"/><circle cx="17" cy="24" r="1.3" fill="#e8c36a"/><circle cx="9" cy="25" r="1.3" fill="#fff"/><circle cx="19" cy="20" r="1.3" fill="#fff"/></svg>';
 const TRACK_HEAD = '<div class="trk-h"><span class="trk-tag">Track &amp; Field</span><span class="trk-lanes"><b>1</b><b>2</b><b>3</b><b>4</b></span></div>';
 const xmasDecor = () => '<div class="snow" aria-hidden="true">' + Array.from({length:12}, (_, i) => `<i style="left:${(i * 8.3 + 3) % 100}%;animation-duration:${5 + (i % 4)}s;animation-delay:-${(i * 0.7).toFixed(1)}s;width:${3 + (i % 3)}px;height:${3 + (i % 3)}px"></i>`).join('') + '</div><div class="xmas-garland"></div><div class="xmas-h"><span class="xmas-tag">Новогодний интенсив</span>' + XMAS_TREE + '</div>';
-const freeTag = () => !MEMBER && !ATT.count ? '<span class="free">Первая тренировка бесплатно</span>' : '';
+const freeTag = s => !MEMBER && !ATT.count && !s.range && !isXmas(s) ? '<span class="free">Первая тренировка бесплатно</span>' : '';
+const LANES = '<svg class="lanes" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2">' + [60,84,108,132,156].map(r => `<circle cx="180" cy="180" r="${r}"/>`).join('') + '</g><g class="runners" fill="#fff"><circle r="4.5"><animateMotion dur="3.2s" repeatCount="indefinite" path="M84 180A96 96 0 0 1 180 84"/></circle><circle r="3.5" fill="#ffd9a8"><animateMotion dur="4.4s" repeatCount="indefinite" path="M108 180A72 72 0 0 1 180 108"/></circle></g></svg>';
+function celebrate(word, colors){
+  if (document.documentElement.classList.contains('calm')) return;
+  const box = document.createElement('div'); box.className = 'confetti';
+  box.innerHTML = Array.from({length:48}, (_, i) => { const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 150; return `<i style="--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d - 60}px;--r:${Math.random() * 720 - 360}deg;background:${colors[i % colors.length]}"></i>`; }).join('') + `<b>${word}</b>`;
+  document.body.appendChild(box); setTimeout(() => box.remove(), 1700);
+}
 const photo = u => u ? `<img class="ph" src="${esc(u)}" referrerpolicy="no-referrer" loading="lazy" alt="" onerror="this.remove()">` : '';
-const trPhoto = s => normImg(s.cover) || (GALLERY.length ? GALLERY[Array.from(String(s.id)).reduce((a, c) => a + c.charCodeAt(0), 0) % GALLERY.length] : '');
 const snow = () => '<div class="snow" aria-hidden="true">' + Array.from({length:10}, (_, i) => `<i style="left:${(i * 10 + 3) % 100}%;animation-duration:${5 + i % 4}s;animation-delay:-${i * .7}s;width:4px;height:4px"></i>`).join('') + '</div>';
 function shareTr(id){
   const s = SESS.find(x => x.id === id); if (!s) return;
@@ -823,25 +832,24 @@ function shareTr(id){
 function trCard(s){
   const full = s.limit > 0 && s.count >= s.limit && !s.my;
   const pct = s.limit > 0 ? Math.min(100, Math.round(s.count / s.limit * 100)) : Math.min(100, s.count * 8);
-  const cap = s.limit > 0 ? `${s.count} из ${s.limit} · ${full ? 'мест нет' : 'свободно ' + (s.limit - s.count)}` : `Записалось: ${s.count}`;
+  const cap = s.limit > 0 ? (full ? 'мест нет' : `${s.count} из ${s.limit}`) : `идут: ${s.count}`;
   const mi = mapInfo(s), ow = OPEN[s.id + 'who'], om = OPEN[s.id + 'map'];
   const xm = isXmas(s), tk = !xm && s.theme === 'track';
-  const st = s.my ? `<div class="tr-st ${s.my.late ? 'late' : 'ok'}">${s.my.late ? 'Вы опаздываете на ' + s.my.late + ' мин' : 'Вы записаны'}</div>` : '';
   const act = s.my
-    ? `<button class="btn" data-share="${s.id}">Позвать друга</button><div class="tr-act"><button class="btn ghost sm" data-tr-late="${s.id}">Я опаздываю</button><button class="btn ghost sm" data-tr-leave="${s.id}">Отменить</button></div>`
+    ? `<div class="tr-st ${s.my.late ? 'late' : 'ok'}">${s.my.late ? 'Вы опаздываете на ' + s.my.late + ' мин' : '✓ Вы записаны'}</div>
+       <div class="acts"><button class="pill pri" data-share="${s.id}">Позвать друга</button><button class="pill" data-tr-late="${s.id}">Опаздываю</button><button class="pill" data-tr-leave="${s.id}">Отменить</button></div>`
     : `<button class="btn" data-tr-join="${s.id}" ${full ? 'disabled' : ''}>${full ? 'Мест нет' : 'Записаться'}</button>`;
   const frame = om && mi && mi.frame ? `<iframe src="${esc(mi.frame)}" loading="lazy"></iframe>` : '';
-  const tags = (xm ? '<span class="xmas-tag">Новогодний интенсив</span>' : '') + (tk ? '<span class="trk-tag">Track &amp; Field</span>' : '') + freeTag();
+  const tags = (xm ? '<span class="xmas-tag">Новогодний интенсив</span>' : '') + (tk ? '<span class="trk-tag">Track &amp; Field</span>' : '') + freeTag(s) + (xm ? XMAS_TREE : '');
   return `<div class="card tr${xm ? ' xmas' : ''}${tk ? ' track' : ''}" data-sid="${s.id}">
-    <div class="hd">${photo(trPhoto(s))}${xm ? snow() + '<div class="xmas-garland"></div>' : ''}${tags ? `<div class="hd-tags">${tags}</div>` : ''}
+    <div class="hd">${tk ? LANES : ''}${xm ? snow() + '<div class="xmas-garland"></div>' : ''}${tags ? `<div class="hd-tags">${tags}</div>` : ''}
       <div class="tr-top"><div class="tr-date${s.range ? ' rng' : ''}"><small>${esc(s.wd)}</small><span class="num">${esc(s.d)}</span><small>${esc(s.mon)}</small></div>
       <div class="tr-info">${s.rel ? `<div class="tr-rel">${esc(s.rel)}</div>` : ''}<div class="tr-time"><span class="num">${esc(s.t)}</span><span class="tr-type">${esc(s.type)}</span></div>
       <div class="tr-meta">${esc(s.place)}${s.trainer ? ' · ' + esc(s.trainer) : ''}</div>${s.note ? `<div class="tr-note">${esc(s.note)}</div>` : ''}</div></div></div>
-    <div class="bd"><div class="tr-cap"><div class="bar"><i style="width:${pct}%"></i></div><small>${cap}</small></div>${st}${act}
+    <div class="bd"><div class="tr-cap"><div class="bar"><i style="width:${pct}%"></i></div><small>${cap}</small></div>${act}
     <div class="tr-togs"><button data-tr-tog="${s.id}" data-k="who" class="${ow ? 'on' : ''}">Кто идёт (${s.count})</button>${mi ? `<button data-tr-tog="${s.id}" data-k="map" class="${om ? 'on' : ''}">Карта</button>` : ''}</div>
     <div class="tr-p tr-who ${ow ? 'open' : ''}">${trWho(s)}</div>
     ${mi ? `<div class="tr-p tr-map ${om ? 'open' : ''}">${frame}<div class="tr-act">${mi.route ? `<button class="btn ghost sm" data-link="${esc(mi.route)}">Построить маршрут</button>` : ''}<button class="btn ghost sm" data-link="${esc(mi.open)}">Открыть карту</button></div></div>` : ''}</div>
-    ${tk ? '<div class="trk-finish"></div>' : ''}
   </div>`;
 }
 function nextTrHtml(){
@@ -850,8 +858,8 @@ function nextTrHtml(){
   const full = s.limit > 0 && s.count >= s.limit && !s.my;
   const left = s.limit > 0 ? (full ? 'мест нет' : 'свободно ' + (s.limit - s.count)) : 'записалось ' + s.count;
   const btn = s.my ? '<span class="nt-ok">Вы записаны</span>' : `<button class="nt-btn" data-nt-join="${s.id}" ${full ? 'disabled' : ''}>${full ? 'Мест нет' : 'Записаться'}</button>`;
-  const th = isXmas(s) ? ' xmas' : (s.theme === 'track' ? ' track' : '');
-  return `<div class="next-tr${th}" data-nt-open="1"><div class="hd">${photo(trPhoto(s))}${freeTag() ? `<div class="hd-tags">${freeTag()}</div>` : ''}
+  const xm = isXmas(s), tk = !xm && s.theme === 'track', tag = freeTag(s);
+  return `<div class="next-tr${xm ? ' xmas' : ''}${tk ? ' track' : ''}" data-nt-open="1"><div class="hd">${tk ? LANES : ''}${xm ? snow() + '<div class="xmas-garland"></div>' : ''}${tag ? `<div class="hd-tags">${tag}</div>` : ''}
     <div class="nt-row"><div class="nt-date"><small>${esc(s.wd)}</small><b class="num">${esc(s.d)}</b><small>${esc(s.mon)}</small></div>
     <div class="nt-info"><div class="nt-k">Ближайшая тренировка${s.rel ? ' · ' + esc(s.rel) : ''}</div><div class="nt-type">${esc(s.t)} · ${esc(s.type)}</div><div class="nt-meta">${esc(s.place)} · ${left}</div></div>${btn}</div></div></div>`;
 }
@@ -880,7 +888,12 @@ function cdCells(ts){
     .map((c, i) => `<div><b class="num">${i ? pad(c[0]) : c[0]}</b><small>${c[1]}</small></div>`).join('');
 }
 const cdHtml = ts => ts ? `<div class="cd" data-cd="${ts}">${cdCells(ts)}</div>` : '';
-setInterval(() => document.querySelectorAll('[data-cd]').forEach(el => { el.innerHTML = cdCells(+el.dataset.cd); }), 1000);
+setInterval(() => document.querySelectorAll('[data-cd]').forEach(el => {
+  const t = document.createElement('div'); t.innerHTML = cdCells(+el.dataset.cd);
+  const old = el.querySelectorAll('b'), neu = t.querySelectorAll('b');
+  if (!neu.length || old.length !== neu.length) { el.innerHTML = t.innerHTML; return; }
+  neu.forEach((x, i) => { if (old[i].textContent !== x.textContent) { old[i].textContent = x.textContent; old[i].classList.remove('flip'); void old[i].offsetWidth; old[i].classList.add('flip'); } });
+}), 1000);
 function nextRaceHtml(){
   if (!RACES_LOADED || !RACES.length) return '';
   const r = RACES[0];
@@ -921,7 +934,7 @@ async function raceGo(id, dist, nm){
   try {
     const res = await api('tr_race_go', Object.assign({id, dist}, nm || {}));
     if (res.code === 'noname') return raceName(id, dist);
-    raceReplace(res.race); hap('success'); toast('Отметили: вы бежите');
+    raceReplace(res.race); hap('success'); celebrate('Бежим!', ['#ff6a00','#f6f4ef','#ffc94a','#3ddc84']); toast('Отметили: вы бежите');
   } catch (e) { toast(e.message || 'Ошибка'); hap('error'); }
 }
 async function raceLeave(id){
@@ -972,7 +985,7 @@ async function trJoin(id, nm){
   try {
     const r = await api('tr_join', Object.assign({id}, nm || {}));
     if (r.code === 'about') { trReset(id); return askAbout(id); }
-    trReplace(r.session); hap('success'); toast('Вы записаны. Напомним в Telegram');
+    trReplace(r.session); hap('success'); celebrate('Вы в деле!', ['#ff6a00','#f6f4ef','#ffc94a','#6aa5ff','#ff77a5']); toast('Вы записаны. Напомним в Telegram');
   } catch (e) { trReset(id); toast(e.message || 'Ошибка'); hap('error'); loadSessions(); }
 }
 async function trLeave(id){
@@ -1055,6 +1068,7 @@ document.addEventListener('click', e => {
   const rgo = e.target.closest('[data-race-go]'); if (rgo) return raceAsk(rgo.dataset.raceGo);
   const rlv = e.target.closest('[data-race-leave]'); if (rlv) return raceLeave(rlv.dataset.raceLeave);
   if (e.target.closest('[data-nr-open]')) { tapHap(); S.calTab = 'race'; show('cal'); return loadRaces(); }
+  const note = e.target.closest('[data-sid] .tr-note'); if (note) return note.classList.toggle('open');
   const sh = e.target.closest('[data-share]'); if (sh) { tapHap(); return shareTr(sh.dataset.share); }
   if (e.target.closest('[data-unlock]')) { LOCK_RETURN = 'lk'; return show('lock'); }
   const lk = e.target.closest('[data-link]');
